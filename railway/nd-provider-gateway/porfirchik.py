@@ -358,7 +358,7 @@ def call_model(m, messages):
                r['max_field']: max_tokens(m)}
     payload.update(r.get('extra', {}))
     payload.update(m.get('extra', {}))
-    headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + r['key']}
+    headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + r['key'], 'User-Agent': 'ND-Porfirchik/21'}
     headers.update(r.get('headers', {}))
     req = Request(r['url'], data=json.dumps(payload, ensure_ascii=False).encode(), headers=headers, method='POST')
     with urlopen(req, timeout=90) as resp:
