@@ -74,7 +74,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("tmp/nd_mail_monitor_v1.py")
+          p = Path(".github/scripts/nd_mail_monitor_v1.py")
           s = p.read_text(encoding="utf-8")
           s = s.replace(
               "from datetime import datetime, timezone",
@@ -97,7 +97,7 @@ jobs:
 
       - name: Check Gmail and notify Telegram
         if: steps.marker.outputs.cache-hit != 'true'
-        run: python3 tmp/nd_mail_monitor_v1.py
+        run: python3 .github/scripts/nd_mail_monitor_v1.py
 
       - name: Mark slot delivered
         if: success() && steps.marker.outputs.cache-hit != 'true' && steps.slot.outputs.slot != 'qualification'
