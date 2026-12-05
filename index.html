@@ -127,11 +127,12 @@
     .wheel-wrap{
       position:relative;
       isolation:isolate;
-      width:min(86vw,620px);
+      --ww:min(86vw,620px,max(280px,calc((100svh - 330px) / .82)));
+      width:var(--ww);
       aspect-ratio:1;
       display:grid;
       place-items:center;
-      margin-bottom:-34px;
+      margin-bottom:calc(var(--ww) * -.16);
       animation:wheel-enter 2s ease-out both;
     }
 
@@ -513,7 +514,7 @@
       .social .icon{width:52px;height:52px}
       .icon svg{width:24px;height:24px}
       .social small{display:none}
-      .wheel-wrap{width:min(94vw,620px);margin-bottom:-20px}
+      .wheel-wrap{--ww:min(94vw,620px,max(280px,calc((100svh - 330px) / .82)))}
       h1{font-size:clamp(3.2rem,15.4vw,4.8rem)}
       .motto{letter-spacing:.12em}
     }
@@ -530,7 +531,7 @@
     .nd-live .wheel,.nd-live .core,.nd-live .particle-field{visibility:hidden}
     .nd-live .temple h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;animation:none}
     .logo-word{display:none}
-    .nd-live .logo-word{display:block;margin:0;color:transparent;font-size:clamp(2rem,10.5vw,5.2rem);font-weight:400;line-height:1;letter-spacing:-.02em;white-space:nowrap;user-select:none}
+    .nd-live .logo-word{display:block;margin:0;color:transparent;font-size:clamp(2rem,min(10.5vw,11svh),5.2rem);font-weight:400;line-height:1;letter-spacing:-.02em;white-space:nowrap;user-select:none}
     .logo-word span{display:inline}
     
 
