@@ -149,7 +149,7 @@
   const word = document.createElement('div');
   word.className = 'logo-word';
   word.setAttribute('aria-hidden', 'true');
-  word.innerHTML = '<span>Nameless</span><span>Dhamma</span>';
+  word.innerHTML = '<span>Nameless</span> <span>Dhamma</span>';
   h1.before(word);
   cv.className = 'nd-logo';
   cv.setAttribute('aria-hidden', 'true');
