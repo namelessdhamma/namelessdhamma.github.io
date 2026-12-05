@@ -525,6 +525,17 @@
       .social-grid{gap:12px 6px}
     }
 
+    /* живое колесо (nd-logo.js): холст вместо картинки, латинская надпись рисуется искрами */
+    .nd-live .temple-inner{position:relative}
+    .nd-logo{position:absolute;z-index:4;pointer-events:none;display:block}
+    .nd-live .wheel-wrap{animation:none}
+    .nd-live .wheel,.nd-live .core,.nd-live .particle-field{visibility:hidden}
+    .nd-live .temple h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;animation:none}
+    .logo-word{display:none}
+    .nd-live .logo-word{display:block;margin:0;color:transparent;font-size:clamp(3.3rem,14vw,6.7rem);font-weight:400;line-height:.88;letter-spacing:-.025em;user-select:none}
+    .logo-word span{display:block}
+    @media(max-width:680px){.nd-live .logo-word{font-size:clamp(3.2rem,15.4vw,4.8rem)}}
+
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
     }
@@ -764,5 +775,6 @@
       temple.style.transform=`translateY(${p * 30}px) scale(${1 - p * .035})`;
     },{passive:true});
   </script>
+  <script src="nd-logo.js" defer></script>
 </body>
 </html>
