@@ -21,7 +21,8 @@ scripts: [/assets/js/map.js]
   <div class="filter" id="map-search" hidden>
     <label for="map-filter" class="sr-only">Найти на сайте</label>
     <input id="map-filter" type="search" placeholder="Найти: дыхание, злость, сон…" autocomplete="off">
-    <p class="filter-empty" id="map-empty" hidden>Такого пока нет. Спроси в <a href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a>.</p>
+    <p class="filter-empty" id="map-empty" hidden>Такого пока нет. Попробуй одним словом или спроси в <a href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a>.</p>
+    <p class="filter-empty" id="map-help" hidden>Если не хочется жить или страшно за себя, не читай сейчас статьи. Позвони по <a href="tel:112">112</a> или напиши одному человеку: «Мне плохо, побудь со мной».</p>
   </div>
 
   <div id="map-list">
@@ -40,13 +41,13 @@ scripts: [/assets/js/map.js]
   <section class="shelf wide">
     <h2>Инструменты</h2>
     <div class="map-links">
-      <a href="/timer/"><b>Сесть</b><span>Таймер с колоколом.</span></a>
-      <a href="/path/day/"><b>День за днём</b><span>Тридцать дней по порядку.</span></a>
-      <a href="/now/"><b>Что сейчас?</b><span>Злость, тревога, бессонница: три дела на минуту.</span></a>
-      <a href="/notes/"><b>Дневник</b><span>Одна строчка после сидения.</span></a>
-      <a href="/glossary/"><b>Глоссарий</b><span>Слова практики и 52 спутника ума.</span></a>
-      <a href="/together/"><b>Вместе</b><span>Как позвать друга.</span></a>
-      <a href="/mind-tides/"><b>Mind Tides</b><span>Карточная игра про один миг ума.</span></a>
+      <a href="/timer/" data-find="{{ site.data.find['/timer/'] }}"><b>Сесть</b><span>Таймер с колоколом.</span></a>
+      <a href="/path/day/" data-find="{{ site.data.find['/path/day/'] }}"><b>День за днём</b><span>Тридцать дней по порядку.</span></a>
+      <a href="/now/" data-find="{{ site.data.find['/now/'] }}"><b>Что сейчас?</b><span>Злость, тревога, бессонница: три дела на минуту.</span></a>
+      <a href="/notes/" data-find="{{ site.data.find['/notes/'] }}"><b>Дневник</b><span>Одна строчка после сидения.</span></a>
+      <a href="/glossary/" data-find="{{ site.data.find['/glossary/'] }}"><b>Глоссарий</b><span>Слова практики и 52 спутника ума.</span></a>
+      <a href="/together/" data-find="{{ site.data.find['/together/'] }}"><b>Вместе</b><span>Как позвать друга.</span></a>
+      <a href="/mind-tides/" data-find="{{ site.data.find['/mind-tides/'] }}"><b>Mind Tides</b><span>Карточная игра про один миг ума.</span></a>
     </div>
   </section>
   </div>

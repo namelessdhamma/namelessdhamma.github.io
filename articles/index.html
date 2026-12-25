@@ -11,6 +11,10 @@ layout: default
     <p class="lead">Одна идея, один образ, одна проверка на себе.</p>
     <hr class="glow-line">
   </header>
+  <form class="filter" action="{{ '/map/' | relative_url }}" role="search">
+    <label for="find" class="sr-only">Найти на сайте</label>
+    <input id="find" name="q" type="search" placeholder="Найти: обида, сон, деньги…" autocomplete="off" enterkeyhint="search">
+  </form>
   <section class="mood-block">
     <h2 id="mood-title">Что с тобой сегодня?</h2>
     {% include mood.html %}

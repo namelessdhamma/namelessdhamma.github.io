@@ -44,13 +44,13 @@
     <h1 data-text="title">Страница не найдена</h1>
     <p data-text="text">Возможно, ссылка устарела или страница была перемещена. Вернитесь на главную страницу.</p>
     <a class="home" href="/" data-text="home">Вернуться на главную</a>
-    <p class="also"><a href="/start/" data-text="start">Начать здесь</a> · <a href="/articles/" data-text="articles">Статьи</a> · <a href="/glossary/" data-text="glossary">Глоссарий</a></p>
+    <p class="also"><a href="/start/" data-text="start">Начать здесь</a> · <a href="/articles/" data-text="articles">Статьи</a> · <a href="/map/" data-text="map">Карта и поиск</a></p>
   </main>
   <script>
     const i18n={
-      ru:{title:'Страница не найдена',text:'Возможно, ссылка устарела или страница была перемещена. Вернитесь на главную страницу.',home:'Вернуться на главную',start:'Начать здесь',articles:'Статьи',glossary:'Глоссарий',documentTitle:'Страница не найдена — Nameless Dhamma'},
-      en:{title:'Page not found',text:'The link may be outdated or the page may have been moved. Return to the homepage.',home:'Back to home',start:'Start here',articles:'Articles',glossary:'Glossary',documentTitle:'Page not found — Nameless Dhamma'},
-      th:{title:'ไม่พบหน้านี้',text:'ลิงก์อาจล้าสมัยหรือหน้านี้อาจถูกย้าย โปรดกลับไปยังหน้าหลัก',home:'กลับสู่หน้าหลัก',start:'เริ่มที่นี่',articles:'บทความ',glossary:'อภิธานศัพท์',documentTitle:'ไม่พบหน้านี้ — ธรรมไร้นาม'}
+      ru:{title:'Страница не найдена',text:'Возможно, ссылка устарела или страница была перемещена. Вернитесь на главную страницу.',home:'Вернуться на главную',start:'Начать здесь',articles:'Статьи',map:'Карта и поиск',documentTitle:'Страница не найдена — Nameless Dhamma'},
+      en:{title:'Page not found',text:'The link may be outdated or the page may have been moved. Return to the homepage.',home:'Back to home',start:'Start here',articles:'Articles',map:'Map and search',documentTitle:'Page not found — Nameless Dhamma'},
+      th:{title:'ไม่พบหน้านี้',text:'ลิงก์อาจล้าสมัยหรือหน้านี้อาจถูกย้าย โปรดกลับไปยังหน้าหลัก',home:'กลับสู่หน้าหลัก',start:'เริ่มที่นี่',articles:'บทความ',map:'แผนที่และค้นหา',documentTitle:'ไม่พบหน้านี้ — ธรรมไร้นาม'}
     };
     const STORAGE_KEY='namelessdhamma_lang';
     function detectLanguage(){try{const stored=localStorage.getItem(STORAGE_KEY);if(stored&&i18n[stored]) return stored;}catch(e){}const candidates=[...(navigator.languages||[]),navigator.language,navigator.userLanguage].filter(Boolean).map(x=>String(x).toLowerCase());for(const code of candidates){if(code.startsWith('th')) return 'th';if(code.startsWith('en')) return 'en';if(code.startsWith('ru')) return 'ru';}return 'ru';}
