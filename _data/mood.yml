@@ -11,6 +11,7 @@
 - { q: "Всё хорошо, а что-то жмёт", url: /articles/zhmet/ }
 - { q: "Начну с понедельника", url: /articles/chernovik/ }
 - { q: "Мне ответили «ок.»", url: /articles/ok/ }
+- { q: "Не знаю, кому верить", url: /articles/komu-verit/ }
 - { q: "Спорим", url: /articles/slon/ }
 - { q: "Работа и ипотека", url: /articles/ipoteka/ }
 - { q: "Что-то болит", url: /path/pain/, day: false }
