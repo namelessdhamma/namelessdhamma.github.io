@@ -1,5 +1,6 @@
 # Опыты на /opyty/: kind — вид из assets/js/live.js, url — статья, где он живёт.
 - { kind: feed, url: /articles/obezyana/, title: "Узнать погоду", text: "Всего одно дело, на минуту." }
+- { kind: lift, url: /articles/speshu/, title: "Поторопить лифт", text: "Нажимай сколько хочешь." }
 - { kind: bowl, url: /articles/chasha/, title: "Донести и не расплескать", text: "Чаша полная, вокруг толпа, и все тебя зовут." }
 - { kind: brow, url: /articles/hozyayka/, title: "Поймать злость в бровях", text: "Потом она переедет в голос, и будет поздно." }
 - { kind: water, url: /articles/voda/, title: "Найти пятно на носу", text: "Лицо одно. Вода разная." }

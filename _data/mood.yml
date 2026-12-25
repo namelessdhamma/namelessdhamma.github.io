@@ -11,7 +11,7 @@
 - { q: "Завидую", url: /articles/radost-za/ }
 - { q: "Чувствую вину", url: /articles/vina/ }
 - { q: "Скучно", url: /path/neutral/ }
-- { q: "Рука тянется к телефону", url: /path/want/ }
+- { q: "Хочется ещё и ещё", url: /path/want/ }
 - { q: "Не могу сосредоточиться", url: /articles/shestero/ }
 - { q: "Помню старую обиду", url: /articles/pesok/ }
 - { q: "Люблю и боюсь потерять", url: /articles/lyubov/ }

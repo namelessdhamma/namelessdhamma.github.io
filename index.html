@@ -226,10 +226,10 @@ title: Nameless Dhamma
       margin:0 auto;
       display:grid;
       justify-items:center;
-      color:rgba(255,255,255,.40);
+      color:rgba(255,255,255,.6);
       text-decoration:none;
-      font-size:.66rem;
-      letter-spacing:.14em;
+      font-size:.9rem;
+      letter-spacing:.04em;
       animation:text-enter 1.3s 1.65s ease-out both;
     }
     .continue b{
@@ -678,7 +678,7 @@ title: Nameless Dhamma
         <a class="breath-btn breath-next" href="/start/" data-en="/en/" data-text="breathNext" hidden>Начать здесь</a>
       </div>
     </div>
-    <a class="continue" href="#start" aria-label="Прокрутить вниз"><b>⌄</b></a>
+    <a class="continue" href="#start"><span data-text="scrollCue">Что с тобой сегодня?</span><b aria-hidden="true">⌄</b></a>
   </section>
 
   <div id="start">
@@ -715,7 +715,7 @@ title: Nameless Dhamma
         </a>
         <a class="start-card" href="/opyty/">
           <span class="media glyph">{% include art.html slug="opyty" %}</span>
-          <small data-text="cardTryKicker">Двенадцать опытов</small>
+          <small data-text="cardTryKicker">Тринадцать опытов</small>
           <b data-text="cardTryTitle">Потрогать</b>
           <p data-text="cardTryText">Лента без конца, полная чаша, злость в бровях. Нажимай и смотри.</p>
         </a>
@@ -817,8 +817,8 @@ title: Nameless Dhamma
     const i18n={
       ru:{
         navAbout:"О проекте",navConsult:"Консультация",consultLine:"Личная консультация по практике — за дану",
-        navStart:"Путь практики",navMap:"Карта и поиск",mapLine:"Карта всего сайта",navSubscribe:"Подписаться в Telegram",cardStartKicker:"Для новичков · 3 минуты",cardStartTitle:"Начать здесь",cardStartText:"Что такое медитация и сати. И практика на пять минут.",
-        navArticles:"Статьи",navGlossary:"Глоссарий",navTools:"Инструменты",navTogether:"Вместе",cardBellKicker:"Дважды в день",bellNext:["Сегодня в #","Завтра в #","Прямо сейчас"],cardBellTitle:"Общий колокол",cardBellText:"Десять минут тишины вместе, каждый у себя.",cardDayKicker:"Месяц и ещё один",cardDayTitle:"День за днём",cardDayText:"Что прочитать, сколько посидеть, что заметить сегодня.",cardSitKicker:"Таймер",cardSitTitle:"Сесть",cardSitText:"Выбери минуты. Колокол позовёт обратно.",cardTryKicker:"Двенадцать опытов",cardTryTitle:"Потрогать",cardTryText:"Лента без конца, полная чаша, злость в бровях. Нажимай и смотри.",navMenu:"Меню",navNetwork:"Сеть ND",navSupport:"Поддержать",
+        navStart:"Путь практики",scrollCue:"Что с тобой сегодня?",navMap:"Карта и поиск",mapLine:"Карта всего сайта",navSubscribe:"Подписаться в Telegram",cardStartKicker:"Для новичков · 3 минуты",cardStartTitle:"Начать здесь",cardStartText:"Что такое медитация и сати. И практика на пять минут.",
+        navArticles:"Статьи",navGlossary:"Глоссарий",navTools:"Инструменты",navTogether:"Вместе",cardBellKicker:"Дважды в день",bellNext:["Сегодня в #","Завтра в #","Прямо сейчас"],cardBellTitle:"Общий колокол",cardBellText:"Десять минут тишины вместе, каждый у себя.",cardDayKicker:"Месяц и ещё один",cardDayTitle:"День за днём",cardDayText:"Что прочитать, сколько посидеть, что заметить сегодня.",cardSitKicker:"Таймер",cardSitTitle:"Сесть",cardSitText:"Выбери минуты. Колокол позовёт обратно.",cardTryKicker:"Тринадцать опытов",cardTryTitle:"Потрогать",cardTryText:"Лента без конца, полная чаша, злость в бровях. Нажимай и смотри.",navMenu:"Меню",navNetwork:"Сеть ND",navSupport:"Поддержать",
         startTitle:"С чего начать",startLead:"Коротко. Просто. С проверкой на себе.",
         cardArticleKicker:"Статья · 4 минуты",cardArticleTitle:"Читта: ум, который горит",cardArticleText:"Что такое ум в буддизме, объясняем на костре, царской свите и последнем куске торта.",
         cardToolKicker:"Игра",cardToolTitle:"Mind Tides",cardToolText:"Карточная игра про один миг ума. Против ИИ или вдвоём на одном экране.",
@@ -847,7 +847,7 @@ title: Nameless Dhamma
       },
       en:{
         navAbout:"About",navConsult:"Consultation",consultLine:"Personal practice consultation — by donation (dana)",
-        navStart:"The path",navMap:"Map",mapLine:"Map of the whole site (RU)",navSubscribe:"Follow on Telegram",cardStartKicker:"For beginners · 4 min",cardStartTitle:"Start Here",cardStartText:"What meditation and sati are, plus a five-minute practice.",
+        navStart:"The path",scrollCue:"Where to start",navMap:"Map",mapLine:"Map of the whole site (RU)",navSubscribe:"Follow on Telegram",cardStartKicker:"For beginners · 4 min",cardStartTitle:"Start Here",cardStartText:"What meditation and sati are, plus a five-minute practice.",
         navArticles:"Articles",navGlossary:"Glossary",navTools:"Tools",navTogether:"Together",cardBellKicker:"Twice a day · RU",bellNext:["Today at # · RU","Tomorrow at # · RU","Right now · RU"],cardBellTitle:"The shared bell",cardBellText:"Ten quiet minutes together, each at home.",cardDayKicker:"Thirty days · RU",cardDayTitle:"Day by Day",cardDayText:"What to read, how long to sit, what to notice today.",cardSitKicker:"Timer",cardSitTitle:"Sit",cardSitText:"Choose the minutes. A bell will call you back.",cardTryKicker:"Experiments · RU",cardTryTitle:"Try It",cardTryText:"An endless feed, a full bowl, anger in the eyebrows. Press and see.",navMenu:"Menu",navNetwork:"ND network",navSupport:"Support",
         startTitle:"Where to Start",startLead:"Short. Simple. Tested on yourself. The first page is in English, the rest is in Russian for now.",
         cardArticleKicker:"Article · 4 min · RU",cardArticleTitle:"Citta: the Mind That Burns",cardArticleText:"What the mind is in Buddhism, explained with a campfire, a royal retinue and the last slice of cake.",
@@ -877,8 +877,8 @@ title: Nameless Dhamma
       },
       th:{
         navAbout:"เกี่ยวกับเรา",navConsult:"ปรึกษา",consultLine:"ปรึกษาเรื่องการปฏิบัติแบบตัวต่อตัว — ตามกำลังศรัทธา",
-        navStart:"เส้นทางปฏิบัติ",navMap:"แผนที่",mapLine:"แผนที่ทั้งเว็บไซต์ (ภาษารัสเซีย)",navSubscribe:"ติดตามใน Telegram",cardStartKicker:"สำหรับผู้เริ่มต้น · EN",cardStartTitle:"เริ่มที่นี่",cardStartText:"เมื่อความคิดไหลเข้ามาไม่หยุด แนวทางและการฝึกห้านาที",
-        navArticles:"บทความ",navGlossary:"อภิธานศัพท์",navTools:"เครื่องมือ",navTogether:"ร่วมกัน",cardBellKicker:"วันละสองครั้ง · RU",bellNext:["วันนี้ # · RU","พรุ่งนี้ # · RU","ตอนนี้ · RU"],cardBellTitle:"ระฆังร่วมกัน",cardBellText:"สิบนาทีแห่งความเงียบด้วยกัน ต่างคนต่างอยู่บ้าน",cardDayKicker:"สามสิบวัน · RU",cardDayTitle:"วันต่อวัน",cardDayText:"วันนี้อ่านอะไร นั่งนานเท่าไร สังเกตอะไร",cardSitKicker:"ตัวจับเวลา · EN",cardSitTitle:"นั่ง",cardSitText:"เลือกจำนวนนาที แล้วเสียงระฆังจะเรียกกลับมา",cardTryKicker:"การทดลองเล็ก ๆ 12 อย่าง · RU",cardTryTitle:"ลองดู",cardTryText:"แตะแล้วดูใจของตัวเอง",navMenu:"เมนู",navNetwork:"เครือข่าย ND",navSupport:"สนับสนุน",
+        navStart:"เส้นทางปฏิบัติ",scrollCue:"เริ่มตรงไหนดี",navMap:"แผนที่",mapLine:"แผนที่ทั้งเว็บไซต์ (ภาษารัสเซีย)",navSubscribe:"ติดตามใน Telegram",cardStartKicker:"สำหรับผู้เริ่มต้น · EN",cardStartTitle:"เริ่มที่นี่",cardStartText:"เมื่อความคิดไหลเข้ามาไม่หยุด แนวทางและการฝึกห้านาที",
+        navArticles:"บทความ",navGlossary:"อภิธานศัพท์",navTools:"เครื่องมือ",navTogether:"ร่วมกัน",cardBellKicker:"วันละสองครั้ง · RU",bellNext:["วันนี้ # · RU","พรุ่งนี้ # · RU","ตอนนี้ · RU"],cardBellTitle:"ระฆังร่วมกัน",cardBellText:"สิบนาทีแห่งความเงียบด้วยกัน ต่างคนต่างอยู่บ้าน",cardDayKicker:"สามสิบวัน · RU",cardDayTitle:"วันต่อวัน",cardDayText:"วันนี้อ่านอะไร นั่งนานเท่าไร สังเกตอะไร",cardSitKicker:"ตัวจับเวลา · EN",cardSitTitle:"นั่ง",cardSitText:"เลือกจำนวนนาที แล้วเสียงระฆังจะเรียกกลับมา",cardTryKicker:"การทดลองเล็ก ๆ 13 อย่าง · RU",cardTryTitle:"ลองดู",cardTryText:"แตะแล้วดูใจของตัวเอง",navMenu:"เมนู",navNetwork:"เครือข่าย ND",navSupport:"สนับสนุน",
         startTitle:"เริ่มต้นที่นี่",startLead:"สั้น ง่าย และพิสูจน์ได้ด้วยตนเอง ตอนนี้บทความเป็นภาษารัสเซีย",
         cardArticleKicker:"บทความ · 4 นาที · RU",cardArticleTitle:"จิต: ใจที่ลุกเป็นไฟ",cardArticleText:"จิตในพุทธศาสนาคืออะไร อธิบายผ่านกองไฟ ขบวนของพระราชา และเค้กชิ้นสุดท้าย",
         cardToolKicker:"เกม",cardToolTitle:"Mind Tides",cardToolText:"เกมการ์ดว่าด้วยจิตหนึ่งขณะ เล่นกับ AI หรือกับเพื่อนบนจอเดียว",

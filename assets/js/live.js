@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -101,6 +101,49 @@
       // Экранный диктор не умеет держать: у него одно нажатие — вдох, следующее — выдох.
       b.addEventListener('click',function(e){if(e.detail===0){if(down) release();else press();}});
       b.addEventListener('contextmenu',function(e){e.preventDefault();});
+      var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
+    },
+    // Кнопка лифта: едет девять секунд, сколько ни нажимай.
+    lift:function(box){
+      var LONG=9000,from=0,came=false,n=0,hit=-9,timer=0,wake=stage(box,draw,true),say=words(box,'Лифт на девятом, ты на первом.');
+      function part(){return from?Math.min(1,(Date.now()-from)/LONG):0;}
+      function draw(c,t){
+        var p=part(),fl=9-Math.floor(p*8+.001),y,i,o=came?(still?1:Math.min(1,(Date.now()-from-LONG)/900)):0;
+        if(still) p=(9-fl)/8;
+        // этажи и кабина в шахте
+        c.strokeStyle='rgba(255,255,255,.3)';c.strokeRect(262,14,24,150);
+        for(i=1;i<9;i++){c.beginPath();c.moveTo(262,14+i*150/9);c.lineTo(268,14+i*150/9);c.stroke();}
+        y=14+p*(150-150/9);c.fillStyle=WARM;c.shadowColor=WARM;c.shadowBlur=12;c.fillRect(266,y+2,16,150/9-4);c.shadowBlur=0;
+        // двери первого этажа, внутри кошка
+        c.strokeStyle='rgba(255,255,255,.88)';c.strokeRect(150,40,76,124);
+        if(o>0){
+          c.fillStyle='rgba(255,197,138,'+.16*o+')';c.fillRect(188-36*o,42,72*o,122);
+          c.save();c.beginPath();c.rect(188-36*o,42,72*o,122);c.clip();c.strokeStyle=WARM;c.beginPath();
+          c.moveTo(176,163);c.quadraticCurveTo(172,142,184,136);c.moveTo(200,163);c.quadraticCurveTo(204,142,192,136);c.moveTo(200,160);c.quadraticCurveTo(214,160,210,146);
+          c.moveTo(179,130);c.lineTo(179,118);c.lineTo(184,123);c.lineTo(192,123);c.lineTo(197,118);c.lineTo(197,130);c.quadraticCurveTo(188,140,179,130);c.stroke();
+          c.fillStyle=WARM;c.beginPath();c.arc(185,129,1.3,0,6.3);c.arc(191,129,1.3,0,6.3);c.fill();c.restore();
+        }
+        c.beginPath();c.moveTo(188-36*o,42);c.lineTo(188-36*o,164);c.moveTo(188+36*o,42);c.lineTo(188+36*o,164);c.stroke();
+        c.fillStyle='#fff';c.font='16px Georgia,serif';c.textAlign='center';c.fillText(String(fl),188,32);
+        // кнопка и тот, кто ждёт
+        var k=Math.max(0,1-(t-hit)*3);if(hit===-1){hit=t;k=1;}
+        c.strokeStyle=from&&!came?WARM:'rgba(255,255,255,.6)';c.beginPath();c.arc(130,104,6+k*3,0,6.3);c.stroke();
+        var tap=from&&!came&&!still?Math.abs(Math.sin(t*7))*4:0,arm=came?0:k;
+        c.strokeStyle='rgba(255,255,255,.88)';c.beginPath();c.arc(84,76,10,0,6.3);c.moveTo(84,86);c.lineTo(84,126);c.lineTo(74,164);c.moveTo(84,126);c.lineTo(94,164);c.lineTo(102,164-tap);
+        c.moveTo(84,96);c.lineTo(100+arm*4,came?118:108);c.lineTo(came?98:112+arm*10,came?134:105);c.moveTo(84,96);c.lineTo(72,116);c.lineTo(78,130);c.stroke();
+        c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(24,164);c.lineTo(300,164);c.stroke();
+        return !!from&&!(came&&o===1);
+      }
+      function done(){
+        came=true;b.textContent='Ещё раз';
+        say.textContent='Приехал. Девять секунд. '+(n===1?'Ты нажал один раз, и этого хватило.':'Нажатий: '+n+'. Одно вызвало лифт, остальные просто погуляли.')+' А внутри кошка. Она никуда не спешила.';wake();
+      }
+      var b=el('button','btn','Вызвать лифт');b.type='button';
+      b.addEventListener('click',function(){
+        if(came||!from){from=Date.now();came=false;n=0;clearInterval(timer);timer=setInterval(function(){if(part()===1){clearInterval(timer);done();}else if(still) wake();},250);}
+        n++;hit=-1;b.textContent='Нажать ещё';
+        say.textContent=n===1?'Вызов принят. Едет.':n<4?'Едет. С той же скоростью.':n<8?'Лифт не знает, что ты торопишься.':n<14?'Кнопка просила передать, что ей всё понятно с первого раза.':'Палец молодец. Лифт едет.';wake();
+      });
       var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
     },
     // Черепаха всплывает раз в сто лет: нажатие — сто лет. Кольцо каждый раз не там.

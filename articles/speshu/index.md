@@ -7,11 +7,14 @@ date: 2026-12-25
 read_minutes: 2
 image: /assets/og/speshu.jpg
 permalink: /articles/speshu/
+scripts: [/assets/js/live.js]
 ---
 
 **Суббота, дел никаких.** Ты идёшь из комнаты на кухню и по дороге обгоняешь кошку.
 
 Куда торопимся? Чайник ещё даже не включён.
+
+<div class="live" data-live="lift" hidden></div>
 
 ## На одно дело вперёд
 
