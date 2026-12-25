@@ -75,8 +75,10 @@
   var skip=/^(а|без|был|в|во|вот|все|всё|для|до|его|ее|если|же|за|и|из|или|к|как|когда|ли|меня|мне|мной|мой|моя|мы|на|не|нет|но|о|об|он|она|от|очень|по|при|про|с|себя|со|так|то|у|что|чтобы|это|я)$/;
   var word=function(t){return ' '+plain(t).replace(/[^a-zа-я0-9]+/g,' ')+' ';},hitsBox=document.getElementById('map-hits');
   var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,top:word(a.querySelector('b').textContent),about:word(a.dataset.about||''),t:' '+plain(c.textContent+' '+(a.dataset.about||'')+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
+  // Запросы, на которые отвечают не статьёй, а телефоном помощи.
+  var SOS=/ (суиц|самоуб|самоповр|депресс|селфхарм|повеси|сдохнуть|сдохну |умереть|покончить|покончу|бьет |бьют |изби[лтв]|побо[ий]|удари[лт]|насили|изнасил|домогат|мне угрожа)|не хо(чу|чется) (больше )?жить|жить (больше )?не (хо|могу)|не могу (больше )?жить|(незачем|зачем|смысла) жить|(уб(ить|ью|ивать)|реж[уе]т?|порезать|порежу|навредить) себ[яе]|себя (убить|убью|режу|порезать)/,later=0;
   function find(){
-    var q=plain(box.value).trim(),w=q.split(/[^a-zа-я0-9]+/).filter(Boolean),s=w.filter(function(x){return !skip.test(x);}),any=0;
+    var q=plain(box.value).trim(),w=q.split(/[^a-zа-я0-9]+/).filter(Boolean),s=w.filter(function(x){return !skip.test(x);});
     s=(s.length?s:w).map(function(x){var y=x.replace(/(ся|сь)$/,'').replace(/[аеиоуыэюяьйм]{1,3}$/,'');return ' '+(x.length<3?x+' ':y.length>3?y:x);});
     var good=function(all){return rows.filter(function(r){var n=s.filter(function(x){return r.t.indexOf(x)>=0;}).length;return all?n===s.length:n;});};
     var hits=good(true);if(!hits.length){s=s.map(function(x){return x.replace(/ $/,'');});hits=good(false);}
@@ -89,7 +91,9 @@
       into.appendChild(a);
     });
     list.querySelectorAll('section').forEach(function(x){x.hidden=x===hitsBox?!q||!hits.length:!!q;});sky.hidden=!!q;
-    any=hits.length;help.hidden=!/суиц|депресс|самоуб|не хочу жить|не хочется жить|не могу жить|умереть|покончить|убить себя|селфхарм|порезать себя|бь[её]т|изби|насили|изнасил/.test(q);empty.hidden=!!any||!help.hidden;
+    help.hidden=!SOS.test(word(q));empty.hidden=!!hits.length||!help.hidden;
+    document.getElementById('map-count').textContent=q&&hits.length?'Нашлось: '+hits.length:'';
+    clearTimeout(later);later=setTimeout(function(){history.replaceState(null,'',q?'?q='+encodeURIComponent(box.value):location.pathname);},400);
   }
   document.getElementById('map-search').hidden=false;
   box.addEventListener('input',find);

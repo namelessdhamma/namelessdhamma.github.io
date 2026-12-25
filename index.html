@@ -460,8 +460,8 @@ title: Nameless Dhamma
     footer{
       padding:22px 16px max(32px,env(safe-area-inset-bottom));
       text-align:center;
-      color:rgba(255,255,255,.24);
-      font-size:.72rem;
+      color:rgba(255,255,255,.52);
+      font-size:.75rem;
       letter-spacing:.14em;
     }
 
@@ -937,7 +937,7 @@ title: Nameless Dhamma
       });
       // У первой страницы и таймера есть английский вариант: он для всех, кто пришёл не за русским.
       document.querySelectorAll('[data-en]').forEach(a=>{a.dataset.ru=a.dataset.ru||a.getAttribute('href');a.href=lang==='ru'?a.dataset.ru:a.dataset.en;});
-      document.getElementById('qr').open=lang!=='ru'; // баты нужны не всем: по-русски код свёрнут
+      const qr=document.getElementById('qr');if(qr.dataset.for!==lang){qr.dataset.for=lang;qr.open=lang!=='ru';} // баты нужны не всем: по-русски код свёрнут
       // Вернувшемуся человеку первый экран и карточка месяца подсказывают его день.
       let day=0,did=0;try{day=Math.round(Number(localStorage.getItem('nd.day')))||0;const d=JSON.parse(localStorage.getItem('nd.done')),t=new Date();if(d&&d.on===[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')) did=Number(d.n)||0;}catch(e){}
       const go=document.querySelector('.day-go');

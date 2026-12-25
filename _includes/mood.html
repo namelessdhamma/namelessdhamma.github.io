@@ -14,5 +14,6 @@ box.classList.add('short','idle');more.hidden=false;
 more.addEventListener('click',function(){
   var next=[].slice.call(box.querySelectorAll('label')).filter(function(l){return !l.offsetParent;})[0];
   box.classList.remove('short');more.hidden=true;if(next) next.querySelector('input').focus({preventScroll:true});});
+box.addEventListener('click',function(e){if(e.target.type==='radio') box.classList.remove('idle');});
 box.addEventListener('change',function(){box.classList.remove('idle');if(!box.querySelector(':focus-visible')) box.querySelector('.mood-out').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});});})()</script>
 </div>

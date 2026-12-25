@@ -140,10 +140,10 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
 
 /* ---------- подвал ---------- */
 .site-foot{width:var(--wide);margin:0 auto;padding:40px 0 max(32px,env(safe-area-inset-bottom));text-align:center;border-top:1px solid rgba(255,255,255,.07)}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 18px;font-family:var(--sans);font-size:.9rem}
-.foot-links a{color:rgba(255,255,255,.6);text-decoration:none}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:0 0 14px;font-family:var(--sans);font-size:.9rem}
+.foot-links a{padding:8px 0;color:rgba(255,255,255,.6);text-decoration:none}
 .foot-links a:hover{color:#fff}
-.motto-small{margin:0;color:rgba(255,255,255,.4);font-size:.72rem;letter-spacing:.14em}
+.motto-small{margin:0;color:rgba(255,255,255,.52);font-size:.75rem;letter-spacing:.14em}
 
 @keyframes mist{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
 @keyframes halo{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.06);opacity:1}}
@@ -168,8 +168,8 @@ main:focus{outline:none}
 
 .progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;pointer-events:none}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,rgba(255,190,120,.9),#fff);box-shadow:0 0 10px rgba(255,255,255,.6);transform:scaleX(0);transform-origin:0 50%}
-.crumbs{font-family:var(--sans);font-size:.88rem;color:rgba(255,255,255,.5);text-align:center;margin-bottom:22px}
-.crumbs a{color:rgba(255,255,255,.65);text-decoration:none}
+.crumbs{font-family:var(--sans);font-size:.88rem;color:rgba(255,255,255,.56);text-align:center;margin-bottom:14px}
+.crumbs a{display:inline-block;padding:8px 0;color:rgba(255,255,255,.65);text-decoration:none}
 .crumbs a:hover{color:#fff}
 
 .faq{margin:48px 0 0}

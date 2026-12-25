@@ -13,8 +13,9 @@ scripts: [/assets/js/store.js, /assets/js/timer.js, /assets/js/bell.js]
       <p class="lead">Два раза в день, в 8:00 и 21:00 по Москве. Десять минут тишины.</p>
     </header>
     {% include art.html slug="kolokol" %}
-    <p class="done-day" id="bell-when" role="status"></p>
+    <p class="done-day" id="bell-when"></p>
     <p class="btn-row"><button type="button" class="btn big" id="bell-go" hidden></button></p>
+    <p class="hint">Проверь звук и не гаси экран: уснувший телефон проспит и колокол.</p>
     <p class="hint" id="bell-far" hidden>Ждать не хочется? <a href="/timer/">Сядь сейчас</a>, без колокола на всех.</p>
     <noscript><p class="hint">Колоколу нужен JavaScript. Но в 21:00 можно сесть и просто так.</p></noscript>
     <div class="prose">

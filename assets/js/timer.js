@@ -3,7 +3,7 @@
   var root=document.getElementById('timer');
   if(!root) return;
   var $=function(id){return document.getElementById(id);};
-  var minutes=ND.read('nd.minutes',10), endAt=0, startedAt=0, tick=null, lock=null, ctx=null, bells=[], bellAt=0, query=new URLSearchParams(location.search);
+  var minutes=ND.read('nd.minutes',10), endAt=0, startedAt=0, tick=null, lock=null, ctx=null, bells=[], firstAt=0, bellAt=0, came=0, query=new URLSearchParams(location.search);
   if(!(minutes>=1&&minutes<=180)) minutes=10;
   var own=$('t-own'),mid=$('t-half'); // на /kolokol/ выбора нет: десять минут для всех
 
@@ -27,10 +27,11 @@
       g.gain.exponentialRampToValueAtTime(.0001,at+p[2]);
       o.connect(g);g.connect(ctx.destination);
       o.start(at);o.stop(at+p[2]);
-      bells.push(o);
+      bells.push({o:o,at:at});
     });
   }
-  function hush(){bells.forEach(function(o){try{o.stop();}catch(e){}});bells=[];}
+  // Снимает колокола; later — только те, что ещё не ударили: звучащий пусть догаснет.
+  function hush(later){bells=bells.filter(function(b){if(later&&b.at<=ctx.currentTime) return true;try{b.o.stop();}catch(e){}});}
   // Ставит колокола на оставшееся время. Вызывается и после пробуждения телефона: часы звука во сне стоят.
   function sound(first){
     var A=window.AudioContext||window.webkitAudioContext;
@@ -38,9 +39,11 @@
     if(navigator.audioSession) navigator.audioSession.type='playback';
     ctx=ctx||new A();
     ctx.resume();
-    hush();
+    hush(true);
+    $('t-mute').hidden=true;
     var now=Date.now(),half=(startedAt+endAt)/2;
-    if(startedAt>now) ring(ctx.currentTime+(startedAt-now)/1000);else if(first) ring(ctx.currentTime+.05);
+    // Первый колокол: сейчас, в свой час или, если телефон его проспал, сразу после пробуждения.
+    if(startedAt>now||first||ctx.currentTime<firstAt-1){firstAt=ctx.currentTime+Math.max(.05,(startedAt-now)/1000);ring(firstAt);}
     if(mid&&mid.checked&&half>now) ring(ctx.currentTime+(half-now)/1000);
     bellAt=ctx.currentTime+(endAt-now)/1000;
     ring(bellAt);
@@ -59,7 +62,7 @@
     var left=endAt-Date.now(),wait=startedAt-Date.now();
     if(left<=0){finish();return;}
     var s=Math.ceil((wait>0?wait:left)/1000);
-    $('t-left').textContent=(wait>0?'Колокол через ':'')+(s>60?Math.ceil(s/60)+$('t-left').dataset.m:s+$('t-left').dataset.s);
+    $('t-left').textContent=(wait>0?$('t-left').dataset.w:'')+(s>60?Math.ceil(s/60)+$('t-left').dataset.m:s+$('t-left').dataset.s);
   }
   function start(){
     choose(Math.min(180,Math.max(1,Math.round(Number(own.value))||10)));
@@ -68,8 +71,8 @@
   }
   // Общий колокол начинает сидение в свой час: from может быть и впереди, и уже позади.
   ND.sit=function(from,min){
-    minutes=min;startedAt=from;endAt=from+min*60000;
-    ND.write('nd.sit',{from:startedAt,to:endAt,half:!!(mid&&mid.checked),day:sitDay()});
+    minutes=min;startedAt=from;endAt=from+min*60000;came=Math.max(from,Date.now());
+    ND.write('nd.sit',{from:startedAt,to:endAt,came:came,half:!!(mid&&mid.checked),day:sitDay()});
     sound(true);run();
   };
   function run(){clearInterval(tick);tick=setInterval(draw,500);awake();show('run');draw();}
@@ -79,9 +82,9 @@
     if(!s||!(s.to>s.from)||Date.now()-s.to>36e5) return;
     // Срок вышел, пока страницы не было: досидел ли человек, мы не знаем, и день не отмечаем.
     if(Date.now()>s.to) ND.write('nd.sit',Object.assign(s,{late:true}));
-    startedAt=s.from;endAt=s.to;choose(Math.round((s.to-s.from)/60000));if(mid) mid.checked=!!s.half;
-    run();
-    document.addEventListener('pointerdown',function(){if(tick&&!ctx) sound(false);},{once:true});
+    startedAt=s.from;endAt=s.to;came=s.came||s.from;choose(Math.round((s.to-s.from)/60000));if(mid) mid.checked=!!s.half;
+    run();$('t-mute').hidden=!tick;
+    ['pointerdown','keydown'].forEach(function(e){document.addEventListener(e,function(){if(tick&&!ctx) sound(false);},{once:true});});
   }
   function finish(){
     var s=ND.read('nd.sit',null);
@@ -89,7 +92,7 @@
     // Звук спал вместе с телефоном и не дошёл до конца — звоним сейчас.
     if(ctx&&ctx.currentTime<bellAt-1){hush();ctx.resume();ring(ctx.currentTime+.05);}
     if(s&&!s.late) day(s.day);
-    end(minutes);
+    end(Math.round((endAt-came)/60000));
   }
   // Месяц, дневник и напоминание есть только у русской страницы; у /en/timer/ — один таймер.
   var month=$('t-day'),titles=month?month.dataset.titles.split('|'):[];
@@ -117,7 +120,7 @@
   root.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){choose(Number(b.dataset.min));});});
   if(own) $('t-start').addEventListener('click',start);
   $('t-again').addEventListener('click',function(){hush();if(month) month.hidden=true;show('setup');});
-  $('t-stop').addEventListener('click',function(){stop();hush();var sat=Math.floor((Date.now()-startedAt)/60000);if(sat<0) show('setup');else end(sat);});
+  $('t-stop').addEventListener('click',function(){stop();hush();if(Date.now()<startedAt) show('setup');else end(Math.max(0,Math.floor((Date.now()-came)/60000)));});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
   var next=ND.intention();
