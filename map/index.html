@@ -56,5 +56,10 @@ scripts: [/assets/js/map.js]
       <a href="/mind-tides/" data-find="{{ site.data.find['/mind-tides/'] }}"><b>Mind Tides</b><span>Карточная игра про один миг ума.</span></a>
     </div>
   </section>
+  {%- comment -%} Вопросы видны только в ответах поиска. {%- endcomment %}
+  <section hidden data-hits>
+    {%- for g in site.data.questions %}{% for i in g.items %}<a href="/questions/#{{ i.id }}" data-find="{{ i.find }} {{ i.a | escape }}"><b>{{ i.q }}</b><span>Короткий ответ</span></a>
+    {% endfor %}{% endfor %}
+  </section>
   </div>
 </div>

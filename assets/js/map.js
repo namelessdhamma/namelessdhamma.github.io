@@ -72,9 +72,9 @@
   // Поиск: слова запроса без окончаний, по началу слова. Ничего не подошло целиком — хватит любого слова.
   var box=document.getElementById('map-filter'),empty=document.getElementById('map-empty'),help=document.getElementById('map-help'),sky=document.getElementById('sky-wrap');
   var plain=function(t){return t.toLowerCase().normalize('NFD').replace(/и\u0306/g,'й').replace(/[\u0300-\u036f]/g,'');};
-  var skip=/^(а|без|был|в|во|вот|все|всё|для|до|его|ее|если|же|за|и|из|или|к|как|когда|ли|меня|мне|мной|мой|моя|мы|на|не|нет|но|о|об|он|она|от|очень|по|при|про|с|себя|со|так|то|у|что|чтобы|это|я)$/;
+  var skip=/^(а|без|был|в|во|вот|все|всё|для|до|его|ее|если|же|за|и|из|или|к|как|когда|ли|меня|можно|мне|мной|мой|моя|мы|на|не|нет|но|о|об|он|она|от|очень|по|при|про|с|себя|со|так|то|у|что|чтобы|это|я|медитаци.*|медитир.*|практик.*|время)$/; // последние — про них тут всё
   var word=function(t){return ' '+plain(t).replace(/[^a-zа-я0-9]+/g,' ')+' ';},hitsBox=document.getElementById('map-hits');
-  var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,top:word(a.querySelector('b').textContent),about:word(a.dataset.about||''),t:' '+plain(c.textContent+' '+(a.dataset.about||'')+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
+  var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,top:word(a.querySelector('b').textContent),about:word(a.dataset.about||''),find:word((a.dataset.find||'').slice(0,90)),t:' '+plain(c.textContent+' '+(a.dataset.about||'')+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
   // Запросы, на которые отвечают не статьёй, а телефоном помощи.
   var SOS=/ (суиц|самоуб|самоповр|депресс|селфхарм|повеси|сдохнуть|сдохну |умереть|покончить|покончу|бьет |бьют |изби[лтв]|побо[ий]|удари[лт]|насили|изнасил|домогат|мне угрожа)|не хо(чу|чется) (больше )?жить|жить (больше )?не (хо|могу)|не могу (больше )?жить|(незачем|зачем|смысла) жить|(уб(ить|ью|ивать)|реж[уе]т?|порезать|порежу|навредить) себ[яе]|себя (убить|убью|режу|порезать)/,later=0;
   function find(){
@@ -83,16 +83,16 @@
     var good=function(all){return rows.filter(function(r){var n=s.filter(function(x){return r.t.indexOf(x)>=0;}).length;return all?n===s.length:n;});};
     var hits=good(true);if(!hits.length){s=s.map(function(x){return x.replace(/ $/,'');});hits=good(false);}
     // Ответы одним списком: сначала те, где слово стоит в заголовке или в теме статьи.
-    var score=function(r){return s.reduce(function(n,x){return n+(r.about.indexOf(x)>=0?5:0)+(r.top.indexOf(x)>=0?4:0);},0);};
+    var score=function(r){return s.reduce(function(n,x){return n+(r.about.indexOf(x)>=0?5:0)+(r.top.indexOf(x)>=0?4:0)+(r.find.indexOf(x)>=0?2:0)+(r.t.indexOf(x)>=0?1:0);},0);};
     var into=hitsBox.querySelector('div');into.textContent='';
-    if(q) hits.map(function(r,i){return [score(r),i,r.a];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).forEach(function(h){
+    if(q) hits.map(function(r,i){return [score(r),i,r.a];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).slice(0,12).forEach(function(h){
       var a=h[2].cloneNode(true),t=a.querySelector('template');if(t) t.remove();
       if(a.dataset.about){var m=document.createElement('small');m.textContent=a.dataset.about;a.insertBefore(m,a.firstChild);}
       into.appendChild(a);
     });
-    list.querySelectorAll('section').forEach(function(x){x.hidden=x===hitsBox?!q||!hits.length:!!q;});sky.hidden=!!q;
+    list.querySelectorAll('section').forEach(function(x){x.hidden=x===hitsBox?!q||!hits.length:!!q||x.hasAttribute('data-hits');});sky.hidden=!!q;
     help.hidden=!SOS.test(word(q));empty.hidden=!!hits.length||!help.hidden;
-    document.getElementById('map-count').textContent=q&&hits.length?'Нашлось: '+hits.length:'';
+    document.getElementById('map-count').textContent=q&&hits.length?'Нашлось: '+into.children.length:'';
     clearTimeout(later);later=setTimeout(function(){history.replaceState(null,'',q?'?q='+encodeURIComponent(box.value):location.pathname);},400);
   }
   document.getElementById('map-search').hidden=false;
