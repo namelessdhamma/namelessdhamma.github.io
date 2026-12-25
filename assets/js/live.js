@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -9,7 +9,7 @@
     var cv=el('canvas');cv.setAttribute('aria-hidden','true');box.appendChild(cv);
     var c=cv.getContext('2d'),on=false,id=0;
     function size(){var k=Math.min(2,window.devicePixelRatio||1)*(cv.clientWidth||320)/320;cv.width=Math.round(320*k);cv.height=Math.round(180*k);}
-    function paint(ms){var more;c.setTransform(cv.width/320,0,0,cv.height/180,0,0);c.clearRect(0,0,320,180);c.lineWidth=2;c.lineCap=c.lineJoin='round';c.globalAlpha=1;more=draw(c,ms/1000);return more!==false;}
+    function paint(ms){var more;c.setTransform(cv.width/320,0,0,cv.height/180,0,0);c.clearRect(0,0,320,180);c.lineWidth=2;c.lineCap=c.lineJoin='round';c.globalAlpha=1;more=draw(c,still&&!always?0:ms/1000);return more!==false;}
     function loop(ms){id=0;if(!on) return;if(paint(ms)&&(!still||always)) id=requestAnimationFrame(loop);}
     function wake(){if(on&&!id) id=requestAnimationFrame(loop);}
     if(window.ResizeObserver) new ResizeObserver(function(){size();wake();}).observe(cv);else size();
@@ -100,6 +100,49 @@
       b.addEventListener('click',function(e){if(e.detail===0){if(down) release();else press();}});
       b.addEventListener('contextmenu',function(e){e.preventDefault();});
       var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
+    },
+    // Черепаха всплывает раз в сто лет: нажатие — сто лет. Кольцо каждый раз не там.
+    turtle:function(box){
+      var years=0,at=-9,ring=226,x=96,wake=stage(box,draw),say=words(box,'Одно нажатие — сто лет.');
+      function draw(c,t){
+        var s=still?1.4:t-at,up=still?(years?1:0):s<1.3?s/1.3:s<2.6?1:Math.max(0,1-(s-2.6)/1.6),i;
+        up=up*up*(3-2*up);
+        c.strokeStyle='rgba(255,255,255,.4)';c.beginPath();for(i=10;i<=310;i+=5) c.lineTo(i,62+Math.sin(i*.05+t*1.3)*3);c.stroke();
+        c.save();c.translate(ring+Math.sin(t*.4)*5,62+Math.sin(ring*.05+t*1.3)*3);c.rotate(Math.sin(t*1.1)*.08);c.strokeStyle=WARM;c.beginPath();c.ellipse(0,0,19,6.5,0,0,6.3);c.stroke();c.beginPath();c.ellipse(0,0,11,3,0,0,6.3);c.stroke();c.restore();
+        c.save();c.translate(x,150-up*66);c.rotate(-.2-up*.75);c.strokeStyle='rgba(255,255,255,.9)';
+        c.beginPath();c.moveTo(-26,6);c.bezierCurveTo(-22,-18,20,-18,26,6);c.bezierCurveTo(12,13,-12,13,-26,6);
+        c.moveTo(25,3);c.bezierCurveTo(30,-8,37,-12,44,-12);c.bezierCurveTo(52,-12,54,-5,49,-1);c.bezierCurveTo(44,3,36,5,26,7);
+        i=Math.sin(t*3)*3;c.moveTo(-15,11);c.lineTo(-22-i,20);c.moveTo(12,11);c.lineTo(16+i,21);c.moveTo(-26,6);c.lineTo(-34,3);c.stroke();
+        c.fillStyle='#fff';c.beginPath();c.arc(44,-6,1.5,0,6.3);c.fill();c.restore();
+      }
+      var tell=['Мимо. Но воздух хороший.','Кольцо только что было тут. Лет сорок назад.','Опять мимо. Чайки делают вид, что не смотрят.','Почти! Если считать «почти» в километрах.','Ветер переменился. Он всегда меняется.'];
+      var b=el('button','btn','Всплыть');b.type='button';
+      b.addEventListener('click',function(){
+        // Время берём здесь, а не из draw: когда видна одна кнопка, холст не рисуется.
+        var now=performance.now()/1000;if(now-at<1.3) return;
+        years+=100;at=now;x=60+Math.random()*180;ring=30+Math.random()*260;
+        // Голова всплывает правее панциря: кольцо держим от неё подальше.
+        if(Math.abs(ring-x-28)<62) ring=x+28<160?x+28+62+Math.random()*30:x+28-62-Math.random()*30;
+        say.textContent='Прошло '+years+' лет. '+(years===700?'Можно и дальше. А можно заметить, что у тебя уже совпало: ты человек, и ты это читаешь.':tell[(years/100-1)%tell.length]);wake();
+      });
+      var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
+    },
+    // «Ок.» и всё, что к нему приписали. Нажимаешь — узнаёшь, было ли это в сообщении.
+    seam:function(box){
+      var left=0,row=el('div','live-row');
+      box.appendChild(el('p','live-msg','Ок.'));
+      var say=words(box,'Нажми на то, чего в сообщении не было.');
+      [['Обиделась',0],['Две буквы',1],['Это из-за вторника',0],['Меня не ценят',0],['Точка',1],['Она всегда так',0],['Надо ответить похолоднее',0]].forEach(function(w){
+        var b=el('button','quiet',w[0]),done=false;b.type='button';if(!w[1]) left++;
+        b.addEventListener('click',function(){
+          if(!left) return;
+          if(w[1]){say.textContent='«'+w[0]+'» — это там правда есть. Оставляем.';return;}
+          if(done) return;done=true;left--;b.classList.add('gone');b.setAttribute('aria-disabled','true');
+          say.textContent=left?'«'+w[0]+'» — нет, этого там не было. Осталось сочинённого: '+left+'.':'Готово. В сообщении две буквы и точка. Остальное можно спросить у человека. Или поставить чайник.';
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
     },
     // Один удар колокола. Слушаешь, пока он не кончится.
     bell:function(box){
