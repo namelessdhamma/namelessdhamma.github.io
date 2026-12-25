@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift|thanks" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -143,6 +143,31 @@
         if(came||!from){from=Date.now();came=false;n=0;clearInterval(timer);timer=setInterval(function(){if(part()===1){clearInterval(timer);done();}else if(still) wake();},250);}
         n++;hit=-1;b.textContent='Нажать ещё';
         say.textContent=n===1?'Вызов принят. Едет.':n<4?'Едет. С той же скоростью.':n<8?'Лифт не знает, что ты торопишься.':n<14?'Кнопка просила передать, что ей всё понятно с первого раза.':'Палец молодец. Лифт едет.';wake();
+      });
+      var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
+    },
+    // Кофе: каждый «а кто до него?» ставит в очередь ещё одного, до самого горизонта.
+    thanks:function(box){
+      var WHO=['Ты. Нажимаешь на кнопку. А кто был до тебя?','Продавец. Пробил пачку и сказал «хорошего дня».','Водитель. Вёз её ночью и пел, чтобы не уснуть.','Обжарщик. Нюхал дым и знал, что ещё минуту.','Матрос. Мешки, море, опять мешки.','Сборщица. Ягоды по одной, гора крутая.','Тот, кто посадил дерево. Знал, что ягоды будут года через три.','А ещё его повар, врач, сапожник и мама каждого из них. Дальше не разглядеть.'];
+      var n=1,shown=1,was=0,wake=stage(box,draw),say=words(box,WHO[0]);
+      function man(c,x,k,a,warm){
+        c.save();c.translate(x,164);c.scale(k,k);c.globalAlpha=a;c.lineWidth=2/Math.max(k,.35);c.strokeStyle=warm?WARM:'#fff';
+        c.beginPath();c.arc(0,-68,9,0,6.3);c.moveTo(0,-59);c.lineTo(0,-28);c.lineTo(-9,0);c.moveTo(0,-28);c.lineTo(9,0);c.moveTo(0,-50);c.lineTo(24,-42);c.moveTo(0,-50);c.lineTo(-11,-34);c.stroke();c.restore();
+      }
+      function draw(c,t){
+        shown=still?n:Math.min(n,shown+Math.min(.1,Math.max(0,t-was))*2);was=t;
+        c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(14,164);c.lineTo(306,164);c.stroke();
+        c.strokeStyle=WARM;c.beginPath();c.moveTo(262,132);c.lineTo(290,132);c.lineTo(290,150);c.quadraticCurveTo(290,163,276,163);c.quadraticCurveTo(262,163,262,150);c.closePath();c.moveTo(290,137);c.quadraticCurveTo(302,138,290,152);c.stroke();
+        c.globalAlpha=.7;[270,282].forEach(function(x){c.beginPath();for(var j=0;j<=10;j++) c.lineTo(x+Math.sin(j*.7+t*2)*2.4,124-j*2.4);c.stroke();});c.globalAlpha=1;
+        var x=236,k=1,i,m;
+        for(i=0;i<WHO.length-1;i++){m=Math.max(0,Math.min(1,shown-i));if(m) man(c,x,k,m*(1-i*.09),i===Math.min(n,7)-1);x-=46*k;k*=.8;}
+        m=Math.max(0,Math.min(1,shown-7));
+        for(i=0;m&&i<26;i++){man(c,x,k,m*.5*(1-i/26),false);x-=Math.max(1.6,40*k);k*=.86;}
+      }
+      var b=el('button','btn','А до него?');b.type='button';
+      b.addEventListener('click',function(){
+        n=n===WHO.length?1:n+1;if(n===1) shown=1;
+        say.textContent=WHO[n-1];b.textContent=n===WHO.length?'Сварить ещё':'А до него?';wake();
       });
       var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
     },
