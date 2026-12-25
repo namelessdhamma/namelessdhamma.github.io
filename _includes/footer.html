@@ -19,5 +19,5 @@
     <a href="{{ '/#dana' | relative_url }}">Поддержать</a>
     {%- endunless %}
   </nav>
-  <p class="motto-small">LIGHT IS NOT AN EFFECT — IT IS THE DHAMMA</p>
+  <p class="motto-small">{% if page.lang == 'en' %}The page ends here. The breath goes on.{% else %}Страница закончилась. Дыхание продолжается.{% endif %}</p>
 </footer>
