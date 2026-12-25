@@ -1,6 +1,6 @@
 {%- comment -%} Рисунок страницы. include.slug — ключ из _data/art.yml; нет рисунка — не выводится ничего. {%- endcomment -%}
-{%- assign a = site.data.art[include.slug] -%}
-{%- if a -%}
+{%- assign art_svg = site.data.art[include.slug] -%}
+{%- if art_svg -%}
 {%- capture fig -%}<circle cx="0" cy="-70" r="10"/><path d="M0-58C-16-56-19-46-18-34L-15-14M0-58C16-56 19-46 18-34L15-14M-18-42C-27-30-24-16-6-12M18-42C27-30 24-16 6-12M-38-4C-36-16-14-18 0-8C14-18 36-16 38-4C24 4-24 4-38-4Z"/>{%- endcapture -%}
-<svg class="art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">{{ a | replace: '[fig]', fig | replace: '<path ', '<path pathLength="1" ' | replace: '<circle ', '<circle pathLength="1" ' | replace: '<ellipse ', '<ellipse pathLength="1" ' }}</svg>
+<svg class="art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">{{ art_svg | replace: '[fig]', fig | replace: '<path ', '<path pathLength="1" ' | replace: '<circle ', '<circle pathLength="1" ' | replace: '<ellipse ', '<ellipse pathLength="1" ' }}</svg>
 {%- endif -%}
