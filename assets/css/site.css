@@ -302,3 +302,5 @@ main:focus{outline:none}
 .help{margin:44px 0 0;padding:20px 22px;border:1px solid rgba(255,255,255,.18);border-radius:20px;line-height:1.65;color:var(--text)}
 .cards.one{max-width:460px;margin:0 auto}
 .steps{margin-top:34px}
+/* место под подсказку занято всегда: иначе кнопка уезжает из-под пальца в миг касания */
+#t-mute[hidden]{display:block!important;visibility:hidden}
