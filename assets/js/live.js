@@ -313,7 +313,8 @@
       function lead(p){if(end) return;goal=Math.max(from,Math.min(to,p));cv.setAttribute('aria-valuenow',Math.round((goal-from)/(to-from)*100));wake();}
       function at(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)*320/r.width;}
       var grip=0;
-      cv.classList.add('hold');cv.removeAttribute('aria-hidden');cv.tabIndex=0;
+      cv.classList.add('hold');cv.style.touchAction='pan-y'; // вверх и вниз страница листается
+      cv.removeAttribute('aria-hidden');cv.tabIndex=0;
       [['role','slider'],['aria-label','Чаша: веди вправо, до стола'],['aria-valuemin',0],['aria-valuemax',100]].forEach(function(a){cv.setAttribute(a[0],a[1]);});
       cv.addEventListener('pointerdown',function(e){var p=at(e);if(e.button||finger!==null||end||Math.abs(p-x)>46) return;finger=e.pointerId;grip=p-goal;if(cv.setPointerCapture) cv.setPointerCapture(finger);});
       cv.addEventListener('pointermove',function(e){if(e.pointerId===finger) lead(at(e)-grip);});

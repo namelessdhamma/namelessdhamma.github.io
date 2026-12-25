@@ -39,6 +39,20 @@ permalink: /tools/
       <p>Одна строчка о том, что заметил. Хранится только у тебя.</p>
       <span class="more">Записать →</span>
     </a>
+    <a class="card" href="{{ '/opyty/' | relative_url }}">
+      {% include art.html slug="opyty" %}
+      <span class="kicker">Опыты</span>
+      <h2>Потрогать</h2>
+      <p>Лента без конца, полная чаша, соль в реке. Двенадцать опытов про твой ум.</p>
+      <span class="more">Нажать →</span>
+    </a>
+    <a class="card" href="{{ '/articles/spalos/' | relative_url }}">
+      {% include art.html slug="spalos" %}
+      <span class="kicker">Ночью</span>
+      <h2>Ночной экран</h2>
+      <p>Проведёт по телу и погаснет. Для тех, кому не спится.</p>
+      <span class="more">Открыть →</span>
+    </a>
     <a class="card" href="{{ '/mind-tides/' | relative_url }}">
       {% include art.html slug="tides" %}
       <span class="kicker">Игра</span>
@@ -54,22 +68,4 @@ permalink: /tools/
       <span class="more">Открыть →</span>
     </a>
   </div>
-  <section class="near" aria-labelledby="live-title">
-    <h2 id="live-title">Опыты прямо в статьях</h2>
-    <div class="tiles">
-      {% include tile.html url="/path/breath/" note="Держи кнопку, пока вдыхаешь. Дыхание нарисует само себя." %}
-      {% include tile.html url="/articles/voda/" note="Пять чаш с водой. Найди пятно на носу." %}
-      {% include tile.html url="/articles/sol/" note="Щепотка одна. Добавляй воды." %}
-      {% include tile.html url="/articles/cherepaha/" note="Нажатие — сто лет. Попадёшь головой в кольцо?" %}
-      {% include tile.html url="/articles/ok/" note="Вычеркни то, чего в сообщении не было." %}
-      {% include tile.html url="/articles/slon/" note="Слон в темноте. Свети, куда хочешь." %}
-      {% include tile.html url="/path/string/" note="Струна: слабо, туго, в самый раз." %}
-      {% include tile.html url="/articles/hozyayka/" note="Поймай злость, пока она только в бровях." %}
-      {% include tile.html url="/articles/chasha/" note="Пронеси чашу через толпу и не расплескай." %}
-      {% include tile.html url="/articles/obezyana/" note="Найди в ленте погоду. Лента не кончается." %}
-      {% include tile.html url="/articles/pesok/" note="Напиши обиду на камне, на песке и на воде." %}
-      {% include tile.html url="/articles/spalos/" note="Ночной экран. Проведёт по телу и погаснет." %}
-      {% include tile.html url="/articles/chashka/" note="Один удар. Послушай, как звук кончается." %}
-    </div>
-  </section>
 </div>

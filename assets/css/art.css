@@ -201,3 +201,9 @@
 .night.dark p{opacity:0!important}
 @media(prefers-reduced-motion:no-preference){.night p{transition:opacity 2.4s}}
 .live .gone{opacity:.42;text-decoration:line-through;cursor:default}
+/* ---------- /opyty/ ---------- */
+.opyt{margin-top:64px;text-align:center}
+.prose.opyt h2{margin:0 0 6px;text-align:center}
+.prose.opyt h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.prose.opyt>p{margin:0;color:var(--muted)}
+.opyt .live{margin:22px 0 14px}

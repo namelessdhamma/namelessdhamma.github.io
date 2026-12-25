@@ -10,7 +10,7 @@ scripts: [/assets/js/live.js]
 <header class="page-head">
 <p class="eyebrow">Start here</p>
 <h1 class="page-title">Everything pops into your head at once?</h1>
-<p class="lead">That is not a fault. That is where everyone begins.</p>
+<p class="lead">That’s not a flaw. That’s where everyone starts.</p>
 </header>
 {% include art.html slug="start" %}
 <div class="prose" markdown="1">
@@ -21,7 +21,7 @@ Did you get to four and remember you owe your mother a call? Or did you reach te
 
 ## So what was that?
 
-The mind is a schoolboy looking for any excuse to slip out of class. Forbidding it doesn’t work; many have tried. But you can notice that he’s gone, and quietly walk him back.
+The mind is a schoolboy looking for any excuse to slip out of class. Telling him not to doesn’t work; plenty have tried. But you can notice that he’s gone, and quietly walk him back.
 
 That is meditation. Not “think of nothing”, but “oh, he’s off again”, and back to the breath. No scolding. He ran away a hundred times and you came back a hundred times? Good session.
 
@@ -35,7 +35,7 @@ Nothing deep is required. Just know: this one is long, this one is short. The Bu
 
 A chair is fine. So is a cushion, and so is the edge of the bed. Sit up the way you do when something interesting is about to happen: awake, but not on parade. Hands wherever they don’t bother you.
 
-If a leg hurts, move it. Nobody hands out medals for knees.
+If a leg hurts, move it. Nobody hands out medals for sore knees.
 
 ## A sieve, not a sack
 

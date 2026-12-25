@@ -1,0 +1,13 @@
+# Опыты на /opyty/: kind — вид из assets/js/live.js, url — статья, где он живёт.
+- { kind: feed, url: /articles/obezyana/, title: "Узнать погоду", text: "Всего одно дело, на минуту." }
+- { kind: bowl, url: /articles/chasha/, title: "Донести и не расплескать", text: "Чаша полная, вокруг толпа, и все тебя зовут." }
+- { kind: brow, url: /articles/hozyayka/, title: "Поймать злость в бровях", text: "Потом она переедет в голос, и будет поздно." }
+- { kind: water, url: /articles/voda/, title: "Найти пятно на носу", text: "Лицо одно. Вода разная." }
+- { kind: sand, url: /articles/pesok/, title: "Записать обиду", text: "Вопрос только в том, на чём." }
+- { kind: breath, url: /path/breath/, title: "Нарисовать вдох", text: "Художником быть не надо, оно само." }
+- { kind: seam, url: /articles/ok/, title: "Вычеркнуть лишнее", text: "Прислали две буквы. Остальное дописал ты." }
+- { kind: salt, url: /articles/sol/, title: "Посолить реку", text: "Щепотка всё время одна и та же." }
+- { kind: elephant, url: /articles/slon/, title: "Осветить слона", text: "Фонарик маленький, слон большой." }
+- { kind: string, url: /path/string/, title: "Настроить струну", text: "Перетянуть так же легко, как недотянуть." }
+- { kind: bell, url: /articles/chashka/, title: "Дослушать до конца", text: "Не «почти кончилось», а совсем. Лучше со звуком." }
+- { kind: turtle, url: /articles/cherepaha/, title: "Попасть головой в кольцо", text: "Черепаха слепая, океан большой, торопиться некуда." }

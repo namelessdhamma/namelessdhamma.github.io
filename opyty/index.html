@@ -1,0 +1,25 @@
+---
+title: "Потрогать"
+description: "Двенадцать маленьких опытов про ум: лента без конца, чаша с маслом, злость в бровях, соль в реке. Нажимай, веди пальцем и смотри, что будет."
+image: /assets/og/opyty.jpg
+permalink: /opyty/
+scripts: [/assets/js/live.js]
+---
+<div class="page tool">
+  <header class="page-head">
+    <p class="eyebrow">Опыты</p>
+    <h1 class="page-title">Потрогать</h1>
+    <p class="lead">Двенадцать маленьких опытов про твой ум. Читать почти не надо, надо нажимать.</p>
+  </header>
+  {%- for x in site.data.live %}
+  {%- assign xp = site.pages | where: "url", x.url | first %}
+  <section class="prose opyt" aria-labelledby="o-{{ x.kind }}">
+    <h2 id="o-{{ x.kind }}">{{ x.title }}</h2>
+    <p>{{ x.text }}</p>
+    <div class="live" data-live="{{ x.kind }}" hidden></div>
+    <p class="opyt-more">Об этом: <a href="{{ x.url }}">{{ xp.title }}</a></p>
+  </section>
+  {%- endfor %}
+  <noscript><p class="hint">Опытам нужен JavaScript. Зато дышать можно и без него.</p></noscript>
+  <p class="btn-row"><a class="btn" href="/timer/?min=5">А теперь без экрана: пять минут</a></p>
+</div>
