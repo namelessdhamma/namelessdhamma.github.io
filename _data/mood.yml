@@ -3,7 +3,8 @@
 - { q: "Тревожно", url: /path/restless/ }
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
-- { q: "Завидую", url: /articles/lestnitsa/ }
+- { q: "Завидую", url: /articles/radost-za/ }
+- { q: "Все лучше меня", url: /articles/lestnitsa/ }
 - { q: "Чувствую вину", url: /articles/vina/ }
 - { q: "Похвалили", url: /articles/pohvala/ }
 - { q: "Скучно", url: /path/neutral/ }
@@ -13,6 +14,7 @@
 - { q: "Мне ответили «ок.»", url: /articles/ok/ }
 - { q: "Не знаю, кому верить", url: /articles/komu-verit/ }
 - { q: "Спорим", url: /articles/slon/ }
+- { q: "Устаю помогать", url: /articles/akrobat/ }
 - { q: "Работа и ипотека", url: /articles/ipoteka/ }
 - { q: "Что-то болит", url: /path/pain/, day: false }
 - { q: "Ничего не чувствую", url: /articles/led/, day: false }
