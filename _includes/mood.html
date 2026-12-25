@@ -1,0 +1,12 @@
+{%- comment -%} Выбор статьи по настроению. Работает без скриптов: кнопки — радио внутри своих ярлыков (иначе браузер прокручивает страницу к радио), плитка показывается через :has. Скрипт только меняет, что открыто сначала, раз в день. {%- endcomment -%}
+<div class="mood" role="radiogroup" aria-labelledby="mood-title">
+
+<div class="mood-chips">{% for m in site.data.mood %}<label><input type="radio" name="mood" id="mood-{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>{{ m.q }}</label>{% endfor %}</div>
+<div class="mood-out">{% for m in site.data.mood %}<div>{% include tile.html url=m.url %}</div>{% endfor %}</div>
+<style>
+{%- for m in site.data.mood %}{% assign i = forloop.index -%}
+.mood:has(#mood-{{ i }}:checked)>.mood-out>:nth-child({{ i }}){display:block}
+{%- endfor %}
+</style>
+<script>(function(){var d=[{% for m in site.data.mood %}{% unless m.day == false %}{{ forloop.index }},{% endunless %}{% endfor %}],n=new Date();document.getElementById('mood-'+d[Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)%d.length]).checked=true})()</script>
+</div>

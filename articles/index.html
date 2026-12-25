@@ -11,6 +11,10 @@ layout: default
     <p class="lead">Одна идея, один образ, одна проверка на себе.</p>
     <hr class="glow-line">
   </header>
+  <section class="mood-block">
+    <h2 id="mood-title">Что с тобой сегодня?</h2>
+    {% include mood.html %}
+  </section>
   {%- assign first = site.pages | where: "url", "/articles/citta/" | first %}
   <div class="cards one">
     <a class="card" href="{{ first.url | relative_url }}">
