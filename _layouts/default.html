@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  {% seo %}
+  {% assign find = site.data.seo[page.url] -%}
+  <title>{% if find %}{{ find }} · {{ page.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  {% seo title=false %}
   <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon-192x192.png' | relative_url }}">
