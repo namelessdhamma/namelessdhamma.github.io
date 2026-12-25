@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -236,6 +236,39 @@
           on=true;p=0;t0=performance.now();hold=1500+Math.random()*3500;span=7000+Math.random()*4000;b.textContent='Заметил!';say.textContent='Смотри на лицо. Начал хмуриться — жми.';}
         wake();
       });
+    },
+    // Лента: жмёшь «Дальше», и она не кончается. Кончается она, если три вдоха не жать.
+    feed:function(box){
+      var posts=['Капибара приняла ванну. Четыре миллиона просмотров.','Семь ошибок при хранении укропа. Пятая вас удивит.','Твой одноклассник купил лодку. Маленькую.','Спор о том, кладут ли в борщ фасоль. 312 комментариев, все сердитые.','Тест: какой ты подоконник?','Чужой отпуск, фото 1 из 48.','Кот смотрит в стену. Почему он туда смотрит?','Кто-то ответил на твой комментарий позапрошлой весны.','Десять признаков, что вам показывают десять признаков.','Капибара приняла ванну. Да, та же самая.'];
+      var n=0,at=0,off=0,goal=0,end=0,was=0,BREATH=5,wake=stage(box,draw,true),say=words(box,'Ты зашёл узнать погоду. Она где-то тут, чуть ниже. Жми «Дальше».');
+      function sec(){return performance.now()/1000;}
+      function draw(c,t){
+        var T=sec(),wait=n&&!end?T-at:0,h=Math.min(.1,Math.max(0,t-was)),dark=end?Math.min(1,(T-end)/1.2):0,p=(wait%BREATH)/BREATH,b=p<.4?Math.sin(p/.4*1.5708):Math.cos((p-.4)/.6*1.5708),i,y,k;
+        was=t;off=still?goal:off+(goal-off)*(1-Math.exp(-9*h));
+        // Свет вокруг телефона дышит, пока не жмёшь.
+        if(wait>.6||end){c.globalAlpha=end?.9:.75;c.strokeStyle=WARM;c.lineWidth=1.6;c.beginPath();c.arc(160,90,end?88:76+(still?12:b*12),0,6.3);c.stroke();c.lineWidth=2;c.globalAlpha=1;}
+        for(i=0;i<3;i++){k=end||wait>=(i+1)*BREATH;c.beginPath();c.arc(268,72+i*18,4,0,6.3);if(k){c.fillStyle=WARM;c.fill();}else if(n){c.strokeStyle='rgba(255,255,255,.35)';c.stroke();}}
+        c.fillStyle='#050505';c.strokeStyle='rgba(255,255,255,.88)';c.beginPath();c.roundRect?c.roundRect(118,14,84,152,12):c.rect(118,14,84,152);c.fill();c.stroke();
+        c.save();c.beginPath();c.rect(122,24,76,132);c.clip();c.globalAlpha=1-dark;
+        for(i=Math.floor(off/46)-1;i<off/46+4;i++){
+          y=28+i*46-off;if(i<0) continue;
+          c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.3;c.strokeRect(126,y,68,40);
+          c.beginPath();if(i%3===0){c.arc(140,y+15,7,0,6.3);}else if(i%3===1){c.moveTo(132,y+23);c.lineTo(140,y+9);c.lineTo(148,y+23);c.closePath();}else{c.moveTo(133,y+9);c.lineTo(147,y+9);c.lineTo(147,y+22);c.lineTo(133,y+22);c.closePath();}
+          c.moveTo(154,y+11);c.lineTo(188,y+11);c.moveTo(154,y+19);c.lineTo(178+(i%2)*8,y+19);c.moveTo(132,y+32);c.lineTo(172+(i%4)*5,y+32);c.stroke();
+        }
+        c.restore();c.globalAlpha=1;
+        if(n&&!end&&wait>=3*BREATH){
+          end=T;b1.textContent='Ещё раз';
+          say.textContent='Три вдоха, и лента кончилась. '+(n>1?'Карточек было '+n+', а погоды ни одной. ':'')+'Она, кстати, за окном.';
+        }
+        return n>0&&(!end||dark<1);
+      }
+      var b1=el('button','btn','Дальше'),row=el('div','live-row');b1.type='button';
+      b1.addEventListener('click',function(){
+        if(end){end=n=off=goal=0;b1.textContent='Дальше';say.textContent='Ты зашёл узнать погоду. Снова. Жми «Дальше».';wake();return;}
+        n++;at=sec();goal+=46;say.textContent=posts[(n-1)%posts.length]+(n===4||n===9?' А если три вдоха не жать?':'');wake();
+      });
+      row.appendChild(b1);box.appendChild(row);
     },
     // Чаша с маслом: веди пальцем через толпу. Дёрнул — плеснуло.
     bowl:function(box){
