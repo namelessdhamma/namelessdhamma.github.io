@@ -13,3 +13,4 @@
 - { kind: bell, url: /articles/chashka/, title: "Дослушать до конца", text: "Не «почти кончилось», а совсем. Лучше со звуком." }
 - { kind: turtle, url: /articles/cherepaha/, title: "Попасть головой в кольцо", text: "Черепаха слепая, океан большой, торопиться некуда." }
 - { kind: thanks, url: /articles/spasibo/, title: "Найти, кто сварил кофе", text: "Подсказка: не только ты." }
+- { kind: closet, url: /articles/dve-pravdy/, title: "Разобрать шкаф", text: "И поймать миг, когда он перестал быть шкафом." }

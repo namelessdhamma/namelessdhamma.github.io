@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift|thanks" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift|thanks|closet" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -169,6 +169,29 @@
       b.addEventListener('click',function(){
         n=n===WHO.length?1:n+1;if(n===1) shown=1;
         say.textContent=WHO[n-1];b.textContent=n===WHO.length?'Сварить ещё':'А до него?';wake();
+      });
+      var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
+    },
+    // Шкаф: каждое нажатие уносит деталь на пол. Доски те же, а шкафа нет.
+    closet:function(box){
+      var SAY=['Шкаф. Вешай рубашку.','Без дверцы. Но шкаф же?','Без обеих. Шкаф. Проветривается.','Полки вынули. Ну… почти шкаф.','Крышу сняли. Рамка какая-то.','Куча досок. Ничего не пропало, всё здесь. А когда он перестал быть шкафом?'];
+      // Деталь: где стоит в шкафу и где лежит на полу — x, y, ширина, высота, на каком шаге её сняли.
+      var P=[[122,46,38,112,1,18,60,38,104],[160,46,38,112,2,264,60,38,104],[124,84,72,4,3,66,158,72,4],[124,120,72,4,3,182,158,72,4],[118,40,84,5,4,118,151,84,5],[118,45,4,117,5,102,142,117,4],[198,45,4,117,5,100,133,117,4]];
+      var n=0,at=P.map(function(){return 0;}),was=0,wake=stage(box,draw),say=words(box,SAY[0]);
+      function draw(c,t){
+        var dt=Math.min(.05,Math.max(0,t-was));was=t;
+        c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(10,164);c.lineTo(310,164);c.stroke();
+        for(var i=P.length-1;i>=0;i--){
+          var p=P[i],to=n>=p[4]?1:0,k=at[i]=still?to:at[i]+(to-at[i])*Math.min(1,dt*7),m=function(a,b){return a+(b-a)*k;};
+          var x=m(p[0],p[5]),y=m(p[1],p[6])-Math.sin(k*3.14)*14,w=m(p[2],p[7]),h=m(p[3],p[8]);
+          c.strokeStyle='#fff';c.fillStyle='#050505';c.beginPath();c.rect(x,y,w,h);c.fill();c.stroke();
+          if(i<2){c.strokeStyle=WARM;c.beginPath();c.moveTo(x+(i?7:w-7),y+h*.45);c.lineTo(x+(i?7:w-7),y+h*.45+12);c.stroke();}
+        }
+      }
+      var b=el('button','btn','Отвинтить');b.type='button';
+      b.addEventListener('click',function(){
+        n=(n+1)%SAY.length;say.textContent=n?SAY[n]:'Снова шкаф. Рубашку можно вешать.';
+        b.textContent=n===SAY.length-1?'Собрать обратно':'Отвинтить';wake();
       });
       var row=el('div','live-row');row.appendChild(b);box.appendChild(row);
     },
