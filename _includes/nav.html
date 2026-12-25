@@ -1,13 +1,14 @@
 {%- capture links -%}
 {%- for item in site.data.nav -%}
-<a href="{{ item.url | relative_url }}"{% if page.url != "/" and item.url != "/" and page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+<a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
 {%- endfor -%}
 {%- endcapture -%}
+<a class="skip" href="#main">К содержанию</a>
 <header class="site-head">
   <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/favicon-32x32.png' | relative_url }}" alt="" width="30" height="30">Nameless Dhamma</a>
-  <nav class="nav" aria-label="Разделы">{{ links }}</nav>
+  <nav class="nav" aria-label="Разделы">{{ links }}<a class="pill" href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a></nav>
   <details class="nav-menu">
-    <summary aria-label="Открыть меню">Меню</summary>
-    <nav class="nav" aria-label="Разделы">{{ links }}</nav>
+    <summary>Меню</summary>
+    <nav class="nav" aria-label="Разделы">{{ links }}<a href="{{ '/#links' | relative_url }}">Сеть ND</a><a href="{{ '/#dana' | relative_url }}">Поддержать</a><a class="pill" href="https://t.me/Kickfromvoid" rel="noopener">Подписаться в Telegram</a></nav>
   </details>
 </header>

@@ -2,13 +2,10 @@
 title: "Глоссарий: читта и 52 спутника ума"
 description: "Словарь Абхидхаммы простым языком: читта, четасики и все 52 спутника ума на пали и по-русски — от внимания и чувства до жадности, доброты и мудрости."
 permalink: /glossary/
-schema:
-  "@context": "https://schema.org"
-  "@type": "DefinedTermSet"
-  name: "Глоссарий Nameless Dhamma: 52 четасики"
-  inLanguage: "ru"
-  url: "https://namelessdhamma.org/glossary/"
+scripts: [/assets/js/glossary.js]
 ---
+{%- capture terms -%}[{%- for g in site.data.cetasikas -%}{%- for t in g.items -%}{"@type":"DefinedTerm","name":{{ t.ru | jsonify }},"alternateName":{{ t.pali | jsonify }},"description":{{ t.desc | jsonify }},"url":"{{ site.url }}/glossary/#{{ t.id }}"}{% unless forloop.last %},{% endunless %}{%- endfor -%}{% unless forloop.last %},{% endunless %}{%- endfor -%}]{%- endcapture -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"52 спутника ума (четасики)","inLanguage":"ru","url":"{{ site.url }}/glossary/","hasDefinedTerm":{{ terms }}}</script>
 <div class="page">
   <header class="page-head">
     <p class="eyebrow">Словарь</p>
@@ -29,6 +26,12 @@ schema:
     </dl>
   </section>
 
+  <div class="filter">
+    <label for="term-filter" class="sr-only">Найти слово</label>
+    <input id="term-filter" type="search" placeholder="Найти: внимание, lobha, зависть…" autocomplete="off">
+    <p class="filter-empty" id="filter-empty" hidden>Такого спутника нет. Может, он в другой свите?</p>
+  </div>
+
   <nav class="toc" aria-label="Группы спутников">
     {%- for g in site.data.cetasikas %}<a href="#{{ g.key }}">{{ g.title }}</a>{% endfor %}
   </nav>
@@ -39,7 +42,7 @@ schema:
     <p>{{ g.note }}</p>
     <dl class="terms">
       {%- for t in g.items %}
-      <div class="term" id="{{ t.id }}"><dt>{{ t.ru }}</dt><dd lang="pi">{{ t.pali }}</dd></div>
+      <div class="term" id="{{ t.id }}"><dt>{{ t.ru }} <span class="pali" lang="pi">{{ t.pali }}</span></dt><dd>{{ t.desc }}</dd></div>
       {%- endfor %}
     </dl>
   </section>

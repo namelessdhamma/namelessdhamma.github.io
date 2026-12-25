@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Nameless Dhamma — статьи</title>
+  <link>{{ site.url }}/articles/</link>
+  <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>{{ site.description | xml_escape }}</description>
+  <language>ru</language>
+  {%- assign items = site.pages | where_exp: "p", "p.url contains '/articles/'" | where_exp: "p", "p.url != '/articles/'" | sort: "date" | reverse %}
+  {%- for p in items %}
+  <item>
+    <title>{{ p.title | xml_escape }}</title>
+    <link>{{ p.url | absolute_url }}</link>
+    <guid>{{ p.url | absolute_url }}</guid>
+    <pubDate>{{ p.date | date_to_rfc822 }}</pubDate>
+    <description>{{ p.description | xml_escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

@@ -1,5 +1,4 @@
+- { title: "Начать здесь", url: "/start/" }
 - { title: "Статьи", url: "/articles/" }
 - { title: "Глоссарий", url: "/glossary/" }
 - { title: "Инструменты", url: "/tools/" }
-- { title: "Сеть ND", url: "/#links" }
-- { title: "Поддержать", url: "/#dana" }

@@ -1,15 +1,41 @@
 ---
 layout: default
 ---
-<article class="article" itemscope itemtype="https://schema.org/Article">
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<article class="article">
+  <nav class="crumbs" aria-label="Вы здесь">
+    <a href="{{ '/' | relative_url }}">Главная</a>
+    {%- if page.url contains '/articles/' %} <span aria-hidden="true">/</span> <a href="{{ '/articles/' | relative_url }}">Статьи</a>{% endif %}
+  </nav>
   <header class="article-head">
     {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
-    <h1 class="page-title" itemprop="headline">{{ page.title }}</h1>
+    <h1 class="page-title">{{ page.title }}</h1>
     {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
-    <p class="meta">{% if page.read_minutes %}{{ page.read_minutes }} мин чтения · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%d.%m.%Y" }}</time></p>
+    <p class="meta">{% if page.read_minutes %}{{ page.read_minutes }} мин чтения{% endif %}{% if page.url contains '/articles/' %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>{% endif %}</p>
   </header>
-  <div class="prose" itemprop="articleBody">
+  <div class="prose">
     {{ content }}
   </div>
+
+  {%- if page.faq %}
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Коротко о главном</h2>
+    {%- for f in page.faq %}
+    <details{% if forloop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {%- endfor %}
+  </section>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+  {%- endif %}
+
+  {%- assign share_url = page.url | absolute_url | url_encode %}
+  {%- assign share_text = page.title | url_encode %}
+  <div class="share" aria-label="Поделиться">
+    <span>Поделиться:</span>
+    <a href="https://t.me/share/url?url={{ share_url }}&amp;text={{ share_text }}" rel="noopener" target="_blank">Telegram</a>
+    <a href="https://vk.com/share.php?url={{ share_url }}" rel="noopener" target="_blank">VK</a>
+    <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">Скопировать ссылку</button>
+  </div>
+
   {% include subscribe.html %}
 </article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"{{ site.url }}/"}{% if page.url contains '/articles/' %},{"@type":"ListItem","position":2,"name":"Статьи","item":"{{ site.url }}/articles/"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}{% else %},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}{% endif %}]}</script>

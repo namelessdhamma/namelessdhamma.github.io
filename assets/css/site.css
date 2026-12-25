@@ -154,3 +154,41 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
   80%{filter:sepia(.85) saturate(2.2) hue-rotate(-110deg) brightness(1.06) contrast(1.05)}
   100%{filter:sepia(.85) saturate(2.6) hue-rotate(0deg) brightness(1.06) contrast(1.05)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- улучшения: доступность, удержание, поиск ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:999px;background:#fff;color:#000;font-family:var(--sans);text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.nav .pill{color:#fff;padding:7px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.05)}
+.nav .pill:hover{border-color:rgba(255,255,255,.6);box-shadow:0 0 14px rgba(255,255,255,.18)}
+.nav-menu .nav .pill{margin-top:6px;text-align:center}
+
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;pointer-events:none}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,rgba(255,190,120,.9),#fff);box-shadow:0 0 10px rgba(255,255,255,.6);transform:scaleX(0);transform-origin:0 50%}
+.crumbs{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.4);text-align:center;margin-bottom:22px}
+.crumbs a{color:rgba(255,255,255,.55);text-decoration:none}
+.crumbs a:hover{color:#fff}
+
+.faq{margin:48px 0 0}
+.faq h2{margin:0 0 16px;font-weight:400;font-size:1.6rem}
+.faq details{border:1px solid rgba(255,255,255,.13);border-radius:18px;margin:0 0 10px;background:rgba(255,255,255,.02)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 46px 16px 20px;position:relative;font-size:1.08rem;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.5);font-family:var(--sans)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted);line-height:1.7}
+
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:40px 0 0;font-family:var(--sans);font-size:.86rem;color:rgba(255,255,255,.45)}
+.share a,.share button{font:inherit;cursor:pointer;color:rgba(255,255,255,.75);text-decoration:none;padding:8px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:none}
+.share a:hover,.share button:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+
+.filter{max-width:520px;margin:-14px auto 26px}
+.filter input{width:100%;font:inherit;font-family:var(--sans);font-size:16px;color:#fff;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.filter input::placeholder{color:rgba(255,255,255,.38)}
+.filter input:focus{outline:none;border-color:rgba(255,255,255,.5);box-shadow:0 0 16px rgba(255,255,255,.12)}
+.filter-empty{text-align:center;color:var(--muted);margin:14px 0 0}
+.term .pali{display:block;margin-top:2px;font-size:.84rem;font-style:italic;color:rgba(255,255,255,.45)}
+.term dd{color:rgba(255,255,255,.62)}
+.prose ol{padding-left:1.4em}
+.try ol{margin:.4em 0 0}

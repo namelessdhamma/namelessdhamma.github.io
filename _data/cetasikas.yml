@@ -2,79 +2,79 @@
   title: "7 всеобщих"
   note: "Свита, которая не пропускает ни одного мгновения. Где бы ни вспыхнула читта, эти семеро уже рядом."
   items:
-    - { pali: "Phassa", ru: "Контакт", id: "phassa" }
-    - { pali: "Vedanā", ru: "Чувство", id: "vedana" }
-    - { pali: "Saññā", ru: "Распознавание", id: "sanna" }
-    - { pali: "Cetanā", ru: "Воление", id: "cetana" }
-    - { pali: "Ekaggatā", ru: "Однонаправленность", id: "ekaggata" }
-    - { pali: "Jīvitindriya", ru: "Жизненная способность", id: "jivitindriya" }
-    - { pali: "Manasikāra", ru: "Внимание", id: "manasikara" }
+    - { pali: "Phassa", ru: "Контакт", id: "phassa", desc: "Касание: глаз встретил картинку, и миг начался. С него стартует любой опыт." }
+    - { pali: "Vedanā", ru: "Чувство", id: "vedana", desc: "Вкус мгновения: приятно, неприятно или никак." }
+    - { pali: "Saññā", ru: "Распознавание", id: "sanna", desc: "Узнаёт и вешает ярлык: «это синее», «это мама». Память на метки." }
+    - { pali: "Cetanā", ru: "Воление", id: "cetana", desc: "Намерение. Собирает остальных спутников за работу, из него растёт камма." }
+    - { pali: "Ekaggatā", ru: "Однонаправленность", id: "ekaggata", desc: "Держит ум на одном предмете. Зерно сосредоточения." }
+    - { pali: "Jīvitindriya", ru: "Жизненная способность", id: "jivitindriya", desc: "Поддерживает жизнь всей свиты, пока длится миг." }
+    - { pali: "Manasikāra", ru: "Внимание", id: "manasikara", desc: "Руль: поворачивает ум к предмету." }
 - key: occasional
   title: "6 отдельных"
   note: "Заходят по случаю. Могут прийти и с хорошей компанией, и с плохой."
   items:
-    - { pali: "Vitakka", ru: "Направление ума", id: "vitakka" }
-    - { pali: "Vicāra", ru: "Удержание ума", id: "vicara" }
-    - { pali: "Adhimokkha", ru: "Решимость", id: "adhimokkha" }
-    - { pali: "Viriya", ru: "Усилие", id: "viriya" }
-    - { pali: "Pīti", ru: "Восторг", id: "piti" }
-    - { pali: "Chanda", ru: "Желание действовать", id: "chanda" }
+    - { pali: "Vitakka", ru: "Направление ума", id: "vitakka", desc: "Ставит ум на предмет, как пчела садится на цветок." }
+    - { pali: "Vicāra", ru: "Удержание ума", id: "vicara", desc: "Продолжает разглядывать предмет, как пчела кружит над цветком." }
+    - { pali: "Adhimokkha", ru: "Решимость", id: "adhimokkha", desc: "«Да, это так». Уверенное решение без колебаний." }
+    - { pali: "Viriya", ru: "Усилие", id: "viriya", desc: "Энергия. Подпирает остальных, как подпорка старый дом." }
+    - { pali: "Pīti", ru: "Восторг", id: "piti", desc: "Радостный интерес: от лёгких мурашек до подъёма во всём теле." }
+    - { pali: "Chanda", ru: "Желание действовать", id: "chanda", desc: "«Хочу сделать». Хотеть приготовить ужин ещё не жадность." }
 - key: unwholesome
   title: "14 неблагих"
   note: "Гости, после которых в доме беспорядок. Хорошая новость: каждый из них может просто не прийти."
   items:
-    - { pali: "Moha", ru: "Заблуждение", id: "moha" }
-    - { pali: "Ahirika", ru: "Бесстыдство", id: "ahirika" }
-    - { pali: "Anottappa", ru: "Безбоязненность проступка", id: "anottappa" }
-    - { pali: "Uddhacca", ru: "Возбуждение", id: "uddhacca" }
-    - { pali: "Lobha", ru: "Влечение", id: "lobha" }
-    - { pali: "Diṭṭhi", ru: "Воззрение", id: "ditthi" }
-    - { pali: "Māna", ru: "Самомнение", id: "mana" }
-    - { pali: "Dosa", ru: "Отвращение", id: "dosa" }
-    - { pali: "Issā", ru: "Зависть", id: "issa" }
-    - { pali: "Macchariya", ru: "Скупость", id: "macchariya" }
-    - { pali: "Kukkucca", ru: "Сожаление", id: "kukkucca" }
-    - { pali: "Thīna", ru: "Косность", id: "thina" }
-    - { pali: "Middha", ru: "Оцепенение", id: "middha" }
-    - { pali: "Vicikicchā", ru: "Сомнение", id: "vicikiccha" }
+    - { pali: "Moha", ru: "Заблуждение", id: "moha", desc: "Слепота к тому, как есть на самом деле. Есть в каждом неблагом миге." }
+    - { pali: "Ahirika", ru: "Бесстыдство", id: "ahirika", desc: "Не стыдно поступить дурно." }
+    - { pali: "Anottappa", ru: "Безбоязненность проступка", id: "anottappa", desc: "Не страшно последствий дурного." }
+    - { pali: "Uddhacca", ru: "Возбуждение", id: "uddhacca", desc: "Ум скачет и не находит покоя." }
+    - { pali: "Lobha", ru: "Влечение", id: "lobha", desc: "Прилипание: «хочу», «моё». Работает как клей." }
+    - { pali: "Diṭṭhi", ru: "Воззрение", id: "ditthi", desc: "Ошибочный взгляд, например «это тело и есть я»." }
+    - { pali: "Māna", ru: "Самомнение", id: "mana", desc: "Сравнение себя: «я лучше», «я хуже», «я не хуже»." }
+    - { pali: "Dosa", ru: "Отвращение", id: "dosa", desc: "Отталкивание: от лёгкого раздражения до ярости." }
+    - { pali: "Issā", ru: "Зависть", id: "issa", desc: "Не выносит чужой удачи." }
+    - { pali: "Macchariya", ru: "Скупость", id: "macchariya", desc: "Прячет своё, чтобы другим не досталось." }
+    - { pali: "Kukkucca", ru: "Сожаление", id: "kukkucca", desc: "Грызёт за сделанное и несделанное." }
+    - { pali: "Thīna", ru: "Косность", id: "thina", desc: "Вялость ума, как масло на холоде." }
+    - { pali: "Middha", ru: "Оцепенение", id: "middha", desc: "Вялость свиты. Сонливость и туман." }
+    - { pali: "Vicikicchā", ru: "Сомнение", id: "vicikiccha", desc: "«А вдруг не так?» Колебание, которое мешает решить." }
 - key: beautifulUniversal
   title: "19 прекрасных всеобщих"
   note: "Приходят всей командой, когда миг светлый. Если есть один, есть все девятнадцать."
   items:
-    - { pali: "Saddhā", ru: "Доверие", id: "saddha" }
-    - { pali: "Sati", ru: "Памятование", id: "sati" }
-    - { pali: "Hiri", ru: "Нравственный стыд", id: "hiri" }
-    - { pali: "Ottappa", ru: "Нравственная осторожность", id: "ottappa" }
-    - { pali: "Alobha", ru: "Не-жажда", id: "alobha" }
-    - { pali: "Adosa", ru: "Не-отвращение", id: "adosa" }
-    - { pali: "Tatramajjhattatā", ru: "Равновесие ума", id: "tatramajjhattata" }
-    - { pali: "Kāyapassaddhi", ru: "Успокоение факторов", id: "kayapassaddhi" }
-    - { pali: "Cittapassaddhi", ru: "Успокоение сознания", id: "cittapassaddhi" }
-    - { pali: "Kāyalahutā", ru: "Лёгкость факторов", id: "kayalahuta" }
-    - { pali: "Cittalahutā", ru: "Лёгкость сознания", id: "cittalahuta" }
-    - { pali: "Kāyamudutā", ru: "Мягкость факторов", id: "kayamuduta" }
-    - { pali: "Cittamudutā", ru: "Мягкость сознания", id: "cittamuduta" }
-    - { pali: "Kāyakammaññatā", ru: "Работоспособность факторов", id: "kayakammannata" }
-    - { pali: "Cittakammaññatā", ru: "Работоспособность сознания", id: "cittakammannata" }
-    - { pali: "Kāyapāguññatā", ru: "Умелость факторов", id: "kayapagunnata" }
-    - { pali: "Cittapāguññatā", ru: "Умелость сознания", id: "cittapagunnata" }
-    - { pali: "Kāyujukatā", ru: "Прямота факторов", id: "kayujukata" }
-    - { pali: "Cittujukatā", ru: "Прямота сознания", id: "cittujukata" }
+    - { pali: "Saddhā", ru: "Доверие", id: "saddha", desc: "Ясная уверенность в добром. Делает ум прозрачным, как отстоявшаяся вода." }
+    - { pali: "Sati", ru: "Памятование", id: "sati", desc: "Не даёт забыть и держит ум у предмета. Привратник у ворот." }
+    - { pali: "Hiri", ru: "Нравственный стыд", id: "hiri", desc: "Стыдно сделать дурное." }
+    - { pali: "Ottappa", ru: "Нравственная осторожность", id: "ottappa", desc: "Страшно последствий дурного." }
+    - { pali: "Alobha", ru: "Не-жажда", id: "alobha", desc: "Отпускает. Не прилипает, как капля к листу лотоса." }
+    - { pali: "Adosa", ru: "Не-отвращение", id: "adosa", desc: "Доброжелательность и мягкость вместо отталкивания." }
+    - { pali: "Tatramajjhattatā", ru: "Равновесие ума", id: "tatramajjhattata", desc: "Держит свиту в равновесии, как возница ровно идущих коней." }
+    - { pali: "Kāyapassaddhi", ru: "Успокоение факторов", id: "kayapassaddhi", desc: "Покой: снимает беспокойство у свиты." }
+    - { pali: "Cittapassaddhi", ru: "Успокоение сознания", id: "cittapassaddhi", desc: "Покой: снимает беспокойство у самой читты." }
+    - { pali: "Kāyalahutā", ru: "Лёгкость факторов", id: "kayalahuta", desc: "Лёгкость: снимает тяжесть и вялость у свиты." }
+    - { pali: "Cittalahutā", ru: "Лёгкость сознания", id: "cittalahuta", desc: "Лёгкость: снимает тяжесть и вялость у самой читты." }
+    - { pali: "Kāyamudutā", ru: "Мягкость факторов", id: "kayamuduta", desc: "Мягкость: снимает жёсткость и упрямство у свиты." }
+    - { pali: "Cittamudutā", ru: "Мягкость сознания", id: "cittamuduta", desc: "Мягкость: снимает жёсткость и упрямство у самой читты." }
+    - { pali: "Kāyakammaññatā", ru: "Работоспособность факторов", id: "kayakammannata", desc: "Пригодность к делу, как разогретое золото к ковке у свиты." }
+    - { pali: "Cittakammaññatā", ru: "Работоспособность сознания", id: "cittakammannata", desc: "Пригодность к делу, как разогретое золото к ковке у самой читты." }
+    - { pali: "Kāyapāguññatā", ru: "Умелость факторов", id: "kayapagunnata", desc: "Сноровка: делает здоровым и ловким у свиты." }
+    - { pali: "Cittapāguññatā", ru: "Умелость сознания", id: "cittapagunnata", desc: "Сноровка: делает здоровым и ловким у самой читты." }
+    - { pali: "Kāyujukatā", ru: "Прямота факторов", id: "kayujukata", desc: "Прямота: снимает кривизну и хитрость у свиты." }
+    - { pali: "Cittujukatā", ru: "Прямота сознания", id: "cittujukata", desc: "Прямота: снимает кривизну и хитрость у самой читты." }
 - key: abstinence
   title: "3 воздержания"
   note: "Те, кто в нужный момент говорит «нет»: не сказать дурного, не сделать дурного, не зарабатывать дурным делом."
   items:
-    - { pali: "Sammāvācā", ru: "Правильная речь", id: "sammavaca" }
-    - { pali: "Sammākammanta", ru: "Правильное действие", id: "sammakammanta" }
-    - { pali: "Sammā-ājīva", ru: "Правильные средства к жизни", id: "samma-ajiva" }
+    - { pali: "Sammāvācā", ru: "Правильная речь", id: "sammavaca", desc: "Не лгать, не грубить, не клеветать, не болтать впустую." }
+    - { pali: "Sammākammanta", ru: "Правильное действие", id: "sammakammanta", desc: "Не убивать, не красть, не вредить в чувственных делах." }
+    - { pali: "Sammā-ājīva", ru: "Правильные средства к жизни", id: "samma-ajiva", desc: "Не зарабатывать на жизнь дурной речью и дурным делом." }
 - key: immeasurable
   title: "2 безмерных"
   note: "Сочувствие чужой беде и радость чужой удаче. Чаще всего второе даётся труднее."
   items:
-    - { pali: "Karuṇā", ru: "Сострадание", id: "karuna" }
-    - { pali: "Muditā", ru: "Сорадование", id: "mudita" }
+    - { pali: "Karuṇā", ru: "Сострадание", id: "karuna", desc: "Хочется, чтобы чужая боль прошла." }
+    - { pali: "Muditā", ru: "Сорадование", id: "mudita", desc: "Радость чужой удаче. Лучшее средство от зависти." }
 - key: wisdom
   title: "1 мудрость"
   note: "Видит вещи такими, какие они есть. Самый ценный член свиты."
   items:
-    - { pali: "Paññindriya", ru: "Способность мудрости", id: "pannindriya" }
+    - { pali: "Paññindriya", ru: "Способность мудрости", id: "pannindriya", desc: "Видит вещи как есть: непостоянными, ненадёжными, без «я»." }
