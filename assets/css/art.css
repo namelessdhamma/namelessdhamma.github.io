@@ -149,6 +149,8 @@
 .live{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .live .hold{touch-action:none}
 .live canvas.hold{cursor:crosshair}
+.live canvas[role=slider]{cursor:grab}
+.live canvas:focus-visible{outline:1px solid #ffc58a;outline-offset:6px;border-radius:14px}
 .live-row+.live-row{margin-top:14px}
 .live .btn.on{border-color:#ffc58a;box-shadow:0 0 26px rgba(255,197,138,.35);transform:scale(1.06)}
 .day .tiles,.now .tiles{margin:14px 0 26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}

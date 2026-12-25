@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -234,6 +234,58 @@
           on=true;p=0;t0=performance.now();hold=1500+Math.random()*3500;span=7000+Math.random()*4000;b.textContent='Заметил!';say.textContent='Смотри на лицо. Начал хмуриться — жми.';}
         wake();
       });
+    },
+    // Чаша с маслом: веди пальцем через толпу. Дёрнул — плеснуло.
+    bowl:function(box){
+      var from=38,to=282,x,v,goal,s,vs,spilt,drops,end,finger=null,was=0,seen=0,clock=0,wake=stage(box,draw,true),cv=box.querySelector('canvas'),say=words(box);
+      var shout=[[78,'О, смотри!'],[128,'Скидки!'],[178,'Да обернись же!'],[228,'Ты видел?!']];
+      function plural(n){return n+(n%10===1&&n%100!==11?' капля':n%10>1&&n%10<5&&(n%100<12||n%100>14)?' капли':' капель');}
+      function reset(){x=goal=from;v=s=vs=spilt=0;drops=[];end=false;seen=0;cv.setAttribute('aria-valuenow',0);say.textContent='Возьми чашу и веди вправо, до стола. Танцы можно слышать, чашу лучше держать.';wake();}
+      function step(h){
+        clock+=h;
+        var a=(goal-x)*46-v*13;v+=a*h;x+=v*h;
+        vs+=(-95*s-3*vs-a*.09-v*.45*Math.sin(clock*6))*h;s+=vs*h;
+        if(Math.abs(s)>1&&!end){s=Math.sign(s);vs*=-.3;spilt+=2;[0,1].forEach(function(){drops.push([x+s*17,104,s*(10+Math.random()*34),-20-Math.random()*30]);});}
+        drops.forEach(function(d){if(d[1]<157){d[3]+=240*h;d[0]+=d[2]*h;d[1]=Math.min(157,d[1]+d[3]*h);}});
+      }
+      function man(c,px,py,r){c.beginPath();c.arc(px,py,r,0,6.3);c.moveTo(px-r*1.5,py+r*4);c.quadraticCurveTo(px-r*1.4,py+r*1.6,px,py+r*1.6);c.quadraticCurveTo(px+r*1.4,py+r*1.6,px+r*1.5,py+r*4);c.stroke();}
+      function draw(c,t){
+        var h=Math.min(.05,Math.max(0,t-was)),k=still?0:t,i,full,b=Math.sin(k*3);was=t;
+        for(i=0;i<5;i++) step(h/5);
+        // Толпа и танцы. Чем дальше прошёл, тем настойчивее зовут.
+        c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1.5;
+        for(i=0;i<9;i++) man(c,24+i*34,74+(i%3)*5+Math.sin(k*2+i*2)*1.6,6);
+        c.strokeStyle='rgba(255,255,255,.55)';c.save();c.translate(160+Math.sin(k*1.1)*30,46);c.rotate(b*.12);
+        c.beginPath();c.arc(0,-20,5,0,6.3);c.moveTo(0,-15);c.lineTo(0,2);c.moveTo(0,-11);c.quadraticCurveTo(-13,-14,-12,-25-b*4);c.moveTo(0,-11);c.quadraticCurveTo(13,-14,12,-25+b*4);c.moveTo(0,2);c.quadraticCurveTo(-13,8,-15,20+b*2);c.lineTo(15,20-b*2);c.quadraticCurveTo(13,8,0,2);c.stroke();c.restore();
+        c.font='italic 12px Georgia,serif';c.textAlign='center';
+        while(seen<shout.length&&x>shout[seen][0]) {shout[seen][2]=t;vs+=(seen++%2?1:-1)*v*.16;} // окликнули и толкнули: на спокойном ходу чаша это прощает
+        for(i=0;i<seen;i++){c.globalAlpha=Math.max(0,1-(t-shout[i][2])/2.6);c.fillStyle='#fff';c.fillText(shout[i][1],i%2?250:66,34+(i>1?16:0));}
+        c.globalAlpha=1;c.lineWidth=2;
+        c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(12,158);c.lineTo(308,158);c.stroke();
+        c.strokeStyle='rgba(255,255,255,.6)';c.beginPath();c.moveTo(to-24,132);c.lineTo(to+24,132);c.moveTo(to-19,132);c.lineTo(to-19,158);c.moveTo(to+19,132);c.lineTo(to+19,158);c.stroke();
+        // Чаша, руки и масло: поверхность кренится, чем резче рывок.
+        full=Math.max(3,13-spilt*.4);
+        c.strokeStyle='rgba(255,255,255,.88)';c.beginPath();c.moveTo(x-18,104);c.bezierCurveTo(x-16,130,x+16,130,x+18,104);c.moveTo(x-7,124);c.lineTo(x-9,130);c.lineTo(x+9,130);c.lineTo(x+7,124);c.stroke();
+        c.save();c.beginPath();c.moveTo(x-17,96);c.lineTo(x-17,104);c.bezierCurveTo(x-15,128.5,x+15,128.5,x+17,104);c.lineTo(x+17,96);c.clip();
+        c.fillStyle='rgba(255,197,138,.35)';c.strokeStyle=WARM;c.beginPath();c.moveTo(x-20,119-full-s*7);c.quadraticCurveTo(x,119-full+Math.abs(s)*2,x+20,119-full+s*7);c.stroke();c.lineTo(x+20,132);c.lineTo(x-20,132);c.fill();c.restore();
+        c.fillStyle=WARM;drops.forEach(function(d){c.beginPath();c.ellipse(d[0],d[1],d[1]<157?1.8:3.4,d[1]<157?2.6:1,0,0,6.3);c.fill();});
+        if(!end&&x>to-6){
+          end=true;finger=null;
+          say.textContent=!spilt?'Донёс, и ни капли мимо. А ведь тебя звали четыре раза. Музыка играла, ты просто нёс.':spilt<9?'Донёс. На полу '+plural(spilt)+'. В какой момент чаша пропала?':'Донёс, хотя '+plural(spilt)+' теперь на полу. Попробуй ещё раз и помедленнее: спешили не ноги, спешила голова.';
+        }
+        return !still||Math.abs(goal-x)>.2||Math.abs(v)>.2||Math.abs(vs)>.02||(seen>0&&t-shout[seen-1][2]<2.7);
+      }
+      function lead(p){if(end) return;goal=Math.max(from,Math.min(to,p));cv.setAttribute('aria-valuenow',Math.round((goal-from)/(to-from)*100));wake();}
+      function at(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)*320/r.width;}
+      var grip=0;
+      cv.classList.add('hold');cv.removeAttribute('aria-hidden');cv.tabIndex=0;
+      [['role','slider'],['aria-label','Чаша: веди вправо, до стола'],['aria-valuemin',0],['aria-valuemax',100]].forEach(function(a){cv.setAttribute(a[0],a[1]);});
+      cv.addEventListener('pointerdown',function(e){var p=at(e);if(e.button||finger!==null||end||Math.abs(p-x)>46) return;finger=e.pointerId;grip=p-goal;if(cv.setPointerCapture) cv.setPointerCapture(finger);});
+      cv.addEventListener('pointermove',function(e){if(e.pointerId===finger) lead(at(e)-grip);});
+      ['pointerup','pointercancel'].forEach(function(k){cv.addEventListener(k,function(e){if(e.pointerId===finger) finger=null;});});
+      cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?6:e.key==='ArrowLeft'?-6:0;if(!d) return;e.preventDefault();lead(goal+d);});
+      var b=el('button','btn','Ещё раз'),row=el('div','live-row');b.type='button';b.addEventListener('click',reset);row.appendChild(b);box.appendChild(row);
+      reset();
     },
     // Надпись пальцем: на камне остаётся, на песке сдувает, на воде тает сразу.
     sand:function(box){
