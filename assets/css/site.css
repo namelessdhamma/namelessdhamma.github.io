@@ -1,0 +1,156 @@
+/* Nameless Dhamma — общий стиль внутренних страниц.
+   Тот же язык, что на главной: чёрный фон, туман, белое свечение, Georgia. */
+:root{
+  color-scheme:dark;
+  --bg:#000;
+  --fg:#f7f7f7;
+  --text:rgba(255,255,255,.84);
+  --muted:rgba(255,255,255,.56);
+  --faint:rgba(255,255,255,.17);
+  --line:rgba(255,255,255,.13);
+  --serif:Georgia,"Times New Roman","Noto Serif Thai",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:min(100% - 40px,700px);
+  --wide:min(100% - 32px,1040px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;color:var(--fg);background:#000;font-family:var(--serif)}
+body::before{content:"";position:fixed;inset:0;z-index:-5;pointer-events:none;
+  background:radial-gradient(circle at 50% 14%,rgba(255,255,255,.05),transparent 30rem),radial-gradient(ellipse at center,transparent 0 38%,rgba(0,0,0,.88) 100%),#000}
+.mist,.mist::before,.mist::after{content:"";position:fixed;inset:-30%;z-index:-4;pointer-events:none;
+  background:radial-gradient(ellipse at 31% 30%,rgba(255,255,255,.018),transparent 35%),radial-gradient(ellipse at 72% 60%,rgba(255,255,255,.014),transparent 34%);
+  filter:blur(42px);animation:mist 36s ease-in-out infinite alternate}
+.mist::before{transform:rotate(17deg);animation-duration:44s}
+.mist::after{transform:rotate(-13deg);animation-duration:52s}
+a{color:inherit}
+img{max-width:100%;height:auto}
+:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:3px}
+
+/* ---------- шапка ---------- */
+.site-head{position:sticky;top:0;z-index:40;
+  padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.55));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:1.06rem;letter-spacing:.02em;white-space:nowrap}
+.brand img{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);font-family:var(--sans);font-size:.86rem;letter-spacing:.06em}
+.nav a{color:rgba(255,255,255,.58);text-decoration:none;padding:6px 0;transition:color .2s,text-shadow .2s}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.45);outline:none}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;font-family:var(--sans);font-size:.86rem;letter-spacing:.08em;color:rgba(255,255,255,.72);
+  padding:8px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu[open] summary{color:#fff;border-color:rgba(255,255,255,.42)}
+.nav-menu .nav{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:0;min-width:210px;padding:8px;
+  border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(0,0,0,.94);box-shadow:0 0 30px rgba(255,255,255,.06)}
+.nav-menu .nav a{padding:11px 14px;border-radius:12px}
+.nav-menu .nav a:hover{background:rgba(255,255,255,.05)}
+@media(max-width:720px){.site-head>.nav{display:none}.nav-menu{display:block}}
+
+/* ---------- общие блоки ---------- */
+main{flex:1;width:100%}
+.page{width:var(--wide);margin:0 auto;padding:clamp(36px,7vw,80px) 0 80px}
+.page-head{text-align:center;max-width:760px;margin:0 auto clamp(34px,6vw,60px)}
+.eyebrow{margin:0 0 14px;font-family:var(--sans);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+h1.page-title{margin:0;font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;letter-spacing:-.02em;text-shadow:0 0 14px rgba(255,255,255,.14)}
+.lead{margin:22px auto 0;max-width:36rem;color:var(--muted);font-size:clamp(1.02rem,2.6vw,1.18rem);line-height:1.65}
+.glow-line{display:block;width:min(44vw,260px);height:1px;margin:26px auto 0;border:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),transparent);box-shadow:0 0 12px rgba(255,255,255,.18)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.card{position:relative;display:grid;align-content:start;gap:12px;padding:26px 24px;min-height:100%;overflow:hidden;
+  color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:26px;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%,rgba(0,0,0,.45));
+  box-shadow:0 0 28px rgba(255,255,255,.04),inset 0 0 24px rgba(255,255,255,.02);transition:.25s ease}
+a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0 0 22px rgba(255,255,255,.13),inset 0 0 22px rgba(255,255,255,.04);transform:translateY(-3px);outline:none}
+.card .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.card h2,.card h3{margin:0;font-weight:400;font-size:1.5rem;line-height:1.15;color:#fff}
+.card p{margin:0;color:var(--muted);line-height:1.6;font-size:1rem}
+.card .more{margin-top:6px;font-family:var(--sans);font-size:.82rem;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.card-media{margin:-26px -24px 6px;aspect-ratio:16/10;overflow:hidden;background:#000}
+.card-media img{width:100%;height:100%;object-fit:cover;opacity:.92}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.88);text-decoration:none;font-family:var(--sans);font-size:.95rem;letter-spacing:.04em;
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.09),rgba(255,255,255,.02) 50%,rgba(0,0,0,.45));
+  box-shadow:0 0 22px rgba(255,255,255,.045),inset 0 0 18px rgba(255,255,255,.025);transition:.22s ease}
+.btn:hover,.btn:focus-visible{color:#fff;border-color:rgba(255,255,255,.45);box-shadow:0 0 18px rgba(255,255,255,.16),inset 0 0 20px rgba(255,255,255,.05);transform:translateY(-2px);outline:none}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* ---------- статья ---------- */
+.article{width:var(--read);margin:0 auto;padding:clamp(30px,6vw,70px) 0 40px}
+.article-head{text-align:center;margin-bottom:28px}
+.article-head .meta{margin-top:18px;font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.prose{font-size:clamp(1.08rem,2.4vw,1.2rem);line-height:1.78;color:var(--text)}
+.prose p{margin:0 0 1.15em}
+.prose h2{margin:2.3em 0 .7em;font-weight:400;font-size:clamp(1.45rem,4vw,1.85rem);line-height:1.2;color:#fff;letter-spacing:.01em;text-shadow:0 0 16px rgba(255,255,255,.12)}
+.prose h2::after{content:"";display:block;width:80px;height:1px;margin-top:14px;background:linear-gradient(90deg,rgba(255,255,255,.5),transparent);box-shadow:0 0 10px rgba(255,255,255,.2)}
+.prose strong{color:#fff;font-weight:400;text-shadow:0 0 10px rgba(255,255,255,.18)}
+.prose em{color:#fff}
+.prose blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:1px solid rgba(255,255,255,.35);color:rgba(255,255,255,.72);font-style:italic}
+.prose a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.prose a:hover{border-bottom-color:#fff}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose li{margin:.35em 0}
+.prose hr{border:0;height:1px;margin:2.6em auto;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)}
+.prose .small,.sources{font-family:var(--sans);font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.46)}
+.sources ul{padding-left:1.1em;margin:.4em 0 0}
+
+/* огонь читты: горит, дышит, меняет цвет */
+.fire{position:relative;width:min(100%,520px);margin:8px auto 10px;aspect-ratio:1;border-radius:50%;isolation:isolate}
+.fire::before{content:"";position:absolute;inset:14%;border-radius:50%;z-index:-1;filter:blur(40px);
+  background:radial-gradient(circle,var(--glow,rgba(255,170,90,.32)),transparent 70%);transition:background 1.6s ease;animation:halo 6s ease-in-out infinite}
+.fire img{display:block;width:100%;height:100%;border-radius:50%;
+  filter:sepia(var(--sep,.85)) saturate(var(--sat,2.6)) hue-rotate(var(--hue,0deg)) brightness(var(--bri,1.06)) contrast(1.05);
+  transition:filter 1.6s ease;animation:flicker 3.2s ease-in-out infinite}
+.fire.cycle img{animation:flicker 3.2s ease-in-out infinite,tint 26s linear infinite}
+.fire-caption{text-align:center;font-family:var(--sans);font-size:.82rem;letter-spacing:.06em;color:rgba(255,255,255,.46);margin:0 0 14px}
+.retinue{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 34px;max-width:560px}
+.retinue button{font:inherit;font-family:var(--sans);font-size:.84rem;letter-spacing:.03em;cursor:pointer;color:rgba(255,255,255,.7);
+  padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);transition:.2s ease}
+.retinue button:hover,.retinue button:focus-visible{color:#fff;border-color:rgba(255,255,255,.45);outline:none}
+.retinue button[aria-pressed="true"]{color:#fff;border-color:rgba(255,255,255,.6);box-shadow:0 0 14px rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+
+.try{margin:2.2em 0;padding:22px 24px;border:1px solid rgba(255,255,255,.16);border-radius:22px;
+  background:radial-gradient(circle at 0 0,rgba(255,255,255,.07),rgba(255,255,255,.012) 60%);font-size:1.04rem;line-height:1.7}
+.try b{display:block;margin-bottom:6px;font-family:var(--sans);font-weight:500;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+.next{margin:56px auto 0;text-align:center}
+.next h2{margin:0 0 10px;font-weight:400;font-size:1.6rem}
+.next p{margin:0 auto 24px;max-width:30rem;color:var(--muted);line-height:1.6}
+
+/* ---------- глоссарий ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 46px}
+.toc a{font-family:var(--sans);font-size:.82rem;text-decoration:none;color:rgba(255,255,255,.66);padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.toc a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.term-group{margin:0 auto 54px;max-width:860px;scroll-margin-top:90px}
+.term-group h2{margin:0 0 6px;font-weight:400;font-size:clamp(1.5rem,4vw,2rem)}
+.term-group>p{margin:0 0 20px;color:var(--muted);line-height:1.65;max-width:40rem}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.term{padding:14px 18px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(255,255,255,.02);scroll-margin-top:90px}
+.term dt{font-size:1.12rem;color:#fff}
+.term dd{margin:4px 0 0;font-family:var(--sans);font-size:.86rem;color:rgba(255,255,255,.55);line-height:1.5}
+.term:target{border-color:rgba(255,255,255,.5);box-shadow:0 0 18px rgba(255,255,255,.15)}
+.key-terms .term dd{font-family:var(--serif);font-size:1rem;color:var(--text)}
+
+/* ---------- подвал ---------- */
+.site-foot{width:var(--wide);margin:0 auto;padding:40px 0 max(32px,env(safe-area-inset-bottom));text-align:center;border-top:1px solid rgba(255,255,255,.07)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 18px;font-family:var(--sans);font-size:.82rem}
+.foot-links a{color:rgba(255,255,255,.5);text-decoration:none}
+.foot-links a:hover{color:#fff}
+.motto-small{margin:0;color:rgba(255,255,255,.24);font-size:.72rem;letter-spacing:.14em}
+
+@keyframes mist{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+@keyframes halo{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.06);opacity:1}}
+@keyframes flicker{0%,100%{transform:scale(1)}22%{transform:scale(1.006)}48%{transform:scale(.996)}71%{transform:scale(1.01)}}
+@keyframes tint{
+  0%{filter:sepia(.85) saturate(2.6) hue-rotate(0deg) brightness(1.06) contrast(1.05)}
+  20%{filter:sepia(0) saturate(1) hue-rotate(0deg) brightness(1.1) contrast(1.05)}
+  40%{filter:sepia(.85) saturate(3.4) hue-rotate(-38deg) brightness(1.04) contrast(1.05)}
+  60%{filter:sepia(.85) saturate(2.4) hue-rotate(170deg) brightness(1.06) contrast(1.05)}
+  80%{filter:sepia(.85) saturate(2.2) hue-rotate(-110deg) brightness(1.06) contrast(1.05)}
+  100%{filter:sepia(.85) saturate(2.6) hue-rotate(0deg) brightness(1.06) contrast(1.05)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

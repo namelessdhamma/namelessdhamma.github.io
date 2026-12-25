@@ -1,0 +1,48 @@
+title: Nameless Dhamma
+description: >-
+  Тхеравада и Абхидхамма простым языком: как устроен ум, откуда берутся
+  радость и раздражение и что с этим делать. Статьи, глоссарий, игра Mind Tides.
+url: https://namelessdhamma.org
+baseurl: ""
+lang: ru_RU
+locale: ru_RU
+author: Nameless Dhamma
+logo: /favicon.png
+social:
+  name: Nameless Dhamma
+  links:
+    - https://www.youtube.com/@NamelessDhamma
+    - https://t.me/Kickfromvoid
+    - https://www.instagram.com/namelessdhamma/
+    - https://www.tiktok.com/@namelessdhamma
+    - https://vk.com/namelessdhamma
+    - https://dzen.ru/namelessdhamma
+    - https://www.facebook.com/@NamelessDhamma
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["laquo", "raquo", "bdquo", "ldquo"]
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default, image: /og-image.png }
+  - scope: { path: "articles" }
+    values: { layout: article }
+  # Готовые приложения отдаются как есть и не попадают в карту сайта как статьи
+  - scope: { path: "mind-tides" }
+    values: { layout: null, sitemap: false }
+  - scope: { path: "sinee-more" }
+    values: { layout: null, sitemap: false }
+
+exclude:
+  - README.md
+  - .github
+  - Gemfile
+  - Gemfile.lock
+  - vendor

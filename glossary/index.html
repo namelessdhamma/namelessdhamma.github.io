@@ -1,0 +1,53 @@
+---
+title: "Глоссарий: читта и 52 спутника ума"
+description: "Словарь Абхидхаммы простым языком: читта, четасики и все 52 спутника ума на пали и по-русски — от внимания и чувства до жадности, доброты и мудрости."
+permalink: /glossary/
+schema:
+  "@context": "https://schema.org"
+  "@type": "DefinedTermSet"
+  name: "Глоссарий Nameless Dhamma: 52 четасики"
+  inLanguage: "ru"
+  url: "https://namelessdhamma.org/glossary/"
+---
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Словарь</p>
+    <h1 class="page-title">Глоссарий</h1>
+    <p class="lead">Если читта — царь, то здесь вся его свита: 52 спутника, которые решают, каким выйдет каждый миг. Слова на пали, перевод по-русски.</p>
+    <hr class="glow-line">
+  </header>
+
+  <section class="term-group key-terms" id="osnovy" aria-labelledby="osnovy-title">
+    <h2 id="osnovy-title">Основа</h2>
+    <p>Пять слов, без которых дальше непонятно.</p>
+    <dl class="terms">
+      <div class="term" id="citta"><dt>Читта · citta</dt><dd>Ум, сознание, знание. Вспышка «вижу», «слышу», «понял». <a href="{{ '/articles/citta/' | relative_url }}">Статья о читте</a></dd></div>
+      <div class="term" id="cetasika"><dt>Четасика · cetasika</dt><dd>Спутник ума. Вспыхивает вместе с читтой и решает, каким выйдет миг.</dd></div>
+      <div class="term" id="abhidhamma"><dt>Абхидхамма · abhidhamma</dt><dd>Часть буддийского канона, подробная карта ума и того, что он знает.</dd></div>
+      <div class="term" id="theravada"><dt>Тхеравада · theravāda</dt><dd>«Учение старейшин». Древнейшая живая школа буддизма: Таиланд, Шри-Ланка, Мьянма, Лаос, Камбоджа.</dd></div>
+      <div class="term" id="pali"><dt>Пали · pāli</dt><dd>Язык, на котором записан канон Тхеравады. Отсюда все слова с чёрточками над буквами.</dd></div>
+    </dl>
+  </section>
+
+  <nav class="toc" aria-label="Группы спутников">
+    {%- for g in site.data.cetasikas %}<a href="#{{ g.key }}">{{ g.title }}</a>{% endfor %}
+  </nav>
+
+  {%- for g in site.data.cetasikas %}
+  <section class="term-group" id="{{ g.key }}" aria-labelledby="{{ g.key }}-title">
+    <h2 id="{{ g.key }}-title">{{ g.title }}</h2>
+    <p>{{ g.note }}</p>
+    <dl class="terms">
+      {%- for t in g.items %}
+      <div class="term" id="{{ t.id }}"><dt>{{ t.ru }}</dt><dd lang="pi">{{ t.pali }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+  {%- endfor %}
+
+  <section class="next">
+    <h2>Поиграть со свитой</h2>
+    <p>В Mind Tides эти 52 спутника становятся картами, а один миг ума становится игровым полем.</p>
+    <div class="btn-row"><a class="btn" href="{{ '/mind-tides/' | relative_url }}">Открыть Mind Tides</a></div>
+  </section>
+</div>

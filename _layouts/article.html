@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="article" itemscope itemtype="https://schema.org/Article">
+  <header class="article-head">
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="page-title" itemprop="headline">{{ page.title }}</h1>
+    {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    <p class="meta">{% if page.read_minutes %}{{ page.read_minutes }} мин чтения · {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%d.%m.%Y" }}</time></p>
+  </header>
+  <div class="prose" itemprop="articleBody">
+    {{ content }}
+  </div>
+  {% include subscribe.html %}
+</article>

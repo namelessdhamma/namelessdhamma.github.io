@@ -1,0 +1,30 @@
+---
+title: "Статьи"
+description: "Статьи Nameless Dhamma: Тхеравада и Абхидхамма простым языком. Что такое ум, откуда берутся радость и злость и как это видеть в своей жизни."
+permalink: /articles/
+---
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Абхидхамма простыми словами</p>
+    <h1 class="page-title">Статьи</h1>
+    <p class="lead">Буддийская карта ума без зубрёжки. Каждая статья — одна идея, один образ и одна проверка на себе.</p>
+    <hr class="glow-line">
+  </header>
+  <div class="cards">
+    {%- assign items = site.pages | where_exp: "p", "p.url contains '/articles/'" | where_exp: "p", "p.url != '/articles/'" | sort: "date" | reverse -%}
+    {%- for p in items %}
+    <a class="card" href="{{ p.url | relative_url }}">
+      {%- if p.thumb %}<span class="card-media"><img src="{{ p.thumb | relative_url }}" alt="" loading="lazy" width="900" height="900"></span>{% endif %}
+      <span class="kicker">{{ p.eyebrow }}</span>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.subtitle }}</p>
+      <span class="more">Читать · {{ p.read_minutes }} мин</span>
+    </a>
+    {%- endfor %}
+    <div class="card" aria-label="Скоро">
+      <span class="kicker">Скоро</span>
+      <h2>Свита: кто приезжает вместе с умом</h2>
+      <p>Внимание, чувство, восприятие и ещё четыре спутника, которые не пропускают ни одного мгновения.</p>
+    </div>
+  </div>
+</div>
