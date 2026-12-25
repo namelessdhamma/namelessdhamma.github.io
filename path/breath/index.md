@@ -8,6 +8,7 @@ date: 2026-12-25
 read_minutes: 2
 image: /assets/og/breath.jpg
 permalink: /path/breath/
+scripts: [/assets/js/live.js]
 faq:
   - q: "Надо ли дышать глубже?"
     a: "Нет. Это не дыхательная гимнастика. Каким вдох пришёл, такой и годится."
@@ -31,6 +32,8 @@ faq:
 </blockquote>
 
 Когда захочется дальше, [вот весь дом, все шестнадцать ступенек](/articles/vdohi/). Не раньше.
+
+<div class="live" data-live="breath" hidden></div>
 
 ## Между вдохами перемена
 

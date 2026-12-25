@@ -13,7 +13,7 @@ permalink: /now/
     <details id="{{ n.id }}" name="now">
       <summary>{{ n.q }}</summary>
       <ol>{% for d in n.do %}<li>{{ d }}</li>{% endfor %}</ol>
-      <p><a href="{{ n.url | relative_url }}">{{ n.more }} →</a></p>
+      <div class="tiles">{% include tile.html url=n.url %}</div>
     </details>
     {%- endfor %}
   </div>

@@ -7,6 +7,7 @@ date: 2026-12-25
 read_minutes: 2
 image: /assets/og/chashka.jpg
 permalink: /articles/chashka/
+scripts: [/assets/js/live.js]
 ---
 
 **У тебя есть любимая чашка.** С трещинкой, ручка по руке. Однажды она разобьётся. Не «может быть», а точно, вопрос только в дне. Так что можно считать, что она уже разбита, а сегодня тебе повезло: из неё ещё пьётся чай.
@@ -36,6 +37,8 @@ permalink: /articles/chashka/
 
 Его никто не выгонял. И удержать никто не мог. Послушай ещё раз.
 </div>
+
+<div class="live" data-live="bell" hidden></div>
 
 <div class="sources" markdown="1">
 **Откуда это**

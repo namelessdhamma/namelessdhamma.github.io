@@ -10,15 +10,13 @@ scripts: [/assets/js/store.js, /assets/js/day.js]
     <h1 class="page-title">День за днём</h1>
     <p class="lead">Страница помнит, где ты остановился. Пропустил неделю — день подождал.</p>
   </header>
-  {%- assign names = "" | split: "" -%}
-  {%- for s in site.data.path -%}{%- assign names = names | concat: s.items -%}{%- endfor -%}
   {%- for d in site.data.days %}
   <section class="day" aria-labelledby="day-{{ forloop.index }}">
     <p class="eyebrow">{{ d.week }}</p>
     <h2 id="day-{{ forloop.index }}" tabindex="-1">День {{ forloop.index }}</h2>
     <dl>
       <dt>Прочитать</dt>
-      <dd>{% for u in d.read %}{% assign a = names | where: "url", u | first %}<a href="{{ u | relative_url }}">{{ a.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+      <dd><div class="tiles">{% for u in d.read %}{% include tile.html url=u %}{% endfor %}</div></dd>
       <dt>Посидеть</dt>
       <dd>{{ d.sit }}</dd>
       <dt>Днём</dt>
