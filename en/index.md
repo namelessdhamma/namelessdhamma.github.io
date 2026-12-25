@@ -71,7 +71,7 @@ You don’t even have to be calm. Calm? You know it’s calm. Scattered? You kno
 3. The mind ran off? Notice, let go, next breath.
 4. Carry on until the bell. That’s the whole practice for today.
 
-Tomorrow, the same again. After a week, make it ten.
+Tomorrow, the same again. Here is [a plan for the first week](/en/week/), one small thing a day.
 
 If sitting makes you more anxious or frightened, open your eyes, get up, walk around. You don’t have to push through. And if things have been hard for a long time, see a doctor first. The cushion will wait.
 </div>
@@ -90,5 +90,5 @@ There are many more pages here, but so far only in Russian. Your browser can tra
 - The tradition is Theravada, the oldest living school of Buddhism.
 </div>
 </div>
-<p class="btn-row"><a class="btn" href="/en/timer/?min=5">Sit for five minutes</a></p>
+<p class="btn-row"><a class="btn" href="/en/timer/?min=5">Sit for five minutes</a><a class="btn" href="/en/week/">The first week</a></p>
 </div>
