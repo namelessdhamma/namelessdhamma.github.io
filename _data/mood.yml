@@ -21,6 +21,8 @@
 - { q: "Работа и ипотека", url: /articles/ipoteka/ }
 - { q: "Что-то болит", url: /path/pain/, day: false }
 - { q: "Ничего не чувствую", url: /articles/led/, day: false }
+- { q: "Не спится", url: /articles/spalos/ }
+- { q: "Одиноко", url: /articles/odin/, day: false }
 - { q: "Не стало близкого человека", url: /articles/stul/, day: false }
 - { q: "Кажется, просветление", url: /path/traps/ }
 - { q: "Просто любопытно", url: /articles/pauk/ }
