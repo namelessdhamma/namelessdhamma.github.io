@@ -1,7 +1,11 @@
 <footer class="site-foot">
   <nav class="foot-links" aria-label="{% if page.lang == 'en' %}ND network{% else %}Сеть ND{% endif %}">
     <a href="https://www.youtube.com/@NamelessDhamma" rel="noopener">YouTube</a>
-    <a href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a>
+    {%- if page.lang == 'en' %}
+    <a href="{{ site.data.contacts.channel }}" rel="noopener">Telegram</a>
+    {%- else %}
+    <a href="{{ '/together/' | relative_url }}#telegram">Telegram</a>
+    {%- endif %}
     <a href="https://www.instagram.com/namelessdhamma/" rel="noopener">Instagram</a>
     <a href="https://www.tiktok.com/@namelessdhamma" rel="noopener">TikTok</a>
     {%- unless page.lang == 'en' %}

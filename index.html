@@ -29,7 +29,7 @@ title: Nameless Dhamma
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="canonical" href="https://namelessdhamma.org/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","inLanguage":["ru","en","th"],"description":"Тхеравада и Абхидхамма простым языком: статьи, глоссарий, игра Mind Tides.","publisher":{"@type":"Organization","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","logo":"https://namelessdhamma.org/favicon.png","sameAs":["https://www.youtube.com/@NamelessDhamma","https://t.me/Kickfromvoid","https://www.instagram.com/namelessdhamma/","https://www.tiktok.com/@namelessdhamma","https://vk.com/namelessdhamma","https://dzen.ru/namelessdhamma","https://www.facebook.com/@NamelessDhamma"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","inLanguage":["ru","en","th"],"description":"Тхеравада и Абхидхамма простым языком: статьи, глоссарий, игра Mind Tides.","publisher":{"@type":"Organization","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","logo":"https://namelessdhamma.org/favicon.png","sameAs":["https://www.youtube.com/@NamelessDhamma","https://t.me/Namelessdhamma","https://t.me/Kickfromvoid","https://www.instagram.com/namelessdhamma/","https://www.tiktok.com/@namelessdhamma","https://vk.com/namelessdhamma","https://dzen.ru/namelessdhamma"]}}</script>
 
   <link rel="stylesheet" href="/assets/css/art.css">
   <style>
@@ -630,7 +630,7 @@ title: Nameless Dhamma
     <a href="/tools/" data-text="navTools">Инструменты</a>
     <a href="/together/" data-text="navTogether">Вместе</a>
     <a href="/about/" data-text="navAbout">О проекте</a>
-    <a class="pill" href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a>
+    <a class="pill" href="#telegram">Telegram</a>
   </nav>
   <details class="nav-menu">
     <summary data-text="navMenu">Меню</summary>
@@ -647,7 +647,7 @@ title: Nameless Dhamma
       <a href="/consult/" data-text="navConsult">Консультация</a>
       <a href="#links" data-text="navNetwork">Сеть ND</a>
       <a href="#dana" data-text="navSupport">Поддержать</a>
-      <a href="https://t.me/Kickfromvoid" rel="noopener" data-text="navSubscribe">Подписаться в Telegram</a>
+      <a href="#telegram" data-text="navSubscribe">Подписаться в Telegram</a>
     </div>
   </details>
 
@@ -738,14 +738,16 @@ title: Nameless Dhamma
   </div>
 
   <section class="links-section" id="links">
+    <div class="section-block" id="telegram">
+      <h2 class="section-title" data-text="duoTitle">Один мой, один батин</h2>
+      {% include channels.html %}
+    </div>
+
     <div class="section-block">
       <h2 class="section-title" data-text="projectLinks">Площадки проекта</h2>
       <div class="social-grid">
         <a class="social" href="https://www.youtube.com/@NamelessDhamma" target="_blank" rel="noopener" aria-label="YouTube">
           <span class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="fill" d="M10 9l5 3-5 3z"/></svg></span><small>YouTube</small>
-        </a>
-        <a class="social" href="https://t.me/Kickfromvoid" target="_blank" rel="noopener" aria-label="Telegram-канал">
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 3L3.8 9.7c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.1c.2.7.1 1 .8 1 .5 0 .8-.2 1-.4l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9L23 4.3c.3-1.3-.5-1.9-2-1.3z"/></svg></span><small>Telegram</small>
         </a>
         <a class="social" href="https://www.instagram.com/namelessdhamma/" target="_blank" rel="noopener" aria-label="Instagram">
           <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.5" cy="6.7" r="1"/></svg></span><small>Instagram</small>
@@ -763,19 +765,19 @@ title: Nameless Dhamma
     </div>
 
     <div class="section-block">
-      <h2 class="section-title" data-text="authors">Связь с авторами</h2>
+      <h2 class="section-title" data-text="authors">Написать мне лично</h2>
       <div class="author-links">
-        <a class="author-link" href="https://t.me/NamelessDhamma" target="_blank" rel="noopener" aria-label="Telegram NamelessDhamma">
+        <a class="author-link" href="{{ site.data.contacts.me_tg }}" target="_blank" rel="noopener" aria-label="Telegram savvanameless">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3.8 9.7c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.1c.2.7.1 1 .8 1 .5 0 .8-.2 1-.4l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9L23 4.3c.3-1.3-.5-1.9-2-1.3z"/></svg>
-          <span data-text="authorTelegram">Telegram · @NamelessDhamma</span>
+          <span data-text="authorTelegram">Telegram · @savvanameless</span>
         </a>
-        <a class="author-link" href="https://line.me/R/ti/p/@namelessdhamma" target="_blank" rel="noopener" aria-label="LINE Nameless Dhamma">
+        <a class="author-link" href="{{ site.data.contacts.me_vk }}" target="_blank" rel="noopener" aria-label="VK savvanameless">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h3.2c.3 2.6 1.5 5 3.3 6.7V7h3v3.8c1.7-.2 3.4-2 4-3.8h3c-.5 2.3-2.4 4.3-3.8 5.1 1.4.7 3.6 2.5 4.4 4.9h-3.3c-.7-1.8-2.3-3.2-4.3-3.4V17h-.5C7.1 17 4 13.3 3.5 7z"/></svg>
+          <span>VK · @savvanameless</span>
+        </a>
+        <a class="author-link" href="{{ site.data.contacts.me_line }}" target="_blank" rel="noopener" aria-label="LINE savvarami">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.2c-4.7 0-8.5 3-8.5 6.8 0 3.3 2.8 6 6.6 6.6l-.5 2.2c-.1.5.4.9.8.6l3.1-2.2H12c4.7 0 8.5-3 8.5-6.8S16.7 4.2 12 4.2z"/><text x="12" y="12.8" text-anchor="middle" fill="rgba(0,0,0,.92)" style="font-family:Arial,Helvetica,sans-serif;font-size:5.2px;font-weight:700;letter-spacing:.22px">LINE</text></svg>
-          <span data-text="authorLine">LINE · @namelessdhamma</span>
-        </a>
-        <a class="author-link" href="https://www.facebook.com/@NamelessDhamma" target="_blank" rel="noopener" aria-label="Facebook Nameless Dhamma">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.8l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5H17V4a18 18 0 0 0-2.4-.2c-2.4 0-4.1 1.5-4.1 4.2v2H8v3h2.5v8z"/></svg>
-          <span data-text="authorFacebook">Facebook · @NamelessDhamma</span>
+          <span data-text="authorLine">LINE · @savvarami</span>
         </a>
         <a class="author-link" href="mailto:namelessdhamma@gmail.com" aria-label="Email Nameless Dhamma">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -830,10 +832,9 @@ title: Nameless Dhamma
         motto:"ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.",
         heroLine:"Медитация простыми словами. Начни с одного вдоха.",breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Мой день",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
         projectLinks:"Площадки проекта",
-        authors:"Связь с авторами",
-        authorTelegram:"Telegram · @NamelessDhamma",
-        authorLine:"LINE · @namelessdhamma",
-        authorFacebook:"Facebook · @NamelessDhamma",
+        duoTitle:"Один мой, один батин",duoText:"В Telegram у нас два канала. Из-за подписчиков решили не драться: у бати канал про боевые искусства.",duoMine:"Мой",duoMineText:"Ум, медитация и рассказы. Остановись.",duoDad:"Батин",duoDadText:"Медитация и боевые искусства. Остановись, но стойку держи.",duoNote:"Можно на оба. В семье не обидятся.",authors:"Написать мне лично",
+        authorTelegram:"Telegram · @savvanameless",
+        authorLine:"LINE · @savvarami",
         authorEmail:"Email · namelessdhamma@gmail.com",
         support:"Поддержать проект",
         rubles:"Поддержать в рублях",
@@ -860,10 +861,9 @@ title: Nameless Dhamma
         motto:"STOP.<br>WHAT HAS ARISEN IS RECOGNIZED;<br>WHAT CONTINUES IS NOT FED;<br>WHAT FADES IS NOT TAKEN AS ONE’S OWN.",
         heroLine:"Meditation in plain words. Start with one breath.",breathBtn:"Stop for one breath",breathNext:"Next: start here",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
         projectLinks:"Project Platforms",
-        authors:"Contact the Authors",
-        authorTelegram:"Telegram · @NamelessDhamma",
-        authorLine:"LINE · @namelessdhamma",
-        authorFacebook:"Facebook · @NamelessDhamma",
+        duoTitle:"One is mine, one is Dad’s",duoText:"We run two Telegram channels, both in Russian. We decided not to fight over followers: Dad’s is about martial arts.",duoMine:"Mine",duoMineText:"Mind, meditation and stories. Stop.",duoDad:"Dad’s",duoDadText:"Meditation and martial arts. Stop, but keep your guard up.",duoNote:"Follow both. Nobody in the family will mind.",authors:"Write to me",
+        authorTelegram:"Telegram · @savvanameless",
+        authorLine:"LINE · @savvarami",
         authorEmail:"Email · namelessdhamma@gmail.com",
         support:"Support the Project",
         rubles:"Support in Rubles",
@@ -890,10 +890,9 @@ title: Nameless Dhamma
         motto:"หยุด<br>สิ่งที่เกิดขึ้น — ถูกรู้เท่าทัน<br>สิ่งที่ดำเนินอยู่ — ไม่ถูกหล่อเลี้ยง<br>สิ่งที่กำลังดับ — ไม่ถูกยึดเป็นของตน",
         heroLine:"ฝึกสมาธิแบบเข้าใจง่าย เริ่มจากหนึ่งลมหายใจ",breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (EN)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
         projectLinks:"ช่องทางของโครงการ",
-        authors:"ติดต่อผู้จัดทำ",
-        authorTelegram:"Telegram · @NamelessDhamma",
-        authorLine:"LINE · @namelessdhamma",
-        authorFacebook:"Facebook · @NamelessDhamma",
+        duoTitle:"ช่องของเรา กับช่องของพ่อ",duoText:"เรามีช่อง Telegram สองช่อง (ภาษารัสเซีย) ไม่แย่งผู้ติดตามกัน เพราะช่องของพ่อเป็นเรื่องศิลปะการต่อสู้",duoMine:"ของเรา",duoMineText:"เรื่องจิต สมาธิ และเรื่องเล่า",duoDad:"ของพ่อ",duoDadText:"สมาธิและศิลปะการต่อสู้",duoNote:"ติดตามทั้งสองช่องก็ได้",authors:"ติดต่อผู้จัดทำ",
+        authorTelegram:"Telegram · @savvanameless",
+        authorLine:"LINE · @savvarami",
         authorEmail:"อีเมล · namelessdhamma@gmail.com",
         support:"สนับสนุนโครงการ",
         rubles:"สนับสนุนเป็นรูเบิล",

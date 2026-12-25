@@ -46,7 +46,7 @@ layout: default
   </section>
   {%- endif %}
 
-  <p class="discuss">Остался вопрос? <a href="{{ page.discuss | default: 'https://t.me/Kickfromvoid' }}" rel="noopener">Обсудить в Telegram</a></p>
+  <p class="discuss">Остался вопрос? Напиши мне: <a href="{{ site.data.contacts.me_tg }}" rel="noopener">Telegram</a> или <a href="{{ site.data.contacts.me_vk }}" rel="noopener">ВКонтакте</a></p>
 
   {%- assign share_url = page.url | absolute_url | url_encode %}
   {%- assign share_text = page.title | url_encode %}

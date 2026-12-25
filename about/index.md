@@ -17,7 +17,7 @@ permalink: /about/
 
 ## Чего здесь не будет
 
-Мы никого не посвящаем, не лечим и не обещаем просветления к пятнице. Прочитал, попробовал, посмотрел сам: работает или нет. Не работает — [так и скажи](https://t.me/Kickfromvoid), это тоже полезно знать.
+Мы никого не посвящаем, не лечим и не обещаем просветления к пятнице. Прочитал, попробовал, посмотрел сам: работает или нет. Не работает — [так и скажи]({{ site.data.contacts.me_tg }}), это тоже полезно знать.
 
 И за вход ничего не берём. Всё, что здесь есть, открыто. Хочешь поддержать — [поддержи](/#dana), не хочешь — сиди спокойно.
 
@@ -36,7 +36,8 @@ permalink: /about/
 
 ## Связь
 
-- Telegram: [@NamelessDhamma](https://t.me/NamelessDhamma)
+- Написать лично: Telegram [@savvanameless]({{ site.data.contacts.me_tg }}), ВКонтакте [@savvanameless]({{ site.data.contacts.me_vk }}), LINE [@savvarami]({{ site.data.contacts.me_line }})
+- [Каналы в Telegram](/together/#telegram): один мой, один батин
 - Почта: [namelessdhamma@gmail.com](mailto:namelessdhamma@gmail.com)
 - [Личная консультация](/consult/)
 - [Поддержать проект](/#dana)

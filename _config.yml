@@ -12,12 +12,12 @@ social:
   name: Nameless Dhamma
   links:
     - https://www.youtube.com/@NamelessDhamma
+    - https://t.me/Namelessdhamma
     - https://t.me/Kickfromvoid
     - https://www.instagram.com/namelessdhamma/
     - https://www.tiktok.com/@namelessdhamma
     - https://vk.com/namelessdhamma
     - https://dzen.ru/namelessdhamma
-    - https://www.facebook.com/@NamelessDhamma
 
 plugins:
   - jekyll-seo-tag
