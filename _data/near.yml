@@ -57,3 +57,6 @@
 /articles/zhmet/: [/path/doctor/, /articles/chashka/, /path/neutral/]
 /articles/bereg/: [/path/want/, /path/doctor/, /articles/kusok/]
 /articles/chernovik/: [/path/hero/, /path/traps/, /articles/bereg/]
+/articles/pastuh/: [/path/string/, /articles/korm/, /path/thoughts/]
+/articles/ipoteka/: [/path/month/, /articles/pyat/, /articles/bereg/]
+/articles/lestnitsa/: [/path/hero/, /articles/pohvala/, /articles/metta/]
