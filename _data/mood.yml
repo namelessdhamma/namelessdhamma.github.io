@@ -1,4 +1,4 @@
-# «Что с тобой сегодня?» на главной и в статьях: состояние → страница. day: false — не показывать саму, только по выбору.
+# «Что с тобой сегодня?» на главной и в статьях: состояние → страница. day: false — не показывать саму, только по выбору. ny — статья дня с 28 декабря по 2 января.
 - { q: "Злюсь", url: /path/anger/ }
 - { q: "Тревожно", url: /path/restless/ }
 - { q: "Устал", url: /articles/ustal/ }
@@ -31,6 +31,7 @@
 - { q: "Работа и ипотека", url: /articles/ipoteka/ }
 - { q: "Что-то болит", url: /path/pain/, day: false }
 - { q: "Ничего не чувствую", url: /articles/led/, day: false }
+- { q: "Праздники и родня", url: /articles/noviy-god/, day: false, ny: true }
 - { q: "Болею", url: /articles/bolezn/, day: false }
 - { q: "Не стало близкого человека", url: /articles/stul/, day: false }
 - { q: "Кажется, просветление", url: /path/traps/ }

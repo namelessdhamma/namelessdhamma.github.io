@@ -8,7 +8,7 @@
 .mood:has(#mood-{{ i }}:checked)>.mood-out>:nth-child({{ i }}){display:block}
 {%- endfor %}
 </style>
-<script>(function(){var d=[{% for m in site.data.mood %}{% unless m.day == false %}{{ forloop.index }},{% endunless %}{% endfor %}],n=new Date();document.getElementById('mood-'+d[Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)%d.length]).checked=true;
+<script>(function(){var d=[{% for m in site.data.mood %}{% unless m.day == false %}{{ forloop.index }},{% endunless %}{% endfor %}],n=new Date(),md=(n.getMonth()+1)*100+n.getDate();document.getElementById('mood-'+(md>1227||md<103?{% for m in site.data.mood %}{% if m.ny %}{{ forloop.index }}{% endif %}{% endfor %}:d[Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)%d.length])).checked=true; // под Новый год — новогодняя
 var box=document.querySelector('.mood'),more=box.querySelector('.mood-more');
 box.classList.add('short','idle');more.hidden=false;
 more.addEventListener('click',function(){
