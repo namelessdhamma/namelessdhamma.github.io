@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -234,6 +234,33 @@
           on=true;p=0;t0=performance.now();hold=1500+Math.random()*3500;span=7000+Math.random()*4000;b.textContent='Заметил!';say.textContent='Смотри на лицо. Начал хмуриться — жми.';}
         wake();
       });
+    },
+    // Ночной экран: почти чёрный, ведёт по телу, тускнеет и гаснет. Касание или Esc возвращают на страницу.
+    night:function(box){
+      if(!window.HTMLDialogElement) return false;
+      var steps=['Коснись экрана, когда захочешь выйти.','Положи телефон рядом.','Пятки. Матрас их держит.','Икры.','Колени можно не держать.','Бёдра. Тяжёлые.','Поясница.','Лопатки.','Руки. Обе лежат.','Затылок. Подушка справится.','Лоб.','Челюсть.','Вдох сам.','И выдох сам.','Пусть будет спокойно.'];
+      var d=el('dialog','night'),p=el('p'),b=el('button','btn','Погасить свет'),row=el('div','live-row'),i=0,timer=0,lock=null,root=document.documentElement;
+      p.setAttribute('aria-live','polite');d.setAttribute('aria-label','Ночной экран');d.appendChild(p);document.body.appendChild(d);
+      function free(){if(lock) lock.release();lock=null;}
+      function next(){
+        if(i===steps.length){d.classList.add('dark');free();return;} // дальше телефон погаснет сам
+        d.classList.add('dark');
+        timer=setTimeout(function(){
+          p.textContent=steps[i];p.style.opacity=1-.55*i/steps.length;d.classList.remove('dark');i++;
+          timer=setTimeout(next,i<3?7000:15000);
+        },still?0:2500);
+      }
+      b.type='button';
+      b.addEventListener('click',function(){
+        i=0;p.textContent='';d.showModal();next();
+        if(root.requestFullscreen) root.requestFullscreen().then(function(){if(!d.open) document.exitFullscreen();},function(){/* без полного экрана тоже темно */});
+        if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){if(d.open&&i<steps.length) lock=l;else l.release();},function(){/* экран может погаснуть раньше */});
+      });
+      d.addEventListener('click',function(){d.close();});
+      d.addEventListener('close',function(){clearTimeout(timer);free();if(document.fullscreenElement) document.exitFullscreen();});
+      document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&d.open) d.close();});
+      box.appendChild(el('p','live-say','Не спишь прямо сейчас? Ночной экран почти чёрный. Проведёт по телу минуты за четыре и погаснет.'));
+      row.appendChild(b);box.appendChild(row);
     },
     // Один удар колокола. Слушаешь, пока он не кончится.
     bell:function(box){
