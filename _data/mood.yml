@@ -1,5 +1,6 @@
 # «Что с тобой сегодня?» на главной и в статьях: состояние → страница. day: false — не показывать саму, только по выбору.
 - { q: "Злюсь", url: /path/anger/ }
+- { q: "Сорвался", url: /articles/hozyayka/ }
 - { q: "Тревожно", url: /path/restless/ }
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
