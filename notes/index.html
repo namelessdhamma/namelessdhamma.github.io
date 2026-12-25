@@ -22,9 +22,9 @@ scripts: [/assets/js/store.js, /assets/js/notes.js]
       </div>
     </fieldset>
     <label for="note-text">Что заметил?</label>
-    <textarea id="note-text" rows="4" maxlength="5000" placeholder="Злился на лифт. В груди было горячо, потом прошло."></textarea>
+    <textarea id="note-text" rows="4" placeholder="Злился на лифт. В груди было горячо, потом прошло."></textarea>
     <label for="note-next">Что посмотрю в следующий раз?</label>
-    <input id="note-next" type="text" maxlength="200" placeholder="Где в теле начинается «хочу»">
+    <input id="note-next" type="text" placeholder="Где в теле начинается «хочу»">
     <p class="btn-row"><button class="btn" id="note-save" type="submit">Сохранить</button><button class="quiet" id="note-cancel" type="button" hidden>Отменить</button></p>
     <p class="hint" id="note-status" role="status"></p>
   </form>
@@ -41,7 +41,7 @@ scripts: [/assets/js/store.js, /assets/js/notes.js]
 
   <section class="shelf">
     <h2>Где лежат записи</h2>
-    <p class="hint left-text">Только в этом браузере на этом устройстве. Мы их не видим и не собираем. Если почистить браузер, они пропадут, поэтому иногда сохраняй копию. Из неё же записи переносят на другой телефон.</p>
+    <p class="hint left-text">Только в этом браузере на этом устройстве. Мы их не видим и не собираем. Если почистить браузер, они пропадут. Safari иногда чистит сам, если долго не заходить. Поэтому сохраняй копию хотя бы раз в неделю. Из неё же записи переносят на другой телефон.</p>
     <p class="note-row"><button class="quiet" type="button" id="note-backup">Сохранить копию</button><label class="quiet">Вернуть из копии<input id="note-import" class="sr-only" type="file" accept=".json,application/json"></label><button class="quiet" type="button" id="note-export">Скачать текстом</button></p>
   </section>
 </div>

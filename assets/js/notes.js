@@ -12,11 +12,22 @@
   function meta(n){return [day(n.at),n.min?n.min+' мин':'',n.tags.join(', ')].filter(Boolean).join(' · ');}
   function plain(n){return [meta(n),n.text,n.next?'Дальше посмотрю: '+n.next:''].filter(Boolean).join('\n');}
 
-  function reset(){editing=null;form.reset();$('note-save').textContent='Сохранить';$('note-cancel').hidden=true;$('note-min').hidden=!min;$('note-min').textContent=min?'Сидел '+min+' мин':'';}
+  // Черновик: недописанное переживает перезагрузку страницы.
+  function picked(){return [].slice.call(form.querySelectorAll('[name=tag]:checked')).map(function(c){return c.value;});}
+  function fill(d){
+    $('note-text').value=d.text;$('note-next').value=d.next;
+    form.querySelectorAll('[name=tag]').forEach(function(c){c.checked=d.tags.indexOf(c.value)>-1;});
+  }
+  function keep(){ND.write('nd.draft',{id:editing?editing.id:'',text:$('note-text').value,next:$('note-next').value,tags:picked()});}
+  function unsaved(){
+    var now=[$('note-text').value,$('note-next').value,picked().join()].join('|');
+    return now!==(editing?[editing.text,editing.next,editing.tags.join()].join('|'):'||');
+  }
+  function drop(){return !unsaved()||confirm('Ты не сохранил то, что написал. Выбросить?');}
+
+  function reset(){editing=null;form.reset();$('note-save').textContent='Сохранить';$('note-cancel').hidden=true;$('note-min').hidden=!min;$('note-min').textContent=min?'Сидел '+min+' мин':'';keep();}
   function edit(n){
-    editing=n;min=0;
-    $('note-text').value=n.text;$('note-next').value=n.next;
-    form.querySelectorAll('[name=tag]').forEach(function(c){c.checked=n.tags.indexOf(c.value)>-1;});
+    editing=n;fill(n);keep();
     $('note-min').hidden=true;$('note-save').textContent='Сохранить правку';$('note-cancel').hidden=false;
     $('note-text').focus();
   }
@@ -33,7 +44,7 @@
       if(n.text) li.appendChild(el('p','note-text',n.text));
       if(n.next) li.appendChild(el('p','note-next','Дальше посмотрю: '+n.next));
       var row=el('p','note-row');
-      row.appendChild(button('Изменить',function(){edit(n);}));
+      row.appendChild(button('Изменить',function(){if(drop()) edit(n);}));
       row.appendChild(button('Поделиться',function(){share(plain(n));}));
       row.appendChild(button('Удалить',function(){
         if(!confirm('Удалить эту запись? Вернуть её будет нельзя.')) return;
@@ -66,15 +77,17 @@
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var tags=[].slice.call(form.querySelectorAll('[name=tag]:checked')).map(function(c){return c.value;});
+    var tags=picked();
     var text=$('note-text').value.trim(),next=$('note-next').value.trim();
     if(!text&&!next&&!tags.length){say('Напиши хоть слово. «Злился на лифт» подойдёт.');return;}
     var note={id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:editing?editing.at:new Date().toISOString(),min:editing?editing.min:min,tags:tags,text:text,next:next};
     if(!ND.save(note)){say('Браузер не дал сохранить. Скопируй текст, чтобы не потерять. Часто дело в приватном режиме.');return;}
-    if(min){min=0;history.replaceState(null,'',location.pathname);}
+    if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();
+    if(min&&!editing){min=0;history.replaceState(null,'',location.pathname);}
     reset();$('note-search').value='';draw();say('Записано.');
   });
-  $('note-cancel').addEventListener('click',function(){reset();say('');});
+  $('note-cancel').addEventListener('click',function(){if(drop()){reset();say('');}});
+  form.addEventListener('input',keep);
   $('note-search').addEventListener('input',draw);
   $('note-export').addEventListener('click',function(){download('nd-dnevnik.txt','text/plain;charset=utf-8',ND.notes().map(plain).join('\n\n---\n\n'));});
   $('note-backup').addEventListener('click',function(){download('nd-dnevnik.json','application/json',JSON.stringify(ND.notes(),null,1));});
@@ -82,10 +95,18 @@
     var f=e.target.files[0];if(!f) return;
     f.text().then(JSON.parse).then(function(d){
       var n=ND.merge(d);
-      say(n<0?'Не получилось: это не копия дневника или в браузере нет места.':'Добавлено записей: '+n+'.');draw();
+      say(n===-1?'Это не копия дневника.':n===-2?'Браузер не дал сохранить: нет места.':'Добавлено записей: '+n+'. Те, что уже были здесь, не изменились.');draw();
     }).catch(function(){say('Этот файл не похож на копию дневника. Нужен тот, что с концом .json.');});
     e.target.value='';
   });
   window.addEventListener('storage',draw);
-  reset();draw();
+  var draft=ND.read('nd.draft',null);
+  reset();
+  if(draft&&Array.isArray(draft.tags)){
+    var old=draft.id&&ND.notes().filter(function(n){return n.id===draft.id;})[0];
+    if(old) edit(old);
+    fill(draft);keep();
+  }
+  draw();
+  if(ND.damaged()) say('Часть записей не читается. Мы их не сотрём, но верни дневник из копии, если она есть.');
 })();

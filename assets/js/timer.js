@@ -30,15 +30,18 @@
     });
   }
   function hush(){bells.forEach(function(o){try{o.stop();}catch(e){}});bells=[];}
-  function sound(){
+  // Ставит колокола на оставшееся время. Вызывается и после пробуждения телефона: часы звука во сне стоят.
+  function sound(first){
     var A=window.AudioContext||window.webkitAudioContext;
     if(!A) return;
+    if(navigator.audioSession) navigator.audioSession.type='playback';
     ctx=ctx||new A();
     ctx.resume();
     hush();
-    ring(ctx.currentTime+.05);
-    if($('t-half').checked) ring(ctx.currentTime+minutes*30);
-    bellAt=ctx.currentTime+minutes*60;
+    var now=Date.now(),half=(startedAt+endAt)/2;
+    if(first) ring(ctx.currentTime+.05);
+    if($('t-half').checked&&half>now) ring(ctx.currentTime+(half-now)/1000);
+    bellAt=ctx.currentTime+(endAt-now)/1000;
     ring(bellAt);
   }
 
@@ -49,7 +52,7 @@
       lock=l;l.addEventListener('release',function(){lock=null;});
     },function(){/* не дали держать экран: предупреждение об этом есть на странице */});
   }
-  function stop(){clearInterval(tick);tick=null;if(lock) lock.release();}
+  function stop(){ND.write('nd.sit',null);clearInterval(tick);tick=null;if(lock) lock.release();}
 
   function draw(){
     var left=endAt-Date.now();
@@ -61,9 +64,17 @@
     choose(Math.min(180,Math.max(1,Math.round(Number($('t-own').value))||10)));
     ND.write('nd.minutes',minutes);
     startedAt=Date.now();endAt=startedAt+minutes*60000;
-    sound();
-    clearInterval(tick);tick=setInterval(draw,500);
-    awake();show('run');draw();
+    ND.write('nd.sit',{from:startedAt,to:endAt,half:$('t-half').checked});
+    sound(true);run();
+  }
+  function run(){clearInterval(tick);tick=setInterval(draw,500);awake();show('run');draw();}
+  // Страницу перезагрузили посреди сидения — продолжаем. Звук браузер разрешит только после касания.
+  function resume(){
+    var s=ND.read('nd.sit',null);
+    if(!s||!(s.to>s.from)||Date.now()-s.to>36e5) return;
+    startedAt=s.from;endAt=s.to;choose(Math.round((s.to-s.from)/60000));$('t-half').checked=!!s.half;
+    run();
+    document.addEventListener('pointerdown',function(){if(tick&&!ctx) sound(false);},{once:true});
   }
   function finish(){
     stop();
@@ -80,9 +91,11 @@
   $('t-start').addEventListener('click',start);
   $('t-again').addEventListener('click',function(){hush();show('setup');});
   $('t-stop').addEventListener('click',function(){stop();hush();end(Math.floor((Date.now()-startedAt)/60000));});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick) awake();}});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
   var next=ND.intention();
   if(next){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
+  $('t-own').addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===$('t-own').value));});});
   choose(minutes);
+  resume();
 })();
