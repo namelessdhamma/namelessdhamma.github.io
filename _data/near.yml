@@ -60,3 +60,6 @@
 /articles/pastuh/: [/path/string/, /articles/korm/, /path/thoughts/]
 /articles/ipoteka/: [/path/month/, /articles/pyat/, /articles/bereg/]
 /articles/lestnitsa/: [/path/hero/, /articles/pohvala/, /articles/metta/]
+/articles/velosiped/: [/path/doctor/, /articles/pyat/, /articles/ipoteka/]
+/articles/slon/: [/path/talk/, /articles/pena/, /articles/lestnitsa/]
+/articles/led/: [/path/traps/, /path/gas-brake/, /articles/metta/]
