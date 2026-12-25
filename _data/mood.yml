@@ -1,18 +1,21 @@
 # «Что с тобой сегодня?» на главной и в статьях: состояние → страница. day: false — не показывать саму, только по выбору.
 - { q: "Злюсь", url: /path/anger/ }
-- { q: "Сорвался", url: /articles/hozyayka/ }
 - { q: "Тревожно", url: /path/restless/ }
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
+- { q: "Не спится", url: /articles/spalos/ }
+- { q: "Одиноко", url: /articles/odin/, day: false }
 - { q: "Завидую", url: /articles/radost-za/ }
-- { q: "Все лучше меня", url: /articles/lestnitsa/ }
 - { q: "Чувствую вину", url: /articles/vina/ }
-- { q: "Похвалили", url: /articles/pohvala/ }
 - { q: "Скучно", url: /path/neutral/ }
 - { q: "Рука тянется к телефону", url: /path/want/ }
-- { q: "Всё хорошо, а что-то жмёт", url: /articles/zhmet/ }
-- { q: "Начну с понедельника", url: /articles/chernovik/ }
 - { q: "Не могу сосредоточиться", url: /articles/shestero/ }
+- { q: "Люблю и боюсь потерять", url: /articles/lyubov/ }
+- { q: "Сорвался", url: /articles/hozyayka/ }
+- { q: "Всё хорошо, а что-то жмёт", url: /articles/zhmet/ }
+- { q: "Все лучше меня", url: /articles/lestnitsa/ }
+- { q: "Похвалили", url: /articles/pohvala/ }
+- { q: "Начну с понедельника", url: /articles/chernovik/ }
 - { q: "Кто виноват?", url: /articles/pirog/ }
 - { q: "Мне ответили «ок.»", url: /articles/ok/ }
 - { q: "Не знаю, кому верить", url: /articles/komu-verit/ }
@@ -21,10 +24,7 @@
 - { q: "Работа и ипотека", url: /articles/ipoteka/ }
 - { q: "Что-то болит", url: /path/pain/, day: false }
 - { q: "Ничего не чувствую", url: /articles/led/, day: false }
-- { q: "Не спится", url: /articles/spalos/ }
 - { q: "Болею", url: /articles/bolezn/, day: false }
-- { q: "Люблю и боюсь потерять", url: /articles/lyubov/ }
-- { q: "Одиноко", url: /articles/odin/, day: false }
 - { q: "Не стало близкого человека", url: /articles/stul/, day: false }
 - { q: "Кажется, просветление", url: /path/traps/ }
 - { q: "Просто любопытно", url: /articles/pauk/ }

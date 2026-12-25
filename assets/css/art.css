@@ -165,7 +165,7 @@
 .mood-more{min-height:44px;padding:6px 18px;border:1px dashed rgba(255,255,255,.3);border-radius:999px;background:none;color:rgba(255,255,255,.72);font:inherit;font-size:1rem;cursor:pointer}
 .mood-more[hidden]{display:none}
 .mood-out{scroll-margin:80px 0 24px}
-@media(min-width:721px){.mood-more{display:none}}
+.mood.short label:nth-child(n+15):not(:has(:checked)){display:none}
 @media(max-width:720px){.mood.short label:nth-child(n+11):not(:has(:checked)){display:none}}
 .mood-chips label:hover{color:#fff;border-color:rgba(255,255,255,.45)}
 .mood-chips label:has(:checked){color:#ffc58a;border-color:rgba(255,197,138,.7);box-shadow:0 0 20px rgba(255,197,138,.16)}
