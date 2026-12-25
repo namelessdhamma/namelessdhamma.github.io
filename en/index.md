@@ -73,7 +73,7 @@ You don’t even have to be calm. Calm? You know it’s calm. Scattered? You kno
 
 Tomorrow, the same again. Here is [a plan for the first week](/en/week/), one small thing a day.
 
-If sitting makes you more anxious or frightened, open your eyes, get up, walk around. You don’t have to push through. And if things have been hard for a long time, see a doctor first. The cushion will wait.
+If sitting makes you more anxious or frightened, open your eyes, get up, walk around. You don’t have to push through. The cushion will wait.
 </div>
 
 ## And then?
