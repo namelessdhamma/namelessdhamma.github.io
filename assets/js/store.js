@@ -1,5 +1,6 @@
 // Записи дневника. Живут только в этом браузере: сервера нет, никто, кроме человека, их не видит.
 window.ND=(function(){
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href$=".ics"]')) write('nd.called',true);});
   var KEY='nd.notes';
   function read(key,empty){
     try{var v=JSON.parse(localStorage.getItem(key));return v===null?empty:v;}catch(e){return empty;}
@@ -32,6 +33,7 @@ window.ND=(function(){
   }
   return {
     read:read,write:write,notes:notes,damaged:damaged,
+    today:function(at){var d=at?new Date(at):new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');},
     save:function(note){
       var all=notes().filter(function(n){return n.id!==note.id;});
       return writeNotes(all.concat(note));

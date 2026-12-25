@@ -4,11 +4,13 @@
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
 - { q: "Не спится", url: /articles/spalos/ }
+- { q: "Помню старую обиду", url: /articles/pesok/ }
 - { q: "Одиноко", url: /articles/odin/, day: false }
 - { q: "Завидую", url: /articles/radost-za/ }
 - { q: "Чувствую вину", url: /articles/vina/ }
 - { q: "Скучно", url: /path/neutral/ }
 - { q: "Рука тянется к телефону", url: /path/want/ }
+- { q: "Залип в телефоне", url: /articles/obezyana/ }
 - { q: "Не могу сосредоточиться", url: /articles/shestero/ }
 - { q: "Люблю и боюсь потерять", url: /articles/lyubov/ }
 - { q: "Сорвался", url: /articles/hozyayka/ }
@@ -16,6 +18,7 @@
 - { q: "Все лучше меня", url: /articles/lestnitsa/ }
 - { q: "Похвалили", url: /articles/pohvala/ }
 - { q: "Начну с понедельника", url: /articles/chernovik/ }
+- { q: "Здесь слишком шумно", url: /articles/chasha/ }
 - { q: "Кто виноват?", url: /articles/pirog/ }
 - { q: "Мне ответили «ок.»", url: /articles/ok/ }
 - { q: "Не знаю, кому верить", url: /articles/komu-verit/ }

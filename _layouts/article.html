@@ -9,7 +9,7 @@ layout: default
     {%- elsif page.step %} <span aria-hidden="true">/</span> <a href="{{ '/path/' | relative_url }}">Путь практики</a>{% endif %}
   </nav>
   <header class="article-head">
-    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% elsif page.step %}{% assign step = site.data.path | where: "n", page.step | first %}<p class="eyebrow">Шаг {{ step.n }} · {{ step.title }}</p>{% endif %}
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% elsif page.step %}{% assign step = site.data.path | where: "n", page.step | first %}<p class="eyebrow">{{ step.title }}</p>{% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
     <p class="meta">{% if page.read_minutes %}{{ page.read_minutes }} мин чтения{% endif %}{% if page.url contains '/articles/' %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>{% endif %}</p>
@@ -30,7 +30,7 @@ layout: default
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
   {%- endif %}
 
-  <p class="btn-row sit-now"><a class="btn" href="{{ '/timer/' | relative_url }}">Сесть и проверить</a></p>
+  <p class="btn-row sit-now"><a class="btn" href="{{ '/timer/' | relative_url }}{% if page.step == 1 %}?min=5{% endif %}">Сесть и проверить</a></p>
 
   {%- if page.step %}{% include step-nav.html groups=site.data.path all_url='/path/' all_title='Весь путь' %}
   {%- else %}{% include step-nav.html groups=site.data.articles all_url='/path/' all_title='Путь практики' %}{% endif %}
@@ -40,7 +40,6 @@ layout: default
   <section class="near" aria-labelledby="near-title">
     <h2 id="near-title">Рядом по теме</h2>
     <div class="tiles">{% for u in near %}{% include tile.html url=u %}{% endfor %}</div>
-    <p><a href="{{ '/map/' | relative_url }}">Вся карта</a></p>
   </section>
   {%- endif %}
 

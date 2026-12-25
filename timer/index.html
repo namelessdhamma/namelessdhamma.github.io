@@ -22,7 +22,7 @@ scripts: [/assets/js/store.js, /assets/js/timer.js]
     <p class="check"><label><input type="checkbox" id="t-half"> колокол и в середине</label></p>
     <p class="btn-row"><button type="button" class="btn big" id="t-start">Начать</button></p>
     <p class="hint">Экран не гаси: если телефон уснёт, колокол может проспать вместе с ним. Проверь звук, на айфоне ещё и переключатель сбоку.</p>
-    <p class="hint">Первый раз? <a href="{{ '/path/ten-minutes/' | relative_url }}">Что делать эти десять минут</a>.</p>
+    <p class="hint">Первый раз? <a href="{{ '/path/ten-minutes/' | relative_url }}">Что делать, пока сидишь</a>.</p>
     <noscript><p class="hint">Таймеру нужен JavaScript. Подойдёт и кухонный.</p></noscript>
   </section>
 
@@ -37,12 +37,17 @@ scripts: [/assets/js/store.js, /assets/js/timer.js]
       <h1 class="page-title" id="t-done-title" tabindex="-1">Всё</h1>
       <p class="lead">Не вскакивай. Ещё три вдоха.</p>
     </header>
-    <p class="btn-row">
+    <p class="done-day" id="t-day" data-titles="{% for d in site.data.days %}{% assign u = d.read | first %}{% assign dp = site.pages | where: "url", u | first %}{{ dp.title | escape }}{% unless forloop.last %}|{% endunless %}{% endfor %}" hidden></p>
+    <section class="remind" id="t-remind" aria-labelledby="t-remind-title">
+      <h2 id="t-remind-title">Позвать тебя завтра?</h2>
+      <p>Выбери час, и календарь в телефоне напомнит. Надоест — удалишь.</p>
+      {% include remind.html %}
+    </section>
+    <p class="btn-row after">
       <a class="btn" id="t-note" data-href="{{ '/notes/' | relative_url }}" href="{{ '/notes/' | relative_url }}">Записать, что заметил</a>
-      <button type="button" class="btn" id="t-again">Ещё раз</button>
-      <a class="btn" href="{{ '/path/day/' | relative_url }}">Мой день пути</a>
+      <a class="quiet" href="{{ '/path/day/' | relative_url }}">День за днём</a>
+      <button type="button" class="quiet" id="t-again">Посидеть ещё</button>
     </p>
     <p class="hint">Или просто закрой страницу и иди жить. Это тоже хороший вариант.</p>
-    <p class="hint">Боишься забыть завтра? <a href="{{ '/path/day/' | relative_url }}#remind">Поставь напоминание</a>.</p>
   </section>
 </div>

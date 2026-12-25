@@ -3,7 +3,7 @@
   var root=document.getElementById('timer');
   if(!root) return;
   var $=function(id){return document.getElementById(id);};
-  var minutes=ND.read('nd.minutes',10), endAt=0, startedAt=0, tick=null, lock=null, ctx=null, bells=[], bellAt=0;
+  var minutes=ND.read('nd.minutes',10), endAt=0, startedAt=0, tick=null, lock=null, ctx=null, bells=[], bellAt=0, query=new URLSearchParams(location.search);
   if(!(minutes>=1&&minutes<=180)) minutes=10;
 
   function show(name){
@@ -64,7 +64,7 @@
     choose(Math.min(180,Math.max(1,Math.round(Number($('t-own').value))||10)));
     ND.write('nd.minutes',minutes);
     startedAt=Date.now();endAt=startedAt+minutes*60000;
-    ND.write('nd.sit',{from:startedAt,to:endAt,half:$('t-half').checked});
+    ND.write('nd.sit',{from:startedAt,to:endAt,half:$('t-half').checked,day:sitDay()});
     sound(true);run();
   }
   function run(){clearInterval(tick);tick=setInterval(draw,500);awake();show('run');draw();}
@@ -72,24 +72,43 @@
   function resume(){
     var s=ND.read('nd.sit',null);
     if(!s||!(s.to>s.from)||Date.now()-s.to>36e5) return;
+    // Срок вышел, пока страницы не было: досидел ли человек, мы не знаем, и день не отмечаем.
+    if(Date.now()>s.to) ND.write('nd.sit',Object.assign(s,{late:true}));
     startedAt=s.from;endAt=s.to;choose(Math.round((s.to-s.from)/60000));$('t-half').checked=!!s.half;
     run();
     document.addEventListener('pointerdown',function(){if(tick&&!ctx) sound(false);},{once:true});
   }
   function finish(){
+    var s=ND.read('nd.sit',null);
     stop();
     // Звук спал вместе с телефоном и не дошёл до конца — звоним сейчас.
     if(ctx&&ctx.currentTime<bellAt-1){hush();ctx.resume();ring(ctx.currentTime+.05);}
+    if(s&&!s.late) day(s.day);
     end(minutes);
+  }
+  var titles=$('t-day').dataset.titles.split('|');
+  function mine(){var n=Math.round(ND.read('nd.day',0));return n>=1&&n<=titles.length?n:0;} // 0 — месяц ещё не начат
+  // Какой день месяца отметит это сидение: у новичка первый, у пришедшего из «День за днём» — тот самый, у остальных никакой.
+  function sitDay(){
+    var n=mine(),d=Number(query.get('day'));
+    return !n?1:d===n?d:0;
+  }
+  function day(n){
+    var p=$('t-day'),was=ND.read('nd.done',null),on=ND.today(startedAt),end=n===titles.length;
+    if(!n||(mine()||1)!==n||(was&&was.on===on)) return;
+    ND.write('nd.done',{n:n,on:on});ND.write('nd.day',end?1:n+1);
+    p.textContent=end?'Месяц сделан. Вот это да.':(n===1?'Это был первый день из тридцати.':'День '+n+' сделан.')+' Завтра: «'+titles[n]+'».';
+    p.hidden=false;
   }
   function end(sat){
     $('t-note').href=$('t-note').dataset.href+(sat?'?min='+sat:'');
+    $('t-remind').hidden=ND.read('nd.called',false); // напоминание уже стоит — не предлагаем
     show('done');$('t-done-title').focus();
   }
 
   root.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){choose(Number(b.dataset.min));});});
   $('t-start').addEventListener('click',start);
-  $('t-again').addEventListener('click',function(){hush();show('setup');});
+  $('t-again').addEventListener('click',function(){hush();$('t-day').hidden=true;show('setup');});
   $('t-stop').addEventListener('click',function(){stop();hush();end(Math.floor((Date.now()-startedAt)/60000));});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
@@ -97,7 +116,7 @@
   if(next){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
   $('t-own').addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===$('t-own').value));});});
   // «День за днём» присылает сюда минуты этого дня: /timer/?min=5
-  var ask=Number(new URLSearchParams(location.search).get('min'));
+  var ask=Number(query.get('min'));
   choose(ask>=1&&ask<=180?Math.round(ask):minutes);
   resume();
 })();

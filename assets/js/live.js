@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -235,11 +235,49 @@
         wake();
       });
     },
+    // Надпись пальцем: на камне остаётся, на песке сдувает, на воде тает сразу.
+    sand:function(box){
+      var life=[1e9,8,1.2],now=0,marks=[],last=null,finger=null,auto=null,wake=stage(box,draw,true),cv=box.querySelector('canvas'),say=words(box),i;
+      var grain=[];for(i=0;i<150;i++) grain.push([Math.random()*320,Math.random()*180,Math.random()]);
+      // Слово «ОБИДА» ломаными линиями: для тех, кто не пишет пальцем.
+      var ring=[];for(i=0;i<=20;i++) ring.push([17+17*Math.sin(i*.3142),30-30*Math.cos(i*.3142)]);
+      var word=[[0,ring],[46,[[32,0],[0,0],[0,60],[26,60],[34,51],[34,37],[26,28],[0,28]]],[92,[[0,0],[0,60],[34,0],[34,60]]],[138,[[0,67],[0,58],[36,58],[36,67]]],[138,[[6,58],[14,0],[28,0],[28,58]]],[184,[[0,60],[17,0],[34,60]]],[184,[[7,40],[27,40]]]],path=[];
+      word.forEach(function(w){w[1].forEach(function(p,j){if(!j) return;var a=w[1][j-1],n=Math.ceil(Math.hypot(p[0]-a[0],p[1]-a[1])/6),k;
+        for(k=0;k<n;k++) path.push([51+w[0]+a[0]+(p[0]-a[0])*k/n,58+a[1]+(p[1]-a[1])*k/n,51+w[0]+a[0]+(p[0]-a[0])*(k+1)/n,58+a[1]+(p[1]-a[1])*(k+1)/n]);});});
+      function sec(){return performance.now()/1000;}
+      function mark(s,at){marks.push({s:s,at:at,r:Math.random()});if(marks.length>12000) marks.shift();}
+      function draw(c,t){
+        var T=sec(),y;
+        if(auto) while(auto.i<path.length&&T-auto.at>auto.i*.022){mark(path[auto.i],T);auto.i++;}
+        if(auto&&auto.i===path.length) auto=null;
+        c.strokeStyle='rgba(255,255,255,.2)';c.fillStyle='rgba(255,255,255,.3)';c.lineWidth=1.4;
+        if(now===0){c.beginPath();c.moveTo(0,40);c.lineTo(38,52);c.lineTo(60,28);c.lineTo(74,0);c.moveTo(38,52);c.lineTo(30,92);c.moveTo(320,136);c.lineTo(286,128);c.lineTo(262,150);c.lineTo(258,180);c.moveTo(286,128);c.lineTo(292,96);c.stroke();}
+        if(now===1) grain.forEach(function(g){c.globalAlpha=.3+g[2]*.7;c.fillRect(g[0],g[1],1.6,1.6);});
+        if(now===2) for(y=14;y<180;y+=22){c.beginPath();for(i=0;i<=320;i+=10) c.lineTo(i,y+Math.sin(i*.05+(still?0:t*1.3)+y)*2.6);c.stroke();}
+        marks=marks.filter(function(m){return T-m.at<life[now];});
+        c.strokeStyle=WARM;
+        marks.forEach(function(m){
+          var a=(T-m.at)/life[now],d=now===1&&!still?a*a*(14+m.r*26):0,s=m.s;
+          c.globalAlpha=1-a;c.lineWidth=now===2?3+a*6:3.4;c.beginPath();c.moveTo(s[0]+d,s[1]-d*.2*m.r);c.lineTo(s[2]+d,s[3]-d*.2*m.r);c.stroke();
+        });
+        return !!auto||(now===2&&!still)||(now>0&&marks.length>0);
+      }
+      function at(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*180/r.height];}
+      cv.classList.add('hold');
+      cv.addEventListener('pointerdown',function(e){if(e.button||last) return;auto=null;finger=e.pointerId;last=at(e);mark([last[0],last[1],last[0]+.1,last[1]],sec());if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId);wake();});
+      cv.addEventListener('pointermove',function(e){if(!last||e.pointerId!==finger) return;var p=at(e);mark([last[0],last[1],p[0],p[1]],sec());last=p;wake();});
+      ['pointerup','pointercancel'].forEach(function(k){cv.addEventListener(k,function(e){if(e.pointerId===finger) last=null;});});
+      var tell=['Камень. Напиши пальцем что-нибудь обидное. Завтра будет на месте.','Песок. Сердито, но ненадолго: ветер уже идёт.','Вода. Пиши что хочешь.'];
+      choice(box,'На чём писать',['Камень','Песок','Вода'],function(n){now=n;marks=[];auto=null;say.textContent=tell[n];wake();});
+      var b=el('button','btn','Написать за меня'),row=el('div','live-row');b.type='button';
+      b.addEventListener('click',function(){if(now===0) marks=[];auto={at:sec(),i:0};wake();});
+      row.appendChild(b);box.appendChild(row);
+    },
     // Ночной экран: почти чёрный, ведёт по телу, тускнеет и гаснет. Касание или Esc возвращают на страницу.
     night:function(box){
       if(!window.HTMLDialogElement) return false;
       var steps=['Коснись экрана, когда захочешь выйти.','Положи телефон рядом.','Пятки. Матрас их держит.','Икры.','Колени можно не держать.','Бёдра. Тяжёлые.','Поясница.','Лопатки.','Руки. Обе лежат.','Затылок. Подушка справится.','Лоб.','Челюсть.','Вдох сам.','И выдох сам.','Пусть будет спокойно.'];
-      var d=el('dialog','night'),p=el('p'),b=el('button','btn','Погасить свет'),row=el('div','live-row'),i=0,timer=0,lock=null,root=document.documentElement;
+      var from=0,d=el('dialog','night'),p=el('p'),b=el('button','btn','Погасить свет'),row=el('div','live-row'),i=0,timer=0,lock=null,root=document.documentElement;
       p.setAttribute('aria-live','polite');d.setAttribute('aria-label','Ночной экран');d.appendChild(p);document.body.appendChild(d);
       function free(){if(lock) lock.release();lock=null;}
       function next(){
@@ -251,12 +289,20 @@
         },still?0:2500);
       }
       b.type='button';
+      // Экран сам не гаснет, пока идут слова. Вернулись на вкладку — просим снова.
+      function awake(){
+        if(!navigator.wakeLock||lock) return;
+        navigator.wakeLock.request('screen').then(function(l){
+          if(lock||!d.open||i===steps.length){l.release();return;}
+          lock=l;l.addEventListener('release',function(){if(lock===l) lock=null;});
+        },function(){/* экран может погаснуть раньше */});
+      }
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&d.open&&i<steps.length) awake();});
       b.addEventListener('click',function(){
-        i=0;p.textContent='';d.showModal();next();
+        i=0;p.textContent='';from=performance.now();d.showModal();next();awake();
         if(root.requestFullscreen) root.requestFullscreen().then(function(){if(!d.open) document.exitFullscreen();},function(){/* без полного экрана тоже темно */});
-        if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){if(d.open&&i<steps.length) lock=l;else l.release();},function(){/* экран может погаснуть раньше */});
       });
-      d.addEventListener('click',function(){d.close();});
+      d.addEventListener('click',function(){if(performance.now()-from>600) d.close();}); // второй щелчок двойного не закрывает
       d.addEventListener('close',function(){clearTimeout(timer);free();if(document.fullscreenElement) document.exitFullscreen();});
       document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&d.open) d.close();});
       box.appendChild(el('p','live-say','Не спишь прямо сейчас? Ночной экран почти чёрный. Проведёт по телу минуты за четыре и погаснет.'));

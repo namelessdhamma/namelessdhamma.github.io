@@ -280,10 +280,15 @@ main:focus{outline:none}
 .day-done h2{margin:0 0 10px;font-weight:400}
 .day-done h2:focus{outline:none}
 .day-done p{line-height:1.6;color:rgba(255,255,255,.7)}
+.done-day{margin:0 auto 30px;max-width:30rem;text-align:center;font-size:1.2rem;line-height:1.55;color:#ffd9b0}
+#t-remind{margin:0 0 34px;padding:28px 18px 10px;border:1px solid rgba(255,197,138,.35);border-radius:28px}
+#t-remind[hidden]{display:none}
+.after .quiet{align-self:center;padding-inline:10px;text-decoration:none}
 .remind{scroll-margin-top:80px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
 .remind h2{margin:0 0 12px;font-weight:400}
 .remind p{color:var(--muted);line-height:1.6}
-.remind .btn{padding-inline:18px}
+.remind .btn{padding-inline:14px}
+.remind .btn-row{gap:8px}
 .now details{border-bottom:1px solid rgba(255,255,255,.1)}
 .now summary{cursor:pointer;list-style:none;padding:18px 4px;font-size:1.3rem;color:rgba(255,255,255,.8)}
 .now summary::-webkit-details-marker{display:none}

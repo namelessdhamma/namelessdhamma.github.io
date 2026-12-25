@@ -178,6 +178,8 @@
     cv.style.top = top - ti.top + 'px';
     cv.style.width = W + 'px';
     cv.style.height = H + 'px';
+    // искры у нижнего края тают, а не обрезаются
+    cv.style.webkitMaskImage = cv.style.maskImage = `linear-gradient(#000 calc(100% - ${Math.round(R * 0.5)}px),transparent)`;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (W * H * dpr * dpr > 5e6) dpr = Math.sqrt(5e6 / (W * H));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);

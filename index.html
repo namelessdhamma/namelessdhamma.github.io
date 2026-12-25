@@ -136,7 +136,7 @@ title: Nameless Dhamma
     .wheel-wrap{
       position:relative;
       isolation:isolate;
-      --ww:min(86vw,620px,max(200px,calc((100svh - 420px) / .82)));
+      --ww:min(86vw,620px,max(178px,calc((100svh - 462px) / .82)));
       width:var(--ww);
       aspect-ratio:1;
       display:grid;
@@ -516,7 +516,7 @@ title: Nameless Dhamma
       .social .icon{width:52px;height:52px}
       .icon svg{width:24px;height:24px}
       .social small{display:none}
-      .wheel-wrap{--ww:min(94vw,620px,max(200px,calc((100svh - 420px) / .82)))}
+      .wheel-wrap{--ww:min(94vw,620px,max(178px,calc((100svh - 462px) / .82)))}
       h1{font-size:clamp(3.2rem,15.4vw,4.8rem)}
       .motto{letter-spacing:.12em}
     }
@@ -553,8 +553,7 @@ title: Nameless Dhamma
     .nav-menu .menu-list a{color:rgba(255,255,255,.72);text-decoration:none;padding:11px 14px;border-radius:12px}
     .nav-menu .menu-list a:hover{color:#fff;background:rgba(255,255,255,.05)}
     @media(max-width:1060px){.site-nav{display:none}.nav-menu{display:block}}
-    .top-shade{position:fixed;inset:0 0 auto;height:calc(74px + env(safe-area-inset-top));z-index:49;pointer-events:none;background:linear-gradient(#000 45%,transparent);opacity:0;transition:opacity .3s}
-    .scrolled .top-shade{opacity:1}
+    .top-shade{position:fixed;inset:0 0 auto;height:calc(74px + env(safe-area-inset-top));z-index:49;pointer-events:none;background:linear-gradient(#000 45%,transparent);}
 
     .start-section{padding:clamp(70px,12vw,120px) 0 20px}
     .start-lead{margin:-12px auto 40px;max-width:34rem;color:rgba(255,255,255,.52);line-height:1.65;font-size:1.02rem}
@@ -598,8 +597,10 @@ title: Nameless Dhamma
     .motto-box{display:grid;justify-items:center}
     .motto-box>*{grid-area:1/1}
     .breath-say{align-self:center;margin:0;color:#ffd9b0;font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.35;max-width:22em}
+    .hero-line{margin:18px 0 0;color:rgba(255,255,255,.72);font-size:clamp(.95rem,3.9vw,1.12rem)}
+    .breathing .hero-line,.breathed .hero-line{visibility:hidden}
     .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 34px}
-    .has-day .wheel-wrap{--ww:min(86vw,620px,max(180px,calc((100svh - 480px) / .82)))}
+    .has-day .wheel-wrap{--ww:min(86vw,620px,max(160px,calc((100svh - 522px) / .82)))}
     .breath-btn{display:inline-flex;align-items:center;text-decoration:none;padding:11px 24px;min-height:44px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.8);font:inherit;font-size:1rem;cursor:pointer;transition:.3s ease;animation:text-enter 1.3s 1.5s ease-out backwards}
     .breath-btn[hidden]{display:none}
     .day-go,.breath-next{color:#ffd9b0;border-color:rgba(255,197,138,.5)}
@@ -664,6 +665,7 @@ title: Nameless Dhamma
       <p class="motto" data-text="motto">ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.</p>
       <p class="breath-say" aria-live="polite"></p>
       </div>
+      <p class="hero-line" data-text="heroLine">Медитация простыми словами. Начни с одного вдоха.</p>
       <div class="hero-btns">
         <a class="breath-btn day-go" href="/path/day/" hidden></a>
         <button class="breath-btn" type="button" data-text="breathBtn" hidden>Остановиться на один вдох</button>
@@ -819,7 +821,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Остановись. Возникшее — узнаётся; продолжающееся — не подкармливается; угасающее — не присваивается.",
         motto:"ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.",
-        breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Сегодня",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
+        heroLine:"Медитация простыми словами. Начни с одного вдоха.",breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Сегодня",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
         projectLinks:"Площадки проекта",
         authors:"Связь с авторами",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -849,7 +851,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Stop. What has arisen is recognized; what continues is not fed; what fades is not taken as one’s own.",
         motto:"STOP.<br>WHAT HAS ARISEN IS RECOGNIZED;<br>WHAT CONTINUES IS NOT FED;<br>WHAT FADES IS NOT TAKEN AS ONE’S OWN.",
-        breathBtn:"Stop for one breath",breathNext:"Next: start here (RU)",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
+        heroLine:"Meditation in plain words. Start with one breath.",breathBtn:"Stop for one breath",breathNext:"Next: start here (RU)",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
         projectLinks:"Project Platforms",
         authors:"Contact the Authors",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -879,7 +881,7 @@ title: Nameless Dhamma
         ogTitle:"ธรรมไร้นาม",
         ogDescription:"หยุด สิ่งที่เกิดขึ้น ถูกรู้เท่าทัน สิ่งที่ดำเนินอยู่ ไม่ถูกหล่อเลี้ยง สิ่งที่กำลังดับ ไม่ถูกยึดเป็นของตน",
         motto:"หยุด<br>สิ่งที่เกิดขึ้น — ถูกรู้เท่าทัน<br>สิ่งที่ดำเนินอยู่ — ไม่ถูกหล่อเลี้ยง<br>สิ่งที่กำลังดับ — ไม่ถูกยึดเป็นของตน",
-        breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (RU)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
+        heroLine:"ฝึกสมาธิแบบเข้าใจง่าย เริ่มจากหนึ่งลมหายใจ",breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (RU)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
         projectLinks:"ช่องทางของโครงการ",
         authors:"ติดต่อผู้จัดทำ",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -951,6 +953,8 @@ title: Nameless Dhamma
         try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
       }
     }
+    // Вкладку не закрыли с вечера: наутро подсказка дня обновляется.
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden) applyLanguage(document.documentElement.lang,false);});
 
     document.querySelectorAll('[data-lang]').forEach(button=>{
       button.addEventListener('click',()=>applyLanguage(button.dataset.lang));
@@ -980,7 +984,6 @@ title: Nameless Dhamma
     const temple=document.querySelector('.temple-inner');
     window.addEventListener('scroll',()=>{
       const p=Math.min(window.scrollY / innerHeight, 1);
-      document.body.classList.toggle('scrolled',scrollY>innerHeight*.45);
       temple.style.opacity=String(1 - p * .72);
       temple.style.transform=`translateY(${p * 30}px) scale(${1 - p * .035})`;
     },{passive:true});
