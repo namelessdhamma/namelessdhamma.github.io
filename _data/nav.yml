@@ -5,6 +5,7 @@
 - { title: "Карта", url: "/map/" }
 - { title: "Статьи", url: "/articles/" }
 - { title: "Инструменты", url: "/tools/" }
+- { title: "Вопросы", url: "/questions/", more: true }
 - { title: "Глоссарий", url: "/glossary/", more: true }
 - { title: "Вместе", url: "/together/" }
 - { title: "О проекте", url: "/about/" }

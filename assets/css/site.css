@@ -288,9 +288,12 @@ main:focus{outline:none}
 .now summary{cursor:pointer;list-style:none;padding:18px 4px;font-size:1.3rem;color:rgba(255,255,255,.8)}
 .now summary::-webkit-details-marker{display:none}
 .now summary:hover,.now [open] summary{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.35)}
+.asks{margin-bottom:44px}
+.asks h2{margin:0 0 8px;font-weight:400;font-size:1.05rem;color:var(--muted)}
+.asks details p{margin:0 4px 12px;line-height:1.65;font-size:1.1rem;color:var(--text)}
+.asks details p:last-child{margin-bottom:26px}
 .now ol{margin:0;padding:0 0 0 1.5em;line-height:1.65;font-size:1.1rem;color:var(--text)}
 .now li{margin:0 0 10px}
-.now details p{margin:14px 0 26px 1.6em}
 .help{margin:44px 0 0;padding:20px 22px;border:1px solid rgba(255,255,255,.18);border-radius:20px;line-height:1.65;color:var(--text)}
 .cards.one{max-width:460px;margin:0 auto}
 .steps{margin-top:34px}
