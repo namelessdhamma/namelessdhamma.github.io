@@ -304,3 +304,11 @@ main:focus{outline:none}
 .steps{margin-top:34px}
 /* место под подсказку занято всегда: иначе кнопка уезжает из-под пальца в миг касания */
 #t-mute[hidden]{display:block!important;visibility:hidden}
+
+.week{margin-top:26px}
+.week summary small{display:block;margin-bottom:2px;font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+.week p{margin:0 4px 14px;line-height:1.65;font-size:1.1rem;color:var(--text)}
+.week p a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.week .btn-row{justify-content:flex-start;margin:0 4px 24px}
+.week .did summary::after{content:"✓";float:right;color:#ffc58a}
+.help a{color:#fff}

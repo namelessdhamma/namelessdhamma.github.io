@@ -44,7 +44,8 @@ scripts: [/assets/js/map.js]
     <h2>Инструменты</h2>
     <div class="map-links">
       <a href="/timer/" data-find="{{ site.data.find['/timer/'] }}"><b>Сесть</b><span>Таймер с колоколом.</span></a>
-      <a href="/kolokol/" data-find="{{ site.data.find['/kolokol/'] }}"><b>Общий колокол</b><span>Два раза в день, каждый у себя.</span></a>
+      {% for w in site.data.weeks %}{% assign u = '/week/' | append: w.slug | append: '/' %}<a href="{{ u }}" data-about="{{ site.data.seo[u] | escape }}" data-find="{{ site.data.find[u] }} план неделя"><b>{{ w.title }}</b><span>{{ w.note }}</span></a>
+      {% endfor %}<a href="/kolokol/" data-find="{{ site.data.find['/kolokol/'] }}"><b>Общий колокол</b><span>Два раза в день, каждый у себя.</span></a>
       <a href="/path/day/" data-find="{{ site.data.find['/path/day/'] }}"><b>День за днём</b><span>Месяц по порядку, а потом второй.</span></a>
       <a href="/opyty/" data-find="{{ site.data.find['/opyty/'] }}"><b>Потрогать</b><span>Двенадцать опытов: нажимай и смотри.</span></a>
       <a href="/now/" data-find="{{ site.data.find['/now/'] }}"><b>Что сейчас?</b><span>Злость, тревога, бессонница: три дела на минуту.</span></a>

@@ -1,8 +1,8 @@
 # Верхнее меню. more: true — только в выпадающем меню и внизу страницы.
 - { title: "Путь практики", url: "/path/" }
-- { title: "Сегодня", url: "/path/day/" }
+- { title: "Мой день", url: "/path/day/" }
 - { title: "Сесть", url: "/timer/" }
-- { title: "Карта", url: "/map/" }
+- { title: "Карта и поиск", url: "/map/" }
 - { title: "Статьи", url: "/articles/" }
 - { title: "Инструменты", url: "/tools/" }
 - { title: "Потрогать", url: "/opyty/", more: true }

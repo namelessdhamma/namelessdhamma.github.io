@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- comment -%} «Неделя с одной бедой». Тексты — _data/weeks.yml, отметки — assets/js/week.js (nd.week.<slug>). {%- endcomment -%}
+{%- assign w = site.data.weeks | where: "slug", page.week | first -%}
+<div class="page tool">
+  <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a> <span aria-hidden="true">/</span> <a href="/week/">Недели</a></nav>
+  <header class="page-head">
+    <p class="eyebrow">Семь дней, по одному делу</p>
+    <h1 class="page-title">{{ w.title }}</h1>
+    <p class="lead">{{ w.lead }}</p>
+  </header>
+  {% include art.html slug=page.art %}
+  <div class="now week" id="week" data-week="{{ w.slug }}">
+    {%- for d in w.days %}
+    <details{% if forloop.first %} open{% endif %}>
+      <summary><small>День {{ forloop.index }}</small> {{ d.t }}</summary>
+      <p>{{ d.do }}</p>
+      {%- if d.url %}{% assign wp = site.pages | where: "url", d.url | first %}
+      <p><a href="{{ d.url }}{% if d.hash %}#{{ d.hash }}{% endif %}">{% if d.hash %}Открыть ночной экран{% else %}{{ wp.title }}{% endif %}</a></p>{% endif %}
+      <p class="btn-row"><button type="button" class="btn" hidden>Сделано</button></p>
+    </details>
+    {%- endfor %}
+  </div>
+  <p class="done-day" id="week-done" role="status" hidden></p>
+  <p class="hint">Страница помнит, где ты остановился. Пропустил день — ничего, он подождёт.</p>
+  <p class="help">{{ w.foot }} И отдельно: если не хочется жить или тянет себе навредить, не жди седьмого дня. Позови близкого или звони <a href="tel:112">112</a> прямо сейчас.</p>
+  <section class="near" aria-labelledby="near-title">
+    <h2 id="near-title">А ещё</h2>
+    <p class="btn-row">{% for o in site.data.weeks %}{% unless o.slug == w.slug %}<a class="btn" href="/week/{{ o.slug }}/">{{ o.title }}</a>{% endunless %}{% endfor %}</p>
+  </section>
+</div>

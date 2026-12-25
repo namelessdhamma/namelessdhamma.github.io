@@ -1,0 +1,24 @@
+---
+title: "Неделя с одной бедой"
+description: "Короткие планы на семь дней: если не спится, тревожно, злишься или залипаешь в телефоне. Одно маленькое дело в день."
+permalink: /week/
+---
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Семь дней, по одному делу</p>
+    <h1 class="page-title">Неделя с одной бедой</h1>
+    <p class="lead">Месяц практики — это хорошо. Но если не спится, хочется сначала поспать. Выбери одну беду и поживи с ней неделю повнимательнее.</p>
+  </header>
+  <div class="cards">
+    {%- for w in site.data.weeks %}{% assign u = "/week/" | append: w.slug | append: "/" %}{% assign wp = site.pages | where: "url", u | first %}
+    <a class="card" href="{{ u }}">
+      {% include art.html slug=wp.art %}
+      <span class="kicker">{{ w.chip }}</span>
+      <h2>{{ w.title }}</h2>
+      <p>{{ w.note }}</p>
+      <span class="more">Первый день →</span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="hint">А когда полегчает, приходи на <a href="/path/day/">месяц практики</a>: он про то же самое, только с самого начала.</p>
+</div>

@@ -14,7 +14,7 @@
     <p class="done-day" id="t-day" data-titles="{% for d in site.data.days %}{% assign u = d.read | first %}{% assign dp = site.pages | where: "url", u | first %}{{ dp.title | escape }}{% unless forloop.last %}|{% endunless %}{% endfor %}" hidden></p>
     <section class="remind" id="t-remind" aria-labelledby="t-remind-title">
       <h2 id="t-remind-title">Позвать тебя завтра?</h2>
-      <p>Выбери час, и календарь в телефоне напомнит. Надоест — удалишь.</p>
+      <p>Выбери час: скачается напоминание. Открой его, и календарь позовёт сам. Надоест — удалишь.</p>
       {% include remind.html %}
     </section>
     <p class="btn-row after">

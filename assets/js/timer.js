@@ -120,7 +120,10 @@
   root.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){choose(Number(b.dataset.min));});});
   if(own) $('t-start').addEventListener('click',start);
   $('t-again').addEventListener('click',function(){hush();if(month) month.hidden=true;show('setup');});
-  $('t-stop').addEventListener('click',function(){stop();hush();if(Date.now()<startedAt) show('setup');else end(Math.max(0,Math.floor((Date.now()-came)/60000)));});
+  $('t-stop').addEventListener('click',function(){stop();hush();if(Date.now()<startedAt) show('setup');else{
+    end(Math.max(0,Math.floor((Date.now()-came)/60000)));
+    if(month&&sitDay()){month.textContent='Закончил раньше, бывает. День не отмечен, он подождёт.';month.hidden=false;}
+  }});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
   var next=ND.intention();

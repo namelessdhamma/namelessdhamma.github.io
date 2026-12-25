@@ -35,6 +35,9 @@ layout: default
   {%- if page.step %}{% include step-nav.html groups=site.data.path all_url='/path/' all_title='Весь путь' %}
   {%- else %}{% include step-nav.html groups=site.data.articles all_url='/path/' all_title='Путь практики' %}{% endif %}
 
+  {%- for w in site.data.weeks %}{% if w.from contains page.url %}
+  <p class="to-week"><a href="/week/{{ w.slug }}/">Это надолго? Есть план на семь дней: <b>{{ w.title }}</b> →</a></p>{% endif %}{% endfor %}
+
   {%- assign near = site.data.near[page.url] %}
   {%- if near %}
   <section class="near" aria-labelledby="near-title">

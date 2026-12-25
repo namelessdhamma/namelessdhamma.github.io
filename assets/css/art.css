@@ -216,3 +216,5 @@
 @media(max-width:720px){.shelf.short .tile:nth-child(n+5){display:none}}
 .shelf>.btn{display:block;margin:22px auto 0}
 #map-hits{margin-top:0}
+.to-week{margin:34px 0 0;text-align:center;line-height:1.7;color:var(--muted)}
+.to-week a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}

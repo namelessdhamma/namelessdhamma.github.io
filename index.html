@@ -602,6 +602,7 @@ title: Nameless Dhamma
     #qr summary::-webkit-details-marker{display:none}
     #qr[open] summary{margin-bottom:18px;border-color:transparent}
     .hero-line+.motto-box .motto{margin-top:22px}
+    .hero-line a{color:#ffc58a;text-decoration:none;border-bottom:1px solid rgba(255,197,138,.4)}
     .hero-line{margin:18px 0 0;color:rgba(255,255,255,.72);font-size:clamp(.95rem,3.9vw,1.12rem)}
     .breathing .hero-line,.breathed .hero-line{visibility:hidden}
     .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 34px}
@@ -622,9 +623,9 @@ title: Nameless Dhamma
   <div class="top-shade" aria-hidden="true"></div>
   <nav class="site-nav" aria-label="Разделы">
     <a href="/path/" data-text="navStart">Путь практики</a>
-    <a href="/path/day/" data-text="navToday">Сегодня</a>
+    <a href="/path/day/" data-text="navToday">Мой день</a>
     <a href="/timer/" data-text="navSit">Сесть</a>
-    <a href="/map/" data-text="navMap">Карта</a>
+    <a href="/map/" data-text="navMap">Карта и поиск</a>
     <a href="/articles/" data-text="navArticles">Статьи</a>
     <a href="/tools/" data-text="navTools">Инструменты</a>
     <a href="/together/" data-text="navTogether">Вместе</a>
@@ -635,9 +636,9 @@ title: Nameless Dhamma
     <summary data-text="navMenu">Меню</summary>
     <div class="menu-list">
       <a href="/path/" data-text="navStart">Путь практики</a>
-      <a href="/path/day/" data-text="navToday">Сегодня</a>
+      <a href="/path/day/" data-text="navToday">Мой день</a>
       <a href="/timer/" data-text="navSit">Сесть</a>
-      <a href="/map/" data-text="navMap">Карта</a>
+      <a href="/map/" data-text="navMap">Карта и поиск</a>
       <a href="/articles/" data-text="navArticles">Статьи</a>
       <a href="/glossary/" data-text="navGlossary">Глоссарий</a>
       <a href="/tools/" data-text="navTools">Инструменты</a>
@@ -685,6 +686,7 @@ title: Nameless Dhamma
     <div class="section-block" style="width:min(100%,980px);margin:auto">
       <h2 class="section-title" id="mood-title">Что с тобой сегодня?</h2>
       {% include mood.html %}
+      <p class="to-week">Это надолго? Возьми <a href="/week/">план на неделю</a>: {% for w in site.data.weeks %}<a href="/week/{{ w.slug }}/">{{ w.chip | downcase }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
     </div>
   </section>
 
@@ -695,7 +697,7 @@ title: Nameless Dhamma
       <div class="start-grid">
         <a class="start-card" href="/start/" data-en="/en/">
           <span class="media glyph">{% include art.html slug="start" %}</span>
-          <small data-text="cardStartKicker">Для новичков · 4 минуты</small>
+          <small data-text="cardStartKicker">Для новичков · 3 минуты</small>
           <b data-text="cardStartTitle">Начать здесь</b>
           <p data-text="cardStartText">Что такое медитация и сати. И практика на пять минут.</p>
         </a>
@@ -815,7 +817,7 @@ title: Nameless Dhamma
     const i18n={
       ru:{
         navAbout:"О проекте",navConsult:"Консультация",consultLine:"Личная консультация по практике — за дану",
-        navStart:"Путь практики",navMap:"Карта",mapLine:"Карта всего сайта",navSubscribe:"Подписаться в Telegram",cardStartKicker:"Для новичков · 4 минуты",cardStartTitle:"Начать здесь",cardStartText:"Что такое медитация и сати. И практика на пять минут.",
+        navStart:"Путь практики",navMap:"Карта и поиск",mapLine:"Карта всего сайта",navSubscribe:"Подписаться в Telegram",cardStartKicker:"Для новичков · 3 минуты",cardStartTitle:"Начать здесь",cardStartText:"Что такое медитация и сати. И практика на пять минут.",
         navArticles:"Статьи",navGlossary:"Глоссарий",navTools:"Инструменты",navTogether:"Вместе",cardBellKicker:"Дважды в день",bellNext:["Сегодня в #","Завтра в #","Прямо сейчас"],cardBellTitle:"Общий колокол",cardBellText:"Десять минут тишины вместе, каждый у себя.",cardDayKicker:"Месяц и ещё один",cardDayTitle:"День за днём",cardDayText:"Что прочитать, сколько посидеть, что заметить сегодня.",cardSitKicker:"Таймер",cardSitTitle:"Сесть",cardSitText:"Выбери минуты. Колокол позовёт обратно.",cardTryKicker:"Двенадцать опытов",cardTryTitle:"Потрогать",cardTryText:"Лента без конца, полная чаша, злость в бровях. Нажимай и смотри.",navMenu:"Меню",navNetwork:"Сеть ND",navSupport:"Поддержать",
         startTitle:"С чего начать",startLead:"Коротко. Просто. С проверкой на себе.",
         cardArticleKicker:"Статья · 4 минуты",cardArticleTitle:"Читта: ум, который горит",cardArticleText:"Что такое ум в буддизме, объясняем на костре, царской свите и последнем куске торта.",
@@ -826,7 +828,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Остановись. Возникшее — узнаётся; продолжающееся — не подкармливается; угасающее — не присваивается.",
         motto:"ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.",
-        heroLine:"Медитация простыми словами. Начни с одного вдоха.",breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Сегодня",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
+        heroLine:"Медитация простыми словами. Начни с одного вдоха.",breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Мой день",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
         projectLinks:"Площадки проекта",
         authors:"Связь с авторами",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -946,6 +948,9 @@ title: Nameless Dhamma
         go.textContent=text;go.hidden=false;document.getElementById('temple').classList.add('has-day');
         document.querySelector('[data-text=cardDayKicker]').textContent=did?text:i18n[lang].dayMine+' '+day;
       }
+      // Ночью первая строка зовёт не начинать, а погасить свет.
+      const hour=new Date().getHours(),line=document.querySelector('.hero-line');
+      if(lang==='ru'&&(hour>=23||hour<5)) line.innerHTML='Не спится? <a href="/articles/spalos/#night">Погасить свет</a>';
       // Когда ближайший общий колокол: 5:00 и 18:00 по Гринвичу, как в assets/js/bell.js.
       const now=new Date(),bell=[5,18,29].map(h=>new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h))).find(d=>d-now>-54e4);
       document.querySelector('[data-text=cardBellKicker]').textContent=i18n[lang].bellNext[bell<=now?2:bell.getDate()===now.getDate()?0:1].replace('#',bell.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}));

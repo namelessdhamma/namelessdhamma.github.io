@@ -9,7 +9,7 @@ DTSTAMP:20261225T000000Z
 DTSTART:20261226T220000
 DTEND:20261226T221500
 RRULE:FREQ=DAILY
-SUMMARY:Сесть на десять минут
+SUMMARY:Посидеть тихо
 DESCRIPTION:Что сегодня по плану: https://namelessdhamma
  .org/path/day/\nНет десяти минут — сядь на три 
  вдоха.
@@ -17,7 +17,7 @@ URL:https://namelessdhamma.org/path/day/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Сесть на десять минут
+DESCRIPTION:Посидеть тихо
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
