@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -203,6 +203,37 @@
       window.addEventListener('pagehide',function(){if(src) try{src.stop();}catch(e){}});
       var tell=['Слабо. Бум. Струна спит, и ты рядом с ней.','Туго. Дзынь, и нет струны. Старание было, песни не было.','В самый раз. Слушай, пока не затихнет.'];
       choice(box,'Как натянуть',['Слабо','Туго','В самый раз'],function(i){now=i;at=still?-9:performance.now()/1000;say.textContent=tell[i];pluck();wake();},true);
+    },
+    // Раньше засова: лицо хмурится медленно, поймай, на каком месте заметил.
+    brow:function(box){
+      var on=false,p=0,t0=0,hold=0,span=1,end=-1e9,wake=stage(box,draw,true),say=words(box,'Лицо спокойное. Пока.'),b=el('button','btn','Начать'),row=el('div','live-row');
+      b.type='button';row.appendChild(b);box.appendChild(row);
+      function level(){return Math.min(1,Math.max(0,(performance.now()-t0-hold)/span));}
+      function draw(c){
+        if(on){p=level();if(p===1) stop();}
+        var hot=Math.min(1,p*1.6),b1=Math.min(1,p*2.2),up=Math.max(0,(p-.62)/.38);
+        c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(160,84,58,0,6.3);c.stroke();
+        c.strokeStyle='rgba(255,197,138,'+(.25+.75*hot)+')';c.lineWidth=2.6;c.beginPath();
+        c.moveTo(122,58-3*(1-b1)+b1);c.lineTo(148,56-3*(1-b1)+12*b1);c.moveTo(198,58-3*(1-b1)+b1);c.lineTo(172,56-3*(1-b1)+12*b1);c.stroke();
+        c.lineWidth=2;c.fillStyle='#fff';c.beginPath();c.arc(138,78,3,0,6.3);c.arc(182,78,3,0,6.3);c.fill();
+        c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(138,112);c.quadraticCurveTo(160,122-26*Math.min(1,p*1.5),182,112);c.stroke();
+        if(p>.35){c.strokeStyle='rgba(255,197,138,'+Math.min(1,(p-.35)*3)+')';c.beginPath();c.moveTo(86,60);c.lineTo(74,52);c.moveTo(84,78);c.lineTo(70,76);c.moveTo(234,60);c.lineTo(246,52);c.moveTo(236,78);c.lineTo(250,76);c.stroke();}
+        if(up){c.save();c.translate(268,190-70*up);c.rotate(-.35*up);c.strokeStyle='rgba(255,197,138,.95)';c.strokeRect(-7,-52,14,96);c.beginPath();c.moveTo(-7,-34);c.lineTo(7,-34);c.moveTo(-7,26);c.lineTo(7,26);c.stroke();c.restore();}
+        return on;
+      }
+      function stop(){
+        on=false;end=performance.now();b.textContent='Ещё раз';
+        say.textContent=p===0?'Рано. Лицо ещё спокойное. Бывает и так: ждёшь злость и злишься от ожидания.':
+          p<.3?'Брови! Вот это место. Тут хватает одного выдоха.':
+          p<.62?'Уже горячо, но ещё только лицо. Скажи «злюсь» и выйди подышать.':
+          p<1?'Засов уже в руке. Положить его ещё можно. Положи и выйди.':'Проморгали. Так обычно и бывает: замечаем, когда уже стукнуло. Попробуй ещё.';
+      }
+      b.addEventListener('click',function(){
+        if(on){p=level();stop();}
+        else if(performance.now()-end>500){ // нажал на долю секунды позже конца — не начинаем заново
+          on=true;p=0;t0=performance.now();hold=1500+Math.random()*3500;span=7000+Math.random()*4000;b.textContent='Заметил!';say.textContent='Смотри на лицо. Начал хмуриться — жми.';}
+        wake();
+      });
     },
     // Один удар колокола. Слушаешь, пока он не кончится.
     bell:function(box){
