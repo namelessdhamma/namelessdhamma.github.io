@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -17,11 +17,11 @@
     return wake;
   }
   function words(box,text){var p=el('p','live-say',text);p.setAttribute('aria-live','polite');box.appendChild(p);return p;}
-  function choice(box,label,names,pick){
+  function choice(box,label,names,pick,none){
     var row=el('div','live-row');row.setAttribute('role','group');row.setAttribute('aria-label',label);
     var bs=names.map(function(n,i){var b=el('button','quiet',n);b.type='button';b.addEventListener('click',function(){set(i);});row.appendChild(b);return b;});
     function set(i){bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(i===j));});pick(i);}
-    box.appendChild(row);set(0);
+    box.appendChild(row);if(!none) set(0);
   }
   var kinds={
     // Пять чаш: лицо в воде. Пятно на носу видно только в чистой.
@@ -143,6 +143,66 @@
         row.appendChild(b);
       });
       box.appendChild(row);
+    },
+    // Слон в темноте: фонарь светит на одно место, целиком его видно только при свете.
+    elephant:function(box){
+      var now=0,lit=0,was=0,at=[262,128],wake=stage(box,draw),say=words(box),dark=document.createElement('canvas');dark.width=640;dark.height=360;
+      var spot=[[262,128],[92,62],[132,66],[190,84],[214,142],[66,122]];
+      function body(c){
+        c.lineWidth=2.2;c.lineCap=c.lineJoin='round';c.strokeStyle='rgba(255,255,255,.92)';c.beginPath();
+        c.moveTo(112,50);c.bezierCurveTo(140,30,226,28,246,66);c.bezierCurveTo(254,82,250,100,246,112);c.lineTo(244,158);c.lineTo(222,158);c.lineTo(218,120);
+        c.moveTo(218,118);c.bezierCurveTo(196,126,172,126,152,120);c.lineTo(150,158);c.lineTo(128,158);c.lineTo(124,110);
+        c.moveTo(214,121);c.lineTo(212,152);c.lineTo(198,152);c.lineTo(196,124);c.moveTo(168,123);c.lineTo(168,152);c.lineTo(156,152);
+        c.moveTo(112,50);c.bezierCurveTo(92,42,74,54,72,76);c.bezierCurveTo(70,98,68,116,58,132);c.bezierCurveTo(54,140,46,140,44,132);c.moveTo(56,146);c.bezierCurveTo(74,146,82,122,88,104);c.bezierCurveTo(96,108,104,106,110,100);
+        c.moveTo(56,146);c.bezierCurveTo(46,148,38,142,44,132);
+        c.moveTo(82,104);c.bezierCurveTo(76,114,66,116,60,112);
+        c.moveTo(116,54);c.bezierCurveTo(146,48,158,66,150,86);c.bezierCurveTo(146,100,132,106,122,96);c.bezierCurveTo(112,86,108,66,116,54);
+        c.moveTo(248,76);c.bezierCurveTo(264,86,262,104,262,122);c.moveTo(262,120);c.lineTo(256,136);c.moveTo(262,120);c.lineTo(262,138);c.moveTo(262,120);c.lineTo(268,136);c.stroke();
+        c.lineWidth=1.3;c.beginPath();[[176,72],[188,84],[202,76],[180,98],[200,96]].forEach(function(q){c.moveTo(q[0],q[1]-7);c.quadraticCurveTo(q[0]+4,q[1],q[0]+1,q[1]+7);});c.stroke();
+        c.fillStyle='#fff';c.beginPath();c.arc(90,72,2.2,0,6.3);c.fill();
+      }
+      function draw(c,t){
+        var k=still?1:1-Math.exp(-6*Math.min(.1,Math.max(0,t-was))),to=now===6?1:0,p=spot[now]||at;was=t;
+        lit+=(to-lit)*k;at[0]+=(p[0]-at[0])*k;at[1]+=(p[1]-at[1])*k;
+        var go=Math.abs(to-lit)+Math.abs(p[0]-at[0])+Math.abs(p[1]-at[1])>.02;if(!go) lit=to;
+        c.strokeStyle='rgba(255,255,255,'+.3*lit+')';c.beginPath();c.moveTo(20,159);c.lineTo(300,159);c.stroke();
+        c.globalAlpha=lit;body(c);c.globalAlpha=1;
+        if(lit>.98) return go;
+        var d=dark.getContext('2d'),g;d.setTransform(2,0,0,2,0,0);d.globalCompositeOperation='source-over';d.clearRect(0,0,320,180);body(d);
+        d.globalCompositeOperation='destination-in';g=d.createRadialGradient(at[0],at[1],8,at[0],at[1],27);g.addColorStop(0,'#000');g.addColorStop(1,'transparent');d.fillStyle=g;d.fillRect(0,0,320,180);
+        c.globalAlpha=1-lit;g=c.createRadialGradient(at[0],at[1],4,at[0],at[1],34);g.addColorStop(0,'rgba(255,197,138,.3)');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,320,180);
+        c.drawImage(dark,0,0,320,180);c.globalAlpha=1;return go;
+      }
+      var tell=['Кончик хвоста. Метла, без сомнений.','Голова. Большой горшок, только вверх дном.','Ухо. Корзина, в которой веют зерно.','Бок. Амбар. Стена идёт и идёт.','Нога. Столб, и довольно крепкий.','Хобот. Оглобля. Гнутая какая-то.','А, слон. И ведь никто не врал: каждый держал своё.'];
+      choice(box,'Куда посветить',['Хвост','Голова','Ухо','Бок','Нога','Хобот','Включить свет'],function(i){now=i;say.textContent=tell[i];wake();});
+    },
+    // Струна: слабая гудит, тугая рвётся, настроенная поёт.
+    string:function(box){
+      var A=window.AudioContext||window.webkitAudioContext,ctx=null,src=null,now=2,at=-9,wake=stage(box,draw),say=words(box,'Включи звук и попробуй все три.');
+      function draw(c,t){
+        var s=t-at,torn=now===1&&(still||s>.55),a=still?0:Math.exp(-s*[2.2,4,.8][now])*[17,3,9][now],w=[13,70,34][now],sag=[20,0,0][now],i,x;
+        c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(30,120);c.lineTo(290,120);c.stroke();
+        c.strokeStyle='rgba(255,255,255,.88)';c.beginPath();c.moveTo(40,120);c.lineTo(40,76);c.moveTo(280,120);c.lineTo(280,76);c.moveTo(32,70);c.lineTo(48,70);c.moveTo(272,70);c.lineTo(288,70);c.stroke();
+        c.strokeStyle=WARM;c.beginPath();
+        if(torn){var f=still?1:Math.min(1,(s-.55)*5);c.moveTo(40,82);c.bezierCurveTo(80,82-20*f,96,82+20*f,110-22*f,82+34*f);c.moveTo(280,82);c.bezierCurveTo(240,82-24*f,226,82+16*f,206+20*f,82+36*f);}
+        else for(i=0;i<=60;i++){x=i/60;c.lineTo(40+240*x,82+Math.sin(x*Math.PI)*(sag+Math.sin(t*w)*a)+Math.sin(x*Math.PI*2)*Math.sin(t*w*2)*a*.25);}
+        c.stroke();
+        return s<6;
+      }
+      // Щипок: короткий шум бежит по кругу и сглаживается, как настоящая струна.
+      function pluck(){
+        if(!A) return;
+        if(navigator.audioSession) navigator.audioSession.type='playback';
+        ctx=ctx||new A();ctx.resume();if(src) try{src.stop();}catch(e){}
+        var r=ctx.sampleRate,hz=[74,392,196][now],n=Math.round(r/hz),tail=[1.4,still?.12:.55,5][now],len=Math.round(r*tail),b=ctx.createBuffer(1,len,r),d=b.getChannelData(0),keep=[.982,.99,.9985][now],i,g=ctx.createGain(),end=now===1?.01:tail*.5;
+        for(i=0;i<len;i++) d[i]=i<n?(Math.random()*2-1)*.6:(d[i-n]+(i>n?d[i-n-1]:0))*.5*keep;
+        if(now===1) for(i=Math.max(0,len-900);i<len;i++) d[i]=(Math.random()*2-1)*.5*(len-i)/900;
+        for(i=Math.round(len-end*r);i<len;i++) d[i]*=(len-1-i)/(end*r);
+        src=ctx.createBufferSource();src.buffer=b;g.gain.value=.5;src.connect(g);g.connect(ctx.destination);src.start();
+      }
+      window.addEventListener('pagehide',function(){if(src) try{src.stop();}catch(e){}});
+      var tell=['Слабо. Бум. Струна спит, и ты рядом с ней.','Туго. Дзынь, и нет струны. Старание было, песни не было.','В самый раз. Слушай, пока не затихнет.'];
+      choice(box,'Как натянуть',['Слабо','Туго','В самый раз'],function(i){now=i;at=still?-9:performance.now()/1000;say.textContent=tell[i];pluck();wake();},true);
     },
     // Один удар колокола. Слушаешь, пока он не кончится.
     bell:function(box){
