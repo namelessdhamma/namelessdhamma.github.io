@@ -27,6 +27,8 @@ layout: default
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
   {%- endif %}
 
+  <p class="discuss">Остался вопрос? <a href="{{ page.discuss | default: 'https://t.me/Kickfromvoid' }}" rel="noopener">Обсудить в Telegram</a></p>
+
   {%- assign share_url = page.url | absolute_url | url_encode %}
   {%- assign share_text = page.title | url_encode %}
   <div class="share" aria-label="Поделиться">

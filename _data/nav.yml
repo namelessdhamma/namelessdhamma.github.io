@@ -2,3 +2,4 @@
 - { title: "Статьи", url: "/articles/" }
 - { title: "Глоссарий", url: "/glossary/" }
 - { title: "Инструменты", url: "/tools/" }
+- { title: "О проекте", url: "/about/" }

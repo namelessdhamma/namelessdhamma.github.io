@@ -192,3 +192,8 @@ main:focus{outline:none}
 .term dd{color:rgba(255,255,255,.62)}
 .prose ol{padding-left:1.4em}
 .try ol{margin:.4em 0 0}
+.discuss{margin:40px 0 0;font-family:var(--sans);font-size:.95rem;color:rgba(255,255,255,.55)}
+.discuss a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+/* воздух: больше пустоты между блоками */
+.prose h2{margin-top:2.8em}
+.page-head{margin-bottom:clamp(44px,8vw,80px)}
