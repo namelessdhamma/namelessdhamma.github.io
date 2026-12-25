@@ -597,6 +597,11 @@ title: Nameless Dhamma
     .motto-box{display:grid;justify-items:center}
     .motto-box>*{grid-area:1/1}
     .breath-say{align-self:center;margin:0;color:#ffd9b0;font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.35;max-width:22em}
+    #qr:not([open]){min-height:0}
+    #qr summary{cursor:pointer;list-style:none;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.98rem;letter-spacing:.045em;border-bottom:1px solid rgba(255,255,255,.22)}
+    #qr summary::-webkit-details-marker{display:none}
+    #qr[open] summary{margin-bottom:18px;border-color:transparent}
+    .hero-line+.motto-box .motto{margin-top:22px}
     .hero-line{margin:18px 0 0;color:rgba(255,255,255,.72);font-size:clamp(.95rem,3.9vw,1.12rem)}
     .breathing .hero-line,.breathed .hero-line{visibility:hidden}
     .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 34px}
@@ -661,11 +666,11 @@ title: Nameless Dhamma
       </div>
 
       <h1 data-text="siteTitle"><span>Nameless</span><span>Dhamma</span></h1>
+      <p class="hero-line" data-text="heroLine">Медитация простыми словами. Начни с одного вдоха.</p>
       <div class="motto-box">
       <p class="motto" data-text="motto">ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.</p>
       <p class="breath-say" aria-live="polite"></p>
       </div>
-      <p class="hero-line" data-text="heroLine">Медитация простыми словами. Начни с одного вдоха.</p>
       <div class="hero-btns">
         <a class="breath-btn day-go" href="/path/day/" hidden></a>
         <button class="breath-btn" type="button" data-text="breathBtn" hidden>Остановиться на один вдох</button>
@@ -790,15 +795,15 @@ title: Nameless Dhamma
           <a class="support-fallback" href="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" target="_blank" rel="noopener" data-text="yoomoneyFallback">Открыть YooMoney напрямую</a>
         </div>
 
-        <div class="support-card">
+        <details class="support-card" id="qr">
+          <summary data-text="baht">Поддержать в батах</summary>
           <a class="qr-link" href="kbank-qr.png" target="_blank" rel="noopener" aria-label="Открыть QR-код KBank PromptPay">
             <span class="qr-frame"><img src="kbank-qr.png" alt="QR-код KBank PromptPay для перевода в батах"></span>
-            <b data-text="baht">Поддержать в батах</b>
           </a>
           <p class="support-note" data-text="qrNote">Отсканируйте QR-код в банковском приложении</p>
           <p class="support-note" data-text="qrSafety">Перед подтверждением проверьте имя получателя в банковском приложении</p>
           <p class="support-note" data-text="qrRecipient">Savva Savchenko</p>
-        </div>
+        </details>
       </div>
       <p class="consult-line"><a href="/consult/" data-text="consultLine">Личная консультация по практике — за дану</a></p>
     </div>
@@ -932,6 +937,7 @@ title: Nameless Dhamma
       });
       // У первой страницы и таймера есть английский вариант: он для всех, кто пришёл не за русским.
       document.querySelectorAll('[data-en]').forEach(a=>{a.dataset.ru=a.dataset.ru||a.getAttribute('href');a.href=lang==='ru'?a.dataset.ru:a.dataset.en;});
+      document.getElementById('qr').open=lang!=='ru'; // баты нужны не всем: по-русски код свёрнут
       // Вернувшемуся человеку первый экран и карточка месяца подсказывают его день.
       let day=0,did=0;try{day=Math.round(Number(localStorage.getItem('nd.day')))||0;const d=JSON.parse(localStorage.getItem('nd.done')),t=new Date();if(d&&d.on===[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')) did=Number(d.n)||0;}catch(e){}
       const go=document.querySelector('.day-go');

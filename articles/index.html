@@ -19,6 +19,7 @@ layout: default
   <section class="mood-block">
     <h2 id="mood-title">Что с тобой сегодня?</h2>
     {% include mood.html %}
+    <p class="btn-row"><button type="button" class="btn" id="any" hidden>Наугад</button></p>
   </section>
   {%- assign first = site.pages | where: "url", "/articles/citta/" | first %}
   <div class="cards one">
@@ -31,11 +32,11 @@ layout: default
     </a>
   </div>
   {%- for g in site.data.articles %}
-  <section class="shelf wide">
+  <section class="shelf wide" data-short>
     <h2>{{ g.title }}</h2>
     <div class="tiles">
       {%- for a in g.items %}{% if a.url != first.url %}
-      {% include tile.html url=a.url title=a.title note=a.note %}
+      {% assign about = site.data.seo[a.url] %}{% include tile.html url=a.url title=a.title note=a.note about=about %}
       {%- endif %}{% endfor %}
     </div>
   </section>

@@ -12,12 +12,6 @@ scripts: [/assets/js/map.js]
     <p class="lead">Белая дорога — путь по шагам, от края к середине. Тёплые звёзды — статьи рядом с ней. Идти можно по порядку, а можно куда светит.</p>
   </header>
 
-  <div class="sky-wrap" id="sky-wrap" hidden>
-    <div class="sky" id="sky"></div>
-    <div class="sky-card" id="sky-card" aria-live="polite"></div>
-    <p class="btn-row"><button class="btn" type="button" id="sky-random">Ткнуть наугад</button></p>
-  </div>
-
   <div class="filter" id="map-search" hidden>
     <label for="map-filter" class="sr-only">Найти на сайте</label>
     <input id="map-filter" type="search" placeholder="Найти: дыхание, злость, сон…" autocomplete="off">
@@ -25,7 +19,14 @@ scripts: [/assets/js/map.js]
     <p class="filter-empty" id="map-help" hidden>Если не хочется жить, страшно за себя или тебя бьют, статьи подождут. Звони <a href="tel:112">112</a>, иди туда, где есть люди, или напиши одному человеку: «Мне плохо, побудь со мной».</p>
   </div>
 
+  <div class="sky-wrap" id="sky-wrap" hidden>
+    <div class="sky" id="sky"></div>
+    <div class="sky-card" id="sky-card" aria-live="polite"></div>
+    <p class="btn-row"><button class="btn" type="button" id="sky-random">Ткнуть наугад</button></p>
+  </div>
+
   <div id="map-list">
+  <section class="shelf wide" id="map-hits" hidden><div class="map-links"></div></section>
   {%- for s in site.data.path %}
   <section class="shelf wide" data-step="{{ s.n }}" data-name="{{ s.title | escape }}">
     <h2>{{ s.n }}. {{ s.title }}</h2>

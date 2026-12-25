@@ -73,19 +73,27 @@
   var box=document.getElementById('map-filter'),empty=document.getElementById('map-empty'),help=document.getElementById('map-help'),sky=document.getElementById('sky-wrap');
   var plain=function(t){return t.toLowerCase().normalize('NFD').replace(/и\u0306/g,'й').replace(/[\u0300-\u036f]/g,'');};
   var skip=/^(а|без|был|в|во|вот|все|всё|для|до|его|ее|если|же|за|и|из|или|к|как|когда|ли|меня|мне|мной|мой|моя|мы|на|не|нет|но|о|об|он|она|от|очень|по|при|про|с|себя|со|так|то|у|что|чтобы|это|я)$/;
-  var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,t:' '+plain(c.textContent+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
+  var word=function(t){return ' '+plain(t).replace(/[^a-zа-я0-9]+/g,' ')+' ';},hitsBox=document.getElementById('map-hits');
+  var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,top:word(a.querySelector('b').textContent),about:word(a.dataset.about||''),t:' '+plain(c.textContent+' '+(a.dataset.about||'')+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
   function find(){
     var q=plain(box.value).trim(),w=q.split(/[^a-zа-я0-9]+/).filter(Boolean),s=w.filter(function(x){return !skip.test(x);}),any=0;
     s=(s.length?s:w).map(function(x){var y=x.replace(/(ся|сь)$/,'').replace(/[аеиоуыэюяьйм]{1,3}$/,'');return ' '+(x.length<3?x+' ':y.length>3?y:x);});
     var good=function(all){return rows.filter(function(r){var n=s.filter(function(x){return r.t.indexOf(x)>=0;}).length;return all?n===s.length:n;});};
     var hits=good(true);if(!hits.length){s=s.map(function(x){return x.replace(/ $/,'');});hits=good(false);}
-    rows.forEach(function(r){r.a.hidden=hits.indexOf(r)<0;});
-    list.querySelectorAll('section').forEach(function(x){x.hidden=!x.querySelector('a:not([hidden])');});
+    // Ответы одним списком: сначала те, где слово стоит в заголовке или в теме статьи.
+    var score=function(r){return s.reduce(function(n,x){return n+(r.about.indexOf(x)>=0?5:0)+(r.top.indexOf(x)>=0?4:0);},0);};
+    var into=hitsBox.querySelector('div');into.textContent='';
+    if(q) hits.map(function(r,i){return [score(r),i,r.a];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).forEach(function(h){
+      var a=h[2].cloneNode(true),t=a.querySelector('template');if(t) t.remove();
+      if(a.dataset.about){var m=document.createElement('small');m.textContent=a.dataset.about;a.insertBefore(m,a.firstChild);}
+      into.appendChild(a);
+    });
+    list.querySelectorAll('section').forEach(function(x){x.hidden=x===hitsBox?!q||!hits.length:!!q;});sky.hidden=!!q;
     any=hits.length;help.hidden=!/суиц|депресс|самоуб|не хочу жить|не хочется жить|не могу жить|умереть|покончить|убить себя|селфхарм|порезать себя|бь[её]т|изби|насили|изнасил/.test(q);empty.hidden=!!any||!help.hidden;
   }
   document.getElementById('map-search').hidden=false;
   box.addEventListener('input',find);
-  // Пришли с запросом (строка поиска на «Статьях»): сначала ответ, небо — когда запрос сотрут.
+  // Пришли с запросом: строка поиска есть и на «Статьях».
   var asked=new URLSearchParams(location.search).get('q');
-  if(asked){box.value=asked;find();sky.hidden=true;box.addEventListener('input',function(){if(!box.value) sky.hidden=false;});}
+  if(asked){box.value=asked;find();}
 })();

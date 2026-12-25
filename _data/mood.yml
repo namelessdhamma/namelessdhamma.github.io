@@ -1,17 +1,18 @@
 # «Что с тобой сегодня?» на главной и в статьях: состояние → страница. day: false — не показывать саму, только по выбору.
 - { q: "Злюсь", url: /path/anger/ }
 - { q: "Тревожно", url: /path/restless/ }
+- { q: "Устал", url: /articles/ustal/ }
+- { q: "Залип в телефоне", url: /articles/obezyana/ }
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
 - { q: "Не спится", url: /articles/spalos/ }
-- { q: "Помню старую обиду", url: /articles/pesok/ }
 - { q: "Одиноко", url: /articles/odin/, day: false }
 - { q: "Завидую", url: /articles/radost-za/ }
 - { q: "Чувствую вину", url: /articles/vina/ }
 - { q: "Скучно", url: /path/neutral/ }
 - { q: "Рука тянется к телефону", url: /path/want/ }
-- { q: "Залип в телефоне", url: /articles/obezyana/ }
 - { q: "Не могу сосредоточиться", url: /articles/shestero/ }
+- { q: "Помню старую обиду", url: /articles/pesok/ }
 - { q: "Люблю и боюсь потерять", url: /articles/lyubov/ }
 - { q: "Сорвался", url: /articles/hozyayka/ }
 - { q: "Всё хорошо, а что-то жмёт", url: /articles/zhmet/ }

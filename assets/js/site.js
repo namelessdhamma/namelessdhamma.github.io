@@ -30,6 +30,25 @@ window.ndSeen=function(){try{return JSON.parse(localStorage.getItem('nd.seen'))|
       o.disconnect();var s=window.ndSeen();s[here]=1;try{localStorage.setItem('nd.seen',JSON.stringify(s));}catch(e){}
     }).observe(end);
   }
+  // Длинные полки «Статей»: сначала несколько, остальное по кнопке.
+  document.querySelectorAll('.shelf[data-short]').forEach(function(s){
+    var n=s.querySelectorAll('.tile').length,b=document.createElement('button');if(n<9) return;
+    b.type='button';b.className='btn';b.textContent='Показать все · '+n;s.classList.add('short');
+    b.addEventListener('click',function(){
+      var next=[].slice.call(s.querySelectorAll('.tile')).filter(function(a){return !a.offsetParent;})[0];
+      s.classList.remove('short');b.remove();if(next) next.focus({preventScroll:true});
+    });
+    s.appendChild(b);
+  });
+  // «Наугад»: случайная статья, сначала из непрочитанных.
+  var any=document.getElementById('any');
+  if(any){
+    any.hidden=false;
+    any.addEventListener('click',function(){
+      var seen=window.ndSeen(),all=[].slice.call(document.querySelectorAll('.shelf a.tile')),fresh=all.filter(function(a){return !seen[a.pathname];}),from=fresh.length?fresh:all;
+      location.href=from[Math.floor(Math.random()*from.length)].href;
+    });
+  }
   function mark(){
     var seen=window.ndSeen(),bar=document.getElementById('path-progress');
     document.querySelectorAll('a.tile').forEach(function(a){if(seen[a.pathname]) a.classList.add('seen');});

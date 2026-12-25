@@ -172,11 +172,12 @@
 .mood.short label:nth-child(n+15):not(:has(:checked)){display:none}
 @media(max-width:720px){.mood.short label:nth-child(n+11):not(:has(:checked)){display:none}}
 .mood-chips label:hover{color:#fff;border-color:rgba(255,255,255,.45)}
-.mood-chips label:has(:checked){color:#ffc58a;border-color:rgba(255,197,138,.7);box-shadow:0 0 20px rgba(255,197,138,.16)}
+.mood:not(.idle) .mood-chips label:has(:checked){color:#ffc58a;border-color:rgba(255,197,138,.7);box-shadow:0 0 20px rgba(255,197,138,.16)}
 .mood-chips label:has(:focus-visible){outline:2px solid #fff;outline-offset:3px}
 @supports not selector(:has(a)){.mood-chips{display:none}.mood .mood-out>div:nth-child(-n+4){display:block;margin-bottom:14px}}
 .mood-out{margin:28px auto 0;min-height:214px;text-align:left}
 .mood-out>div{display:none}
+.idle>.mood-out::before{content:"Статья дня";display:block;margin-bottom:12px;text-align:center;font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .mood .tile{grid-template-columns:minmax(0,300px) 1fr;gap:6px 30px;align-content:center;min-height:214px;padding:20px 28px 20px 18px;content-visibility:visible}
 .mood .tile .art{grid-row:1/4;align-self:center}
 .mood .tile b{align-self:end;font-size:1.55rem}
@@ -207,3 +208,11 @@
 .prose.opyt h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
 .prose.opyt>p{margin:0;color:var(--muted)}
 .opyt .live{margin:22px 0 14px}
+/* ---------- «о чём» над заголовком, короткие полки, ответы поиска ---------- */
+.shelf .tile small,#map-hits small{display:block;font-family:var(--sans);font-size:.78rem;line-height:1.35;letter-spacing:.02em;color:#ffc58a}
+.shelf .tile:has(small) .art{grid-row:1/4}
+.shelf .tile:has(small) b{align-self:center}
+.shelf.short .tile:nth-child(n+9){display:none}
+@media(max-width:720px){.shelf.short .tile:nth-child(n+5){display:none}}
+.shelf>.btn{display:block;margin:22px auto 0}
+#map-hits{margin-top:0}
