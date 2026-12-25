@@ -218,12 +218,4 @@
 #map-hits{margin-top:0}
 .to-week{margin:34px 0 0;text-align:center;line-height:1.7;color:var(--muted)}
 .to-week a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
-.duo{max-width:640px;margin:0 auto;text-align:center}
-.duo .art{display:block;width:min(100%,340px);margin:0 auto 8px}
-.duo p{max-width:30rem;margin:0 auto 22px;color:rgba(255,255,255,.72);line-height:1.6}
-.duo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.duo-row a{display:grid;gap:8px;align-content:start;padding:20px 18px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:border-color .3s,background .3s}
-.duo-row a:hover,.duo-row a:focus-visible{border-color:rgba(255,197,138,.6);background:rgba(255,197,138,.05)}
-.duo-row b{font-weight:400;font-size:1.25rem}
-.duo-row span{color:rgba(255,255,255,.72);line-height:1.5}
 #telegram{scroll-margin-top:90px}

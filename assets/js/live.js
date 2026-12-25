@@ -501,7 +501,7 @@
         return s<14;
       }
       function hush(){tones.forEach(function(o){try{o.stop();}catch(e){}});tones=[];}
-      box.insertBefore(el('p','live-say','Нет стакана под рукой? Есть чаша.'),box.firstChild);
+      box.insertBefore(el('p','live-say',location.pathname==='/opyty/'?'Донеси чашу и не расплескай.':'Нет стакана под рукой? Есть чаша.'),box.firstChild);
       var b=el('button','btn','Ударить');b.type='button';
       b.addEventListener('click',function(){
         if(playing){

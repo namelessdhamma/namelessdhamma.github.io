@@ -37,7 +37,7 @@ permalink: /about/
 ## Связь
 
 - Написать лично: Telegram [@savvanameless]({{ site.data.contacts.me_tg }}), ВКонтакте [@savvanameless]({{ site.data.contacts.me_vk }}), LINE [@savvarami]({{ site.data.contacts.me_line }})
-- [Два канала в Telegram](/together/#telegram), оба ничьи
+- Каналы в Telegram: [Безымянный отшельник]({{ site.data.contacts.channel }}), [Кулак мысли]({{ site.data.contacts.channel_2 }})
 - Почта: [namelessdhamma@gmail.com](mailto:namelessdhamma@gmail.com)
 - [Личная консультация](/consult/)
 - [Поддержать проект](/#dana)
