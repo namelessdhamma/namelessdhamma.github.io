@@ -5,6 +5,7 @@ subtitle: "Куда всё это ведёт. Картинки не будет, 
 description: "Что такое ниббана (нирвана) простыми словами: угасание огня, почему это не рай и не место, и что можно проверить уже сегодня."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/nibbana.jpg
 permalink: /articles/nibbana/
 ---
 

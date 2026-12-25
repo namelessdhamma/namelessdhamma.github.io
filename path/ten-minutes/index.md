@@ -6,6 +6,7 @@ subtitle: "Сел. А дальше-то что?"
 description: "Пошаговая медитация для начинающих на десять минут: куда смотреть, как дышать и что делать, когда отвлёкся."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/ten-minutes.jpg
 permalink: /path/ten-minutes/
 faq:
   - q: "Что делать, если всё время отвлекаюсь?"

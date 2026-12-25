@@ -7,6 +7,7 @@ description: "Что такое медитация и сати простыми 
 date: 2026-12-25
 step: 1
 read_minutes: 4
+image: /assets/og/start.jpg
 permalink: /start/
 faq:
   - q: "Что такое медитация?"

@@ -6,6 +6,7 @@ subtitle: "Волосы на голове — причёска. Те же вол
 description: "Созерцание частей тела и четырёх элементов простыми словами: как увидеть тело без любования и без отвращения."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/made-of.jpg
 permalink: /path/made-of/
 ---
 

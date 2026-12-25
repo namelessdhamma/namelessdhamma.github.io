@@ -1,0 +1,53 @@
+---
+title: "Карта практики"
+description: "Весь сайт на одной карте: девять шагов пути, статьи о том, как устроен ум, и инструменты. Выбери звезду и иди."
+permalink: /map/
+scripts: [/assets/js/map.js]
+---
+{%- comment -%} Небо рисует assets/js/map.js по списку ниже; без скрипта остаётся сам список. Звёзды повторяют список, поэтому с клавиатуры и для чтеца экрана — только список. {%- endcomment -%}
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Всё сразу</p>
+    <h1 class="page-title">Карта</h1>
+    <p class="lead">Белая дорога — путь по шагам, от края к середине. Тёплые звёзды — статьи рядом с ней. Идти можно по порядку, а можно куда светит.</p>
+  </header>
+
+  <div class="sky-wrap" id="sky-wrap" hidden>
+    <div class="sky" id="sky"></div>
+    <div class="sky-card" id="sky-card" aria-live="polite"></div>
+    <p class="btn-row"><button class="btn" type="button" id="sky-random">Ткнуть наугад</button></p>
+  </div>
+
+  <div class="filter" id="map-search" hidden>
+    <label for="map-filter" class="sr-only">Найти на сайте</label>
+    <input id="map-filter" type="search" placeholder="Найти: дыхание, злость, сон…" autocomplete="off">
+    <p class="filter-empty" id="map-empty" hidden>Такого пока нет. Спроси в <a href="https://t.me/Kickfromvoid" rel="noopener">Telegram</a>.</p>
+  </div>
+
+  <div id="map-list">
+  {%- for s in site.data.path %}
+  <section class="shelf wide" data-step="{{ s.n }}" data-name="{{ s.title | escape }}">
+    <h2>{{ s.n }}. {{ s.title }}</h2>
+    <div class="map-links">{% for i in s.items %}{% include map-link.html url=i.url title=i.title %}{% endfor %}</div>
+  </section>
+  {%- endfor %}
+  {%- for g in site.data.articles %}
+  <section class="shelf wide" data-name="{{ g.title | escape }}">
+    <h2>{{ g.title }}</h2>
+    <div class="map-links">{% for i in g.items %}{% unless i.url == '/articles/citta/' %}{% include map-link.html url=i.url title=i.title note=i.note %}{% endunless %}{% endfor %}</div>
+  </section>
+  {%- endfor %}
+  <section class="shelf wide">
+    <h2>Инструменты</h2>
+    <div class="map-links">
+      <a href="/timer/"><b>Сесть</b><span>Таймер с колоколом.</span></a>
+      <a href="/path/day/"><b>День за днём</b><span>Тридцать дней по порядку.</span></a>
+      <a href="/now/"><b>Что сейчас?</b><span>Злость, тревога, бессонница: три дела на минуту.</span></a>
+      <a href="/notes/"><b>Дневник</b><span>Одна строчка после сидения.</span></a>
+      <a href="/glossary/"><b>Глоссарий</b><span>Слова практики и 52 спутника ума.</span></a>
+      <a href="/together/"><b>Вместе</b><span>Как позвать друга.</span></a>
+      <a href="/mind-tides/"><b>Mind Tides</b><span>Карточная игра про один миг ума.</span></a>
+    </div>
+  </section>
+  </div>
+</div>

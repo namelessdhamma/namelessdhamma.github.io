@@ -1,0 +1,124 @@
+# Рисунки к страницам: одна линия, один живой элемент. Ключ — последняя часть адреса.
+# Поле 320×180. Классы: f — бледно, w — тёплый, d — точка, m — маска (чёрная заливка).
+# Движение (на <g>): bob, sway, flick, blink, drift, spin, pulse, rise, fall, walk.
+# [fig] — сидящий человек, центр 0,0 на полу, высота 80.
+start: |-
+  <g transform="translate(160 166)">[fig]</g><g class="drift"><path class="f" d="M118 66C96 52 104 28 128 34C132 12 166 10 172 28C194 16 218 34 206 52C222 66 204 82 190 74"/><path class="f" d="M134 44c10-10 22 4 12 10M170 40c12-8 20 8 8 12M150 26c8-4 14 2 10 8"/></g><g class="pulse"><circle class="w" cx="160" cy="132" r="7"/></g>
+sit: |-
+  <path class="f" d="M50 166H270"/><path d="M118 166c0-12 84-12 84 0"/><g transform="translate(160 154)">[fig]</g><g class="pulse"><path class="w" d="M160 58V28M154 34l6-8 6 8"/></g>
+ten-minutes: |-
+  <circle cx="160" cy="90" r="58"/><path class="f" d="M160 38v8M160 134v8M108 90h8M204 90h8M196 54l-5 5M124 126l-5 5M196 126l-5-5M124 54l-5-5"/><path d="M160 90V58"/><g class="spin" style="transform-origin:160px 90px"><path class="w" d="M160 90L190 72"/></g><circle class="d" cx="160" cy="90" r="3"/>
+string: |-
+  <path d="M104 128c-26 0-34-22-22-36 8-9 24-6 32 2 8 8 24 4 30-4 10-12 30-8 32 8 2 14-8 20-18 20-10 0-16 10-28 10z"/><circle cx="118" cy="110" r="8"/><path d="M172 92L258 44M178 104L264 56M258 44l10-6 8 12-12 6z"/><g class="buzz"><path class="w" d="M112 112L262 48"/></g><path class="f" d="M116 116L265 53"/>
+breath: |-
+  <path class="f" d="M40 150H280"/><g class="wave"><path class="w" d="M30 92c22 0 22-34 44-34s22 68 44 68 22-68 44-68 22 68 44 68 22-34 44-34 22 0 40 0"/></g><path class="f" d="M30 110c22 0 22-24 44-24s22 48 44 48 22-48 44-48 22 48 44 48 22-24 44-24 22 0 40 0"/><circle class="d" cx="162" cy="58" r="3"/>
+postures: |-
+  <path class="f" d="M24 160H296"/><g transform="translate(60 0)"><circle cx="0" cy="66" r="9"/><path d="M0 75v40M0 84l-14 16M0 84l14 12M0 115l-13 44M0 115l15 40"/></g><g transform="translate(118 0)"><circle cx="0" cy="62" r="9"/><path d="M0 71v44M0 80l-9 30M0 80l9 30M0 115l-5 44M0 115l5 44"/></g><g transform="translate(186 160) scale(.8)">[fig]</g><g class="breathe"><circle class="w" cx="244" cy="146" r="8"/><path class="w" d="M252 148c14-6 26 2 42 2M252 152c14 6 30 4 42 6"/></g>
+why: |-
+  <path d="M118 22h84v138h-84zM118 72h84M128 40v18M128 86v26"/><path class="w" d="M202 22l40 12v122l-40 4M202 72l40 6"/><g class="pulse"><path class="w" d="M66 74c0-16 26-16 26 2 0 12-14 12-14 24"/><circle class="d warm" cx="78" cy="112" r="2.6"/></g><path class="f" d="M96 160H268"/>
+made-of: |-
+  <path d="M126 62c-28 24-34 92 34 94 68-2 62-70 34-94M126 62c10-8 58-8 68 0M126 62c-4-10-12-14-18-18M194 62c4-10 12-14 18-18"/><g class="fallin"><circle class="d warm" cx="146" cy="40" r="3"/><circle class="d" cx="160" cy="26" r="3"/><circle class="d" cx="174" cy="38" r="3"/><circle class="d warm" cx="164" cy="50" r="3"/></g><path class="f" d="M132 120c18-10 38-10 56 0M140 136c14-6 28-6 40 0"/>
+flavour: |-
+  <path class="f" d="M40 150H280"/><g class="bob"><path d="M74 108c-12 0-14-16-2-18 0-14 20-16 24-4 12-4 18 14 6 20z"/></g><g class="bob s2"><path class="f" d="M146 100c-12 0-14-16-2-18 0-14 20-16 24-4 12-4 18 14 6 20z"/></g><g class="bob s3"><path class="w" d="M222 106c-12 0-14-16-2-18 0-14 20-16 24-4 12-4 18 14 6 20z"/><path class="w" d="M224 116l-4 12M236 116l-4 12M248 116l-4 12"/></g><path d="M80 66l4-6 4 6M146 62h16" class="f"/>
+bait: |-
+  <g class="sway" style="transform-origin:190px 0"><path d="M190 0V78c0 34-34 34-34 8l8 8"/><path class="w" d="M190 86c14 2 8 16 18 18 10 2 8 14 16 14"/></g><g class="bob"><path d="M46 122c22-26 56-24 74 0-18 24-52 26-74 0zM46 122l-20-16v32z"/><circle class="d" cx="100" cy="116" r="2.6"/></g><path class="f" d="M20 44c20-8 40 8 60 0s40 8 60 0M222 44c20-8 40 8 60 0"/>
+pain: |-
+  <path d="M62 60c36-10 64 4 90 26 26-4 38 6 40 22l-6 52M64 108c26-2 48 8 66 26l4 26"/><path class="f" d="M40 160H280"/><g class="flick" style="transform-origin:176px 92px"><path class="w" d="M176 104c-14-8-8-22-2-32 2 8 8 6 6-6 14 12 14 30-4 38z"/></g><path class="f" d="M206 70l12-8M210 90h16M204 108l12 8"/>
+neutral: |-
+  <path class="f" d="M40 40h240v110H40z"/><path class="f" d="M40 118H280"/><path d="M96 118V92h40v26M104 92V76h24v16M100 118v18M132 118v18"/><g class="blink"><circle class="w" cx="214" cy="74" r="2.5"/></g>
+citta: |-
+  <g class="flick" style="transform-origin:160px 150px"><path class="w" d="M160 150c-42-8-42-48-18-74 2 16 14 16 12-2 0-18 8-32 22-44-4 22 20 34 26 58 6 30-10 56-42 62z"/><path d="M160 150c-18-8-18-26-4-42 2 10 10 8 10-2 14 14 16 38-6 44z"/></g><path class="f" d="M118 160l84-14M118 146l84 14"/>
+weather: |-
+  <path d="M96 24h128v124H96zM160 24v124M96 86h128M84 148h152"/><g class="rainy"><path class="f" d="M112 36l-6 14M134 42l-6 14M118 60l-6 14M146 58l-6 14M106 102l-6 14M130 98l-6 14M150 108l-6 14M118 124l-6 14"/></g><g class="pulse"><circle class="w" cx="194" cy="56" r="13"/><path class="w" d="M194 34v5M194 73v5M172 56h5M211 56h5"/></g>
+thoughts: |-
+  <path d="M58 72h22l34-28v92l-34-28H58z"/><g class="ring"><path class="w" d="M136 70c10 12 10 28 0 40"/></g><g class="ring s2"><path class="w" d="M160 56c18 20 18 48 0 68"/></g><g class="ring s3"><path d="M186 42c26 30 26 66 0 96"/></g><g class="ring s4"><path class="f" d="M214 28c34 40 34 84 0 124"/></g>
+hero: |-
+  <path class="f" d="M120 0L74 160M200 0l46 160"/><ellipse class="w" cx="160" cy="158" rx="86" ry="10"/><g class="blink"><path d="M130 64c10-8 50-8 60 0 4 34-10 60-30 62-20-2-34-28-30-62zM142 82c4-4 10-4 14 0M164 82c4-4 10-4 14 0M146 102c8 8 20 8 28 0"/></g><path d="M130 66l-14 8M190 66l14 8"/>
+doors: |-
+  <path class="f" d="M20 150H300"/><path d="M34 150V74h32v76M80 150V74h32v76M126 150V74h32v76M172 150V74h32v76M264 150V74h32"/><g class="blink"><path class="w" d="M218 150V74h32v76M250 74l-16 8v76l16-8"/></g><circle class="d" cx="60" cy="114" r="1.8"/><circle class="d" cx="106" cy="114" r="1.8"/><circle class="d" cx="152" cy="114" r="1.8"/><circle class="d" cx="198" cy="114" r="1.8"/>
+cup: |-
+  <path d="M104 74h96c0 48-14 74-48 74s-48-26-48-74zM200 86c30-6 30 36-8 36"/><path class="f" d="M118 100l24-10 22 14 32-10M142 90l6 58M164 104l-8 44"/><path class="f" d="M88 156h130"/><g class="steam"><path class="w" d="M132 60c-8-12 8-16 0-30M152 58c-8-12 8-16 0-30M172 60c-8-12 8-16 0-30"/></g>
+gas-brake: |-
+  <path class="f" d="M44 160H276"/><g class="press" style="transform-origin:110px 156px"><path d="M84 66h36l8 60H92zM92 80h26M94 94h26M96 108h26"/></g><path d="M112 126l10 34"/><g class="press s2" style="transform-origin:216px 156px"><path class="w" d="M186 84h56v34h-56zM198 84v34M214 84v34M230 84v34"/></g><path d="M214 118v42"/>
+doctor: |-
+  <path d="M112 24v26c0 34 50 34 50 0V24M106 24h12M156 24h12M137 76v26c0 46 66 46 66 6V92"/><circle cx="203" cy="80" r="12"/><g class="pulse"><path class="w" d="M236 116c-8-14 12-22 16-8 6-14 24-4 16 8-4 8-12 12-16 18-4-6-12-10-16-18z"/></g>
+guests: |-
+  <path class="f" d="M40 160H280"/><path d="M116 160V34h64v126"/><path d="M180 34l-44 14v112"/><circle class="d" cx="146" cy="104" r="2.6"/><g class="bob"><circle class="w" cx="210" cy="92" r="8"/><path class="w" d="M202 160v-36c0-20 16-20 16 0v36"/></g><g class="bob s2"><circle cx="236" cy="104" r="7"/><path d="M229 160v-28c0-18 14-18 14 0v28"/></g><g class="bob s3"><circle class="f" cx="260" cy="114" r="6"/><path class="f" d="M254 160v-22c0-14 12-14 12 0v22"/></g>
+want: |-
+  <path class="f" d="M30 158H290"/><g class="walk"><path d="M68 128c0-22 50-22 58-4l16-12c-2-18 26-18 26 0 0 12-12 14-20 14l-12 16v16M118 142v16M76 140v18M88 142v16M68 128c-10 2-12 10-10 16M152 98l-2-14M160 98l4-14"/></g><path d="M122 116L214 40"/><path class="f" d="M214 40v40"/><g class="sway" style="transform-origin:214px 40px"><path class="w" d="M206 80h16l-8 38zM214 80c-6-8-8-10-12-10M214 80c4-8 8-12 12-10M214 80V68"/></g>
+anger: |-
+  <path class="f" d="M92 158l136-16M92 142l136 16"/><g class="flick" style="transform-origin:160px 144px"><path class="w" d="M160 142c-34-6-36-38-14-60 2 12 10 12 10-2 0-14 8-26 18-36-2 18 18 28 22 48 4 24-10 46-36 50z"/></g><g class="spark"><circle class="d warm" cx="118" cy="70" r="2"/><circle class="d warm" cx="206" cy="56" r="2"/><circle class="d warm" cx="190" cy="30" r="1.6"/></g>
+sleepy: |-
+  <path class="f" d="M40 156H280"/><path d="M70 150c-12-2-14-18 2-20 20-2 28-20 44-14 14 6 10 34-6 34zM150 150c-12-2-14-18 2-20 20-2 28-20 44-14 14 6 10 34-6 34z"/><path class="f" d="M92 130c8 4 16 2 20-4M172 130c8 4 16 2 20-4"/><g class="steam"><path class="w" d="M212 92h18l-18 20h18M240 58h14l-14 16h14M262 30h10l-10 12h10"/></g>
+restless: |-
+  <g class="spin slow" style="transform-origin:160px 90px"><path d="M160 90c0-8 12-8 12 2 0 14-24 14-24-4 0-22 38-22 38 6 0 30-52 30-52-8 0-38 66-38 66 10 0 46-80 46-80-12"/><circle class="d warm" cx="120" cy="84" r="4"/></g><path class="f" d="M56 54c10-6 14 4 8 10M250 126c10-6 14 4 8 10M262 48l10-6M50 128l10 8"/>
+doubt: |-
+  <circle cx="122" cy="92" r="30"/><circle cx="198" cy="92" r="30"/><path d="M152 88c4-6 12-6 16 0M92 88L62 76M228 88l30-12"/><g class="blink"><path class="w" d="M114 84c0-10 16-10 16 2 0 7-8 7-8 14M190 84c0-10 16-10 16 2 0 7-8 7-8 14"/><circle class="d warm" cx="122" cy="107" r="1.8"/><circle class="d warm" cx="198" cy="107" r="1.8"/></g>
+walk: |-
+  <path class="f" d="M30 150H290"/><g class="step1"><path class="f" d="M62 130c-4-14 8-22 16-14 6 6 14 4 22 8 8 4 4 12-4 12H72c-6 0-9-2-10-6z"/></g><g class="step1 s2"><path d="M136 126c-4-14 8-22 16-14 6 6 14 4 22 8 8 4 4 12-4 12h-24c-6 0-9-2-10-6z"/></g><g class="step1 s3"><path class="w" d="M212 116c-4-14 8-22 16-14 6 6 14 4 22 8 8 4 4 12-4 12h-24c-6 0-9-2-10-6z"/></g><path class="f" d="M104 104c10-16 24-16 32-6M180 96c10-16 24-16 32-6"/>
+eat: |-
+  <path d="M86 92h148c0 38-30 58-74 58s-74-20-74-58z"/><path class="f" d="M130 150v8h60v-8"/><path d="M108 92c6-22 26-18 30-26 12-12 30-4 34 4 16-6 34 4 38 22"/><g class="lift"><path class="w" d="M244 26l-58 46M252 34l-58 46"/><circle class="w" cx="184" cy="82" r="5"/></g>
+talk: |-
+  <path d="M58 40h108c10 0 14 6 14 14v28c0 10-6 14-14 14H96l-20 20V96H58c-8 0-12-4-12-14V54c0-8 4-14 12-14z"/><g class="blink"><circle class="d" cx="92" cy="68" r="3"/><circle class="d" cx="113" cy="68" r="3"/><circle class="d" cx="134" cy="68" r="3"/></g><g class="bob"><path class="w" d="M202 78h62c8 0 12 4 12 12v24c0 8-4 12-12 12h-8v20l-20-20h-34c-8 0-12-4-12-12"/></g>
+label: |-
+  <path d="M74 66h140v86H74zM122 66V48h44v18M96 66v86M192 66v86"/><path class="f" d="M84 152v8M204 152v8"/><g class="sway" style="transform-origin:166px 50px"><path class="w" d="M166 52l34 14M200 60l44 18-10 24-44-18z"/><path class="w" d="M206 76l24 10"/></g>
+traps: |-
+  <path class="f" d="M40 160H280"/><g transform="translate(160 160)">[fig]</g><g class="bob"><ellipse class="w" cx="160" cy="62" rx="30" ry="8"/></g><path class="f" d="M112 44l-14-10M208 44l14-10M160 36V20"/><path d="M190 62l22-6v40" class="f"/>
+month: |-
+  <path d="M70 36h180v118H70zM70 62h180M106 36V24M214 36V24"/><path class="f" d="M70 85h180M70 108h180M70 131h180M100 62v92M130 62v92M160 62v92M190 62v92M220 62v92"/><g class="blink"><circle class="w" cx="85" cy="74" r="6"/></g><circle class="w" cx="115" cy="74" r="6"/><circle class="w" cx="145" cy="74" r="6"/><circle class="w" cx="175" cy="74" r="6"/>
+svita: |-
+  <path class="f" d="M24 156H296"/><path class="w" d="M126 96l-10-34 22 14 22-26 22 26 22-14-10 34zM126 106h68"/><g class="pulse"><circle class="d warm" cx="160" cy="44" r="3"/></g><path d="M52 156v-20c0-12 14-12 14 0v20M78 156v-20c0-12 14-12 14 0v20M104 156v-20c0-12 14-12 14 0v20M202 156v-20c0-12 14-12 14 0v20M228 156v-20c0-12 14-12 14 0v20M254 156v-20c0-12 14-12 14 0v20M153 156v-20c0-12 14-12 14 0v20"/>
+skandal: |-
+  <path d="M78 110h110c12 0 18-10 18-34h-24V48H96v28H72c0 20 0 34 6 34z"/><circle cx="104" cy="134" r="20"/><circle cx="188" cy="134" r="20"/><path class="f" d="M104 114v40M84 134h40M188 114v40M168 134h40M206 90l58 6"/><g class="buzz"><path class="w" d="M116 30l8 12 10-16 8 16 10-14 8 14"/></g>
+svetlye: |-
+  <path class="f" d="M40 160H280"/><path d="M120 160V46h80v114"/><g class="pulse"><path class="w" d="M132 160V58h56v102"/><path class="w" d="M160 34V18M118 40l-12-12M202 40l12-12M102 80H84M218 80h18M102 118H86M218 118h16"/></g>
+mig: |-
+  <path class="f" d="M30 154H290"/><path d="M66 154c4-40-4-60 6-90M72 84c-20-6-32 2-40 14M72 74c4-22 20-32 40-30M72 72C58 50 44 48 28 54M72 80c22-6 40 2 50 18"/><g class="fall"><path class="w" d="M196 60c18-16 40 2 32 24-8 20-38 18-40-2-2-10 2-16 8-22zM206 56c0-8 4-12 10-14"/></g><path class="f" d="M208 22v12M224 14v14M192 18v10"/>
+satipatthana: |-
+  <path d="M160 48c-24-16-60-16-88-6v104c28-8 64-8 88 8 24-16 60-16 88-8V42c-28-10-64-10-88 6zM160 48v106"/><path class="f" d="M88 62c18-4 38-4 56 4M88 82c18-4 38-4 56 4M88 102c18-4 38-4 56 4M176 66c18-8 38-8 56-4M176 86c18-8 38-8 56-4"/><g class="pulse"><path class="w" d="M160 34V14M138 32l-8-16M182 32l8-16"/></g>
+poezd: |-
+  <path class="f" d="M16 146H304M30 152v6M70 152v6M110 152v6M150 152v6M190 152v6M230 152v6M270 152v6"/><g class="ride"><path d="M40 136V96h52v40zM102 136V96h52v40zM164 136V96h52v40z"/><path class="w" d="M226 136V80h24v24h36l8 32zM264 104V88h12v16"/><path d="M92 124h10M154 124h10M216 124h10"/><circle cx="54" cy="140" r="6"/><circle cx="80" cy="140" r="6"/><circle cx="116" cy="140" r="6"/><circle cx="142" cy="140" r="6"/><circle cx="178" cy="140" r="6"/><circle cx="204" cy="140" r="6"/><circle cx="242" cy="140" r="6"/><circle cx="276" cy="140" r="6"/></g><g class="steam"><path class="f" d="M268 76c-8-10-24-4-22-16M250 50c-12-6-26 2-28-10"/></g>
+kamma: |-
+  <path class="f" d="M40 140H280"/><path d="M150 152c0 8 20 8 20 0"/><path class="f" d="M160 140v14M160 154l-12 14M160 154l12 14"/><g class="grow"><path class="w" d="M160 140c0-30 2-50 0-78M160 108c-24 2-34-10-36-28 22-2 34 8 36 28zM160 86c22 0 32-10 32-28-20 0-32 10-32 28z"/></g><circle class="d" cx="92" cy="134" r="2.4"/><circle class="d" cx="228" cy="134" r="2.4"/>
+chashka: |-
+  <path d="M110 70h92c0 46-14 72-46 72s-46-26-46-72zM202 82c28-6 28 34-8 34"/><g class="pulse"><path class="w" d="M150 70l-8 20 14 12-12 16 8 24"/></g><path class="f" d="M92 152h128"/><path class="f" d="M236 148l10-8 6 10zM76 146l8-6 6 8z"/>
+nibbana: |-
+  <path class="f" d="M100 160h120"/><path d="M146 160v-38c0-6 28-6 28 0v38M160 118v-10"/><g class="steam"><path d="M160 104c-14-14 14-20 0-36-12-14 12-20 0-36"/></g><g class="fade"><path class="w" d="M160 26V12M214 50l10-10M106 50L96 40M236 100h14M84 100H70"/></g>
+vdohi: |-
+  <path d="M60 156h40v-26h40v-26h40V78h40V52h40"/><path class="f" d="M60 156v8h200V52"/><g class="climb"><circle class="d warm" cx="80" cy="146" r="5"/></g><path class="f" d="M240 40V22M226 34l-8-10M254 34l8-10"/>
+derevo: |-
+  <path class="f" d="M30 158H290"/><path d="M188 158c4-30-2-44 2-66M190 110l20-18M190 118l-18-14"/><g class="sway slow" style="transform-origin:190px 100px"><path class="f" d="M146 96c-24-4-22-36 2-38 0-26 40-34 54-14 26-6 42 22 24 36 8 18-18 28-30 16-14 12-40 12-50 0z"/></g><g transform="translate(116 158) scale(.62)">[fig]</g><g class="pulse"><circle class="w" cx="116" cy="136" r="5"/></g>
+kusok: |-
+  <ellipse cx="150" cy="106" rx="78" ry="30"/><ellipse class="f" cx="150" cy="104" rx="50" ry="18"/><g class="pulse"><path class="w" d="M138 100c4-10 22-10 26 0 2 8-28 8-26 0z"/></g><path d="M256 48v98M248 48v24c0 10 16 10 16 0V48"/>
+sol: |-
+  <path d="M48 72h56l-8 70H56z"/><path class="f" d="M50 92h52"/><path class="f" d="M136 118c16-10 28 8 44 0s28 8 44 0 28 8 44 0 12 4 20 2M136 138c16-10 28 8 44 0s28 8 44 0 28 8 44 0 12 4 20 2M136 98c16-10 28 8 44 0s28 8 44 0 28 8 44 0 12 4 20 2"/><g class="fall soft"><path class="w" d="M70 44l8-6 8 6-2 10H72zM206 54l8-6 8 6-2 10h-12z"/></g>
+vina: |-
+  <path class="f" d="M50 160H270"/><path d="M120 160V34h76v126"/><circle class="d" cx="184" cy="100" r="3"/><g class="knock" style="transform-origin:90px 90px"><path class="w" d="M56 104c10-20 22-24 36-22l12 2c8 2 6 12-2 12H90l-10 18"/></g><path class="f" d="M112 70l-8-8M108 82H98"/><path d="M222 160v-22c0-14 18-14 18 0v22M222 116a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/>
+voda: |-
+  <path d="M22 92h48c0 22-10 32-24 32s-24-10-24-32zM80 92h48c0 22-10 32-24 32s-24-10-24-32zM138 92h48c0 22-10 32-24 32s-24-10-24-32zM196 92h48c0 22-10 32-24 32s-24-10-24-32zM254 92h48c0 22-10 32-24 32s-24-10-24-32z"/><g class="steam"><path class="w" d="M96 82c-6-8 6-12 0-22M110 82c-6-8 6-12 0-22"/></g><path class="w" d="M30 102h32"/><path class="f" d="M148 88c4-8 8 0 12-6s8 4 14 2M268 104h20M270 112h16"/><g class="buzz"><path d="M200 100c6-6 10 6 16 0s10 6 16 0 6 2 8 0"/></g>
+korm: |-
+  <path class="f" d="M40 156H280"/><path d="M188 156c-8-30 4-52 22-54l-4-18 12 10h12l12-10-4 20c14 12 14 34 10 52z"/><g class="blink"><circle class="d warm" cx="218" cy="110" r="2.4"/><circle class="d warm" cx="232" cy="110" r="2.4"/></g><g class="sway" style="transform-origin:250px 154px"><path d="M250 154c26 0 28-24 16-32"/></g><path class="w" d="M84 136h64l-10 20H94z"/><path class="w" d="M96 136c4-12 36-12 42 0"/>
+pohvala: |-
+  <path class="f" d="M40 160H280M160 160v-52M136 160l24-52 24 52"/><g class="seesaw" style="transform-origin:160px 108px"><path d="M64 108h192"/><circle class="w" cx="82" cy="94" r="12"/><path class="w" d="M76 92l5 6 9-10"/><circle cx="238" cy="94" r="12"/><path d="M233 89l10 10M243 89l-10 10"/></g>
+ozero: |-
+  <path class="f" d="M34 112c20 0 34 0 252 0M70 130h180M110 148h100"/><g class="pulse"><path class="w" d="M160 104c-18-8-18-30 0-48 18 18 18 40 0 48zM160 104c-30 4-44-10-46-28 18-2 32 6 38 18M160 104c30 4 44-10 46-28-18-2-32 6-38 18"/></g><g class="ripple"><ellipse class="f" cx="160" cy="114" rx="60" ry="7"/></g>
+metta: |-
+  <g class="ring"><circle class="w" cx="160" cy="92" r="20"/></g><g class="ring s2"><circle class="w" cx="160" cy="92" r="40"/></g><g class="ring s3"><circle cx="160" cy="92" r="60"/></g><g class="ring s4"><circle class="f" cx="160" cy="92" r="80"/></g><path d="M160 104c-8-8-14-12-10-19 3-5 9-3 10 2 1-5 7-7 10-2 4 7-2 11-10 19z"/>
+pyat: |-
+  <path d="M134 158c-22-20-34-40-30-46 6-8 16 2 22 12V54c0-10 14-10 14 0v42V38c0-10 14-10 14 0v56V42c0-10 14-10 14 0v56V58c0-10 14-10 14 0v52c0 26-6 36-14 48z"/><g class="blink"><circle class="d warm" cx="104" cy="98" r="3"/><circle class="d warm" cx="133" cy="34" r="3"/><circle class="d warm" cx="147" cy="18" r="3"/><circle class="d warm" cx="161" cy="22" r="3"/><circle class="d warm" cx="175" cy="38" r="3"/></g>
+map: |-
+  <path class="f" d="M58 140c30-50 60 10 90-30s40-70 110-70"/><circle cx="58" cy="140" r="5"/><circle cx="104" cy="112" r="5"/><circle cx="148" cy="110" r="5"/><circle cx="184" cy="62" r="5"/><g class="pulse"><circle class="w" cx="258" cy="40" r="9"/></g>
+now: |-
+  <circle cx="160" cy="90" r="56"/><g class="pulse"><path class="w" d="M140 76c0-26 42-26 42 2 0 18-22 18-22 38"/><circle class="d warm" cx="160" cy="128" r="3"/></g>
+together: |-
+  <path class="f" d="M40 160H280"/><g transform="translate(112 160)">[fig]</g><g transform="translate(208 160)">[fig]</g><g class="ring"><path class="w" d="M136 70c12-14 36-14 48 0"/></g><g class="ring s2"><path class="w" d="M126 52c18-22 50-22 68 0"/></g>
+notes: |-
+  <path d="M96 30h108v128H96zM114 30v128M96 50h-8M96 78h-8M96 106h-8M96 134h-8"/><path class="f" d="M128 58h60M128 78h60M128 98h40"/><g class="lift"><path class="w" d="M176 118l54-54 10 10-54 54-14 4z"/></g>
+tides: |-
+  <g class="sway" style="transform-origin:160px 170px"><path class="f" d="M92 52l52-16 26 84-52 16z"/></g><path d="M134 38h56v92h-56z"/><g class="sway slow" style="transform-origin:160px 170px"><path class="w" d="M184 40l52 18-30 84-52-18z"/></g><path d="M142 92c8 0 8-10 16-10s8 10 16 10"/>
+words: |-
+  <path d="M106 150L150 34h20l44 116M124 106h72"/><path class="w" d="M136 18h48"/><path class="f" d="M70 160H250"/>
+pauk: |-
+  <path class="f" d="M160 86L160 8M160 86L262 48M160 86L232 166M160 86L88 166M160 86L58 48M160 58l28 18-10 34h-36l-10-34zM160 34l50 34-18 60h-64l-18-60z"/><g class="buzz"><path class="w" d="M160 86L262 48"/><circle class="d warm" cx="236" cy="58" r="3.4"/></g><g class="bob"><ellipse cx="160" cy="90" rx="9" ry="11"/><circle cx="160" cy="75" r="5"/><path d="M152 84l-12-8M151 92h-14M153 98l-10 9M168 84l12-8M169 92h14M167 98l10 9"/></g>
+pena: |-
+  <path d="M116 78h88M126 78V34h68v44"/><path class="f" d="M126 64h68"/><path class="f" d="M60 164h200"/><g class="steam"><circle class="w" cx="146" cy="128" r="10"/><circle class="w" cx="172" cy="116" r="6"/><circle cx="182" cy="140" r="13"/><circle cx="156" cy="150" r="5"/></g><path d="M232 60l30 78M226 62l10-4M258 140l8-4"/>

@@ -6,6 +6,7 @@ subtitle: "Идёшь, стоишь, сидишь, лежишь. Казалос�
 description: "Четыре позы тела в практике внимательности: как помнить о теле, когда идёшь, стоишь, сидишь и лежишь."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/postures.jpg
 permalink: /path/postures/
 ---
 

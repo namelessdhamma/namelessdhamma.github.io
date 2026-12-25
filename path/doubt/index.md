@@ -6,6 +6,7 @@ subtitle: "Самый умный из гостей. Поэтому узнают 
 description: "Сомнение в медитации: как отличить полезный вопрос от помехи и что делать, когда кажется, что это не для тебя."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/doubt.jpg
 permalink: /path/doubt/
 ---
 

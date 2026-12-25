@@ -12,36 +12,42 @@ permalink: /tools/
   </header>
   <div class="cards">
     <a class="card" href="{{ '/timer/' | relative_url }}">
+      {% include art.html slug="ten-minutes" %}
       <span class="kicker">Каждый день</span>
       <h2>Сесть</h2>
       <p>Таймер с колоколом. Выбрал минуты и сидишь.</p>
       <span class="more">Начать →</span>
     </a>
     <a class="card" href="{{ '/path/day/' | relative_url }}">
+      {% include art.html slug="month" %}
       <span class="kicker">Тридцать дней</span>
       <h2>День за днём</h2>
       <p>Что прочитать, сколько посидеть и что заметить сегодня.</p>
       <span class="more">Мой день →</span>
     </a>
     <a class="card" href="{{ '/now/' | relative_url }}">
+      {% include art.html slug="now" %}
       <span class="kicker">Трудная минута</span>
       <h2>Что сейчас?</h2>
       <p>Злишься, не спится, обидно? Три дела на одну минуту.</p>
       <span class="more">Найти своё →</span>
     </a>
     <a class="card" href="{{ '/notes/' | relative_url }}">
+      {% include art.html slug="notes" %}
       <span class="kicker">После</span>
       <h2>Дневник</h2>
       <p>Одна строчка о том, что заметил. Хранится только у тебя.</p>
       <span class="more">Записать →</span>
     </a>
     <a class="card" href="{{ '/mind-tides/' | relative_url }}">
+      {% include art.html slug="tides" %}
       <span class="kicker">Игра</span>
       <h2>Mind Tides</h2>
       <p>Карточная игра про один миг ума. Вы играете за Возникновение, соперник за Угасание. Можно против ИИ или вдвоём на одном экране.</p>
       <span class="more">Играть →</span>
     </a>
     <a class="card" href="{{ '/mind-tides/glossary.html' | relative_url }}">
+      {% include art.html slug="svita" %}
       <span class="kicker">Справочник игры</span>
       <h2>52 карты-спутника</h2>
       <p>Кто есть кто в свите читты.</p>

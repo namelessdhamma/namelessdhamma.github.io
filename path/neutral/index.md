@@ -6,6 +6,7 @@ subtitle: "Самое частое, самое тихое, и от него мы
 description: "Нейтральное чувство в медитации: почему скучно, что происходит, когда «ничего не происходит», и зачем это замечать."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/neutral.jpg
 permalink: /path/neutral/
 ---
 

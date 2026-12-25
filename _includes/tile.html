@@ -1,0 +1,4 @@
+{%- comment -%} Плитка с рисунком. include.url; include.title и include.note — если не из самой страницы. {%- endcomment -%}
+{%- assign tp = site.pages | where: "url", include.url | first -%}
+{%- assign ts = include.url | split: "/" | last -%}
+<a class="tile" href="{{ include.url | relative_url }}">{% include art.html slug=ts %}<b>{{ include.title | default: tp.title }}</b>{% assign tn = include.note | default: tp.subtitle %}{% if tn %}<span>{{ tn }}</span>{% endif %}</a>

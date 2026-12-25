@@ -5,6 +5,7 @@ subtitle: "Три вещи, которые верны про чашку, про 
 description: "Три характеристики (непостоянство, неудовлетворительность, не-я) простыми словами на примере любимой чашки, без мрачности."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/chashka.jpg
 permalink: /articles/chashka/
 ---
 

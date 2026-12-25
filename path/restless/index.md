@@ -6,6 +6,7 @@ subtitle: "Тревога, планы и вчерашний разговор, к
 description: "Что делать с беспокойством и тревогой в медитации: почему мысли о мыслях не кончаются и как вернуться в тело."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/restless.jpg
 permalink: /path/restless/
 ---
 

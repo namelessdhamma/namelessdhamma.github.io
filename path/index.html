@@ -12,11 +12,13 @@ permalink: /path/
   </header>
   <p class="btn-row"><a class="btn" href="{{ '/path/day/' | relative_url }}">Идти по дням</a><a class="btn" href="{{ '/timer/' | relative_url }}">Сесть сейчас</a><a class="btn" href="{{ '/now/' | relative_url }}">Что-то мешает</a></p>
 
-  <ol class="steps">
+  <p class="path-progress" id="path-progress" hidden></p>
+
+  <ol class="steps route">
     {%- for s in site.data.path %}
-    <li class="step"><span class="step-n" aria-hidden="true">{{ s.n }}</span><div>
+    <li class="step" id="step-{{ s.n }}"><span class="step-n" aria-hidden="true">{{ s.n }}</span><div>
       <h2>{{ s.title }}</h2>
-      <ul>{% for i in s.items %}<li><a href="{{ i.url | relative_url }}">{{ i.title }}</a></li>{% endfor %}</ul>
+      <div class="tiles">{% for i in s.items %}{% include tile.html url=i.url title=i.title %}{% endfor %}</div>
     </div></li>
     {%- endfor %}
   </ol>
@@ -24,6 +26,7 @@ permalink: /path/
   <section class="shelf" id="deeper">
     <h2>Глубже</h2>
     <ul>
+      <li><a href="{{ '/map/' | relative_url }}">Карта</a><span>Весь путь и все статьи на одном небе.</span></li>
       <li><a href="{{ '/articles/' | relative_url }}">Абхидхамма простыми словами</a><span>Кто ездит в свите ума и что успевает случиться за один взгляд.</span></li>
       <li><a href="{{ '/glossary/' | relative_url }}">Глоссарий</a><span>Слова практики и 52 спутника ума.</span></li>
     </ul>

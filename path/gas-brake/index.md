@@ -6,6 +6,7 @@ subtitle: "Семь помощников, которые приходят сам
 description: "Семь факторов пробуждения простыми словами: что помогает, когда ум вялый, и что, когда он разогнался."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/gas-brake.jpg
 permalink: /path/gas-brake/
 ---
 

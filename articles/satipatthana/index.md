@@ -5,6 +5,7 @@ subtitle: "Самая подробная инструкция к медитац�
 description: "Сатипаттхана-сутта простыми словами: короткий пересказ наставления Будды о четырёх основах внимательности, с чего она начинается и чем кончается."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/satipatthana.jpg
 permalink: /articles/satipatthana/
 ---
 

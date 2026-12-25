@@ -1,4 +1,5 @@
 - { title: "Путь практики", url: "/path/" }
+- { title: "Карта", url: "/map/" }
 - { title: "Статьи", url: "/articles/" }
 - { title: "Глоссарий", url: "/glossary/" }
 - { title: "Инструменты", url: "/tools/" }

@@ -6,6 +6,7 @@ subtitle: "Как перестать отвечать на каждый звон
 description: "Что делать с мыслями в медитации: почему их не остановить, как их замечать и не втягиваться в разговор."
 date: 2026-12-25
 read_minutes: 2
+image: /assets/og/thoughts.jpg
 permalink: /path/thoughts/
 faq:
   - q: "Как остановить мысли?"
