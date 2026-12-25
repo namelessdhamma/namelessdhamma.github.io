@@ -669,7 +669,7 @@ title: Nameless Dhamma
       <div class="hero-btns">
         <a class="breath-btn day-go" href="/path/day/" hidden></a>
         <button class="breath-btn" type="button" data-text="breathBtn" hidden>Остановиться на один вдох</button>
-        <a class="breath-btn breath-next" href="/start/" data-text="breathNext" hidden>Начать здесь</a>
+        <a class="breath-btn breath-next" href="/start/" data-en="/en/" data-text="breathNext" hidden>Начать здесь</a>
       </div>
     </div>
     <a class="continue" href="#start" aria-label="Прокрутить вниз"><b>⌄</b></a>
@@ -688,7 +688,7 @@ title: Nameless Dhamma
       <h2 class="section-title" data-text="startTitle">С чего начать</h2>
       <p class="start-lead" data-text="startLead">Коротко. Просто. С проверкой на себе.</p>
       <div class="start-grid">
-        <a class="start-card" href="/start/">
+        <a class="start-card" href="/start/" data-en="/en/">
           <span class="media glyph">{% include art.html slug="start" %}</span>
           <small data-text="cardStartKicker">Для новичков · 4 минуты</small>
           <b data-text="cardStartTitle">Начать здесь</b>
@@ -700,7 +700,7 @@ title: Nameless Dhamma
           <b data-text="cardDayTitle">День за днём</b>
           <p data-text="cardDayText">Что прочитать, сколько посидеть, что заметить сегодня.</p>
         </a>
-        <a class="start-card" href="/timer/">
+        <a class="start-card" href="/timer/" data-en="/en/timer/">
           <span class="media glyph">{% include art.html slug="ten-minutes" %}</span>
           <small data-text="cardSitKicker">Таймер</small>
           <b data-text="cardSitTitle">Сесть</b>
@@ -840,9 +840,9 @@ title: Nameless Dhamma
       },
       en:{
         navAbout:"About",navConsult:"Consultation",consultLine:"Personal practice consultation — by donation (dana)",
-        navStart:"The path",navMap:"Map",mapLine:"Map of the whole site (RU)",navSubscribe:"Follow on Telegram",cardStartKicker:"For beginners · 4 min · RU",cardStartTitle:"Start Here",cardStartText:"What meditation and sati are, plus a five-minute practice.",
-        navArticles:"Articles",navGlossary:"Glossary",navTools:"Tools",navTogether:"Together",cardTogetherKicker:"Community · RU",cardTogetherTitle:"Together",cardTogetherText:"How to invite a friend and start a kitchen circle.",cardDayKicker:"Thirty days · RU",cardDayTitle:"Day by Day",cardDayText:"What to read, how long to sit, what to notice today.",cardSitKicker:"Timer · RU",cardSitTitle:"Sit",cardSitText:"Choose the minutes. A bell will call you back.",cardNowKicker:"A hard minute · RU",cardNowTitle:"What’s Here Now?",cardNowText:"Angry, sleepless, hurt? Three things to do in one minute.",navMenu:"Menu",navNetwork:"ND network",navSupport:"Support",
-        startTitle:"Where to Start",startLead:"Short. Simple. Tested on yourself. Articles are in Russian for now.",
+        navStart:"The path",navMap:"Map",mapLine:"Map of the whole site (RU)",navSubscribe:"Follow on Telegram",cardStartKicker:"For beginners · 4 min",cardStartTitle:"Start Here",cardStartText:"What meditation and sati are, plus a five-minute practice.",
+        navArticles:"Articles",navGlossary:"Glossary",navTools:"Tools",navTogether:"Together",cardTogetherKicker:"Community · RU",cardTogetherTitle:"Together",cardTogetherText:"How to invite a friend and start a kitchen circle.",cardDayKicker:"Thirty days · RU",cardDayTitle:"Day by Day",cardDayText:"What to read, how long to sit, what to notice today.",cardSitKicker:"Timer",cardSitTitle:"Sit",cardSitText:"Choose the minutes. A bell will call you back.",cardNowKicker:"A hard minute · RU",cardNowTitle:"What’s Here Now?",cardNowText:"Angry, sleepless, hurt? Three things to do in one minute.",navMenu:"Menu",navNetwork:"ND network",navSupport:"Support",
+        startTitle:"Where to Start",startLead:"Short. Simple. Tested on yourself. The first page is in English, the rest is in Russian for now.",
         cardArticleKicker:"Article · 4 min · RU",cardArticleTitle:"Citta: the Mind That Burns",cardArticleText:"What the mind is in Buddhism, explained with a campfire, a royal retinue and the last slice of cake.",
         cardToolKicker:"Game",cardToolTitle:"Mind Tides",cardToolText:"A card game about a single moment of mind. Play the AI or a friend on one screen.",
         siteTitle:"<span>Nameless</span><span>Dhamma</span>",
@@ -851,7 +851,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Stop. What has arisen is recognized; what continues is not fed; what fades is not taken as one’s own.",
         motto:"STOP.<br>WHAT HAS ARISEN IS RECOGNIZED;<br>WHAT CONTINUES IS NOT FED;<br>WHAT FADES IS NOT TAKEN AS ONE’S OWN.",
-        heroLine:"Meditation in plain words. Start with one breath.",breathBtn:"Stop for one breath",breathNext:"Next: start here (RU)",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
+        heroLine:"Meditation in plain words. Start with one breath.",breathBtn:"Stop for one breath",breathNext:"Next: start here",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
         projectLinks:"Project Platforms",
         authors:"Contact the Authors",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -870,8 +870,8 @@ title: Nameless Dhamma
       },
       th:{
         navAbout:"เกี่ยวกับเรา",navConsult:"ปรึกษา",consultLine:"ปรึกษาเรื่องการปฏิบัติแบบตัวต่อตัว — ตามกำลังศรัทธา",
-        navStart:"เส้นทางปฏิบัติ",navMap:"แผนที่",mapLine:"แผนที่ทั้งเว็บไซต์ (ภาษารัสเซีย)",navSubscribe:"ติดตามใน Telegram",cardStartKicker:"สำหรับผู้เริ่มต้น · RU",cardStartTitle:"เริ่มที่นี่",cardStartText:"เมื่อความคิดไหลเข้ามาไม่หยุด แนวทางและการฝึกห้านาที",
-        navArticles:"บทความ",navGlossary:"อภิธานศัพท์",navTools:"เครื่องมือ",navTogether:"ร่วมกัน",cardTogetherKicker:"ชุมชน · RU",cardTogetherTitle:"ร่วมกัน",cardTogetherText:"ชวนเพื่อนหนึ่งคน แล้วตั้งวงเล็ก ๆ ในครัว",cardDayKicker:"สามสิบวัน · RU",cardDayTitle:"วันต่อวัน",cardDayText:"วันนี้อ่านอะไร นั่งนานเท่าไร สังเกตอะไร",cardSitKicker:"ตัวจับเวลา · RU",cardSitTitle:"นั่ง",cardSitText:"เลือกจำนวนนาที แล้วเสียงระฆังจะเรียกกลับมา",cardNowKicker:"นาทีที่ยาก · RU",cardNowTitle:"ตอนนี้เป็นอย่างไร",cardNowText:"โกรธ นอนไม่หลับ น้อยใจ สามสิ่งที่ทำได้ในหนึ่งนาที",navMenu:"เมนู",navNetwork:"เครือข่าย ND",navSupport:"สนับสนุน",
+        navStart:"เส้นทางปฏิบัติ",navMap:"แผนที่",mapLine:"แผนที่ทั้งเว็บไซต์ (ภาษารัสเซีย)",navSubscribe:"ติดตามใน Telegram",cardStartKicker:"สำหรับผู้เริ่มต้น · EN",cardStartTitle:"เริ่มที่นี่",cardStartText:"เมื่อความคิดไหลเข้ามาไม่หยุด แนวทางและการฝึกห้านาที",
+        navArticles:"บทความ",navGlossary:"อภิธานศัพท์",navTools:"เครื่องมือ",navTogether:"ร่วมกัน",cardTogetherKicker:"ชุมชน · RU",cardTogetherTitle:"ร่วมกัน",cardTogetherText:"ชวนเพื่อนหนึ่งคน แล้วตั้งวงเล็ก ๆ ในครัว",cardDayKicker:"สามสิบวัน · RU",cardDayTitle:"วันต่อวัน",cardDayText:"วันนี้อ่านอะไร นั่งนานเท่าไร สังเกตอะไร",cardSitKicker:"ตัวจับเวลา · EN",cardSitTitle:"นั่ง",cardSitText:"เลือกจำนวนนาที แล้วเสียงระฆังจะเรียกกลับมา",cardNowKicker:"นาทีที่ยาก · RU",cardNowTitle:"ตอนนี้เป็นอย่างไร",cardNowText:"โกรธ นอนไม่หลับ น้อยใจ สามสิ่งที่ทำได้ในหนึ่งนาที",navMenu:"เมนู",navNetwork:"เครือข่าย ND",navSupport:"สนับสนุน",
         startTitle:"เริ่มต้นที่นี่",startLead:"สั้น ง่าย และพิสูจน์ได้ด้วยตนเอง ตอนนี้บทความเป็นภาษารัสเซีย",
         cardArticleKicker:"บทความ · 4 นาที · RU",cardArticleTitle:"จิต: ใจที่ลุกเป็นไฟ",cardArticleText:"จิตในพุทธศาสนาคืออะไร อธิบายผ่านกองไฟ ขบวนของพระราชา และเค้กชิ้นสุดท้าย",
         cardToolKicker:"เกม",cardToolTitle:"Mind Tides",cardToolText:"เกมการ์ดว่าด้วยจิตหนึ่งขณะ เล่นกับ AI หรือกับเพื่อนบนจอเดียว",
@@ -881,7 +881,7 @@ title: Nameless Dhamma
         ogTitle:"ธรรมไร้นาม",
         ogDescription:"หยุด สิ่งที่เกิดขึ้น ถูกรู้เท่าทัน สิ่งที่ดำเนินอยู่ ไม่ถูกหล่อเลี้ยง สิ่งที่กำลังดับ ไม่ถูกยึดเป็นของตน",
         motto:"หยุด<br>สิ่งที่เกิดขึ้น — ถูกรู้เท่าทัน<br>สิ่งที่ดำเนินอยู่ — ไม่ถูกหล่อเลี้ยง<br>สิ่งที่กำลังดับ — ไม่ถูกยึดเป็นของตน",
-        heroLine:"ฝึกสมาธิแบบเข้าใจง่าย เริ่มจากหนึ่งลมหายใจ",breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (RU)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
+        heroLine:"ฝึกสมาธิแบบเข้าใจง่าย เริ่มจากหนึ่งลมหายใจ",breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (EN)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
         projectLinks:"ช่องทางของโครงการ",
         authors:"ติดต่อผู้จัดทำ",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -930,6 +930,8 @@ title: Nameless Dhamma
           node.innerHTML=i18n[lang][key];
         }
       });
+      // У первой страницы и таймера есть английский вариант: он для всех, кто пришёл не за русским.
+      document.querySelectorAll('[data-en]').forEach(a=>{a.dataset.ru=a.dataset.ru||a.getAttribute('href');a.href=lang==='ru'?a.dataset.ru:a.dataset.en;});
       // Вернувшемуся человеку первый экран и карточка месяца подсказывают его день.
       let day=0,did=0;try{day=Math.round(Number(localStorage.getItem('nd.day')))||0;const d=JSON.parse(localStorage.getItem('nd.done')),t=new Date();if(d&&d.on===[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')) did=Number(d.n)||0;}catch(e){}
       const go=document.querySelector('.day-go');

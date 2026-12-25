@@ -74,8 +74,10 @@
     },
     // Дыхание рисует линию: держишь — вдох, отпустил — выдох.
     breath:function(box){
-      var pts=[],y=140,down=false,from=0,last=0,n=0,wake=stage(box,draw,true),say=words(box,'Вдыхаешь — держи кнопку. Выдыхаешь — отпусти. Дыши как дышится, линия подождёт.');
-      var b=el('button','btn hold','Вдох');b.type='button';
+      var T=document.documentElement.lang==='en'?['Breathing in, hold the button. Breathing out, let go. Breathe as you breathe; the line will wait.','In','Don’t tap, hold: the whole breath in, from start to finish.','Five breaths, and no two the same. Not one wrong, either.','You can close your eyes now and go on without the button.','A short one. You know it’s short.','A long one. You know it’s long.']:
+        ['Вдыхаешь — держи кнопку. Выдыхаешь — отпусти. Дыши как дышится, линия подождёт.','Вдох','Не нажимай, а держи: весь вдох, от начала до конца.','Пять вдохов, и ни одного одинакового. Ни одного неправильного тоже.','Можно закрыть глаза и дальше без кнопки.','Короткий. Знаешь, что короткий.','Длинный. Знаешь, что длинный.'];
+      var pts=[],y=140,down=false,from=0,last=0,n=0,wake=stage(box,draw,true),say=words(box,T[0]);
+      var b=el('button','btn hold',T[1]);b.type='button';
       function draw(c,t){
         var dt=Math.min(.25,t-last||0);last=t;
         if(down) y+=(34-y)*dt*.55;else y+=(140-y)*dt*.55;
@@ -89,8 +91,8 @@
       function press(){if(down) return;down=true;from=Date.now();b.classList.add('on');wake();}
       function release(){
         if(!down) return;down=false;b.classList.remove('on');
-        var s=(Date.now()-from)/1000;if(s<.4){say.textContent='Не нажимай, а держи: весь вдох, от начала до конца.';return;}
-        n++;say.textContent=n===5?'Пять вдохов, и ни одного одинакового. Ни одного неправильного тоже.':n>5&&n%5===0?'Можно закрыть глаза и дальше без кнопки.':s<2.2?'Короткий. Знаешь, что короткий.':'Длинный. Знаешь, что длинный.';
+        var s=(Date.now()-from)/1000;if(s<.4){say.textContent=T[2];return;}
+        n++;say.textContent=n===5?T[3]:n>5&&n%5===0?T[4]:s<2.2?T[5]:T[6];
       }
       b.addEventListener('pointerdown',function(e){if(e.button) return;if(b.setPointerCapture) b.setPointerCapture(e.pointerId);press();});
       ['pointerup','pointercancel','blur'].forEach(function(k){b.addEventListener(k,release);});

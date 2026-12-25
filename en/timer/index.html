@@ -1,0 +1,43 @@
+---
+title: "Sit: a meditation timer"
+description: "A simple meditation timer with a bell. No sign-up, no ads, no scores. Choose the minutes and sit."
+permalink: /en/timer/
+lang: en
+scripts: [/assets/js/store.js, /assets/js/timer.js]
+---
+<div class="page tool" id="timer">
+  <section id="t-setup">
+    <header class="page-head">
+      <h1 class="page-title">Sit</h1>
+      <p class="lead">Choose the minutes. The breath will do the rest.</p>
+    </header>
+    <div class="chips" role="group" aria-label="How many minutes">
+      <button type="button" data-min="5">5</button>
+      <button type="button" data-min="10">10</button>
+      <button type="button" data-min="15">15</button>
+      <button type="button" data-min="20">20</button>
+      <button type="button" data-min="30">30</button>
+      <label class="own">or <input id="t-own" type="number" inputmode="numeric" min="1" max="180" value="10" aria-label="Your own number of minutes"> min</label>
+    </div>
+    <p class="check"><label><input type="checkbox" id="t-half"> a bell halfway, too</label></p>
+    <p class="btn-row"><button type="button" class="btn big" id="t-start">Begin</button></p>
+    <p class="hint">Keep the screen on: if the phone falls asleep, the bell may sleep through it as well. Check the sound, and on an iPhone the switch on the side.</p>
+    <p class="hint">First time? <a href="/en/">What to do while you sit</a>.</p>
+    <noscript><p class="hint">The timer needs JavaScript. A kitchen one works too.</p></noscript>
+  </section>
+
+  <section id="t-run" hidden>
+    <div class="breath" aria-hidden="true"></div>
+    <p class="left" id="t-left" role="timer" data-m=" min" data-s=" s"></p>
+    <p class="btn-row"><button type="button" class="quiet" id="t-stop">Finish early</button></p>
+  </section>
+
+  <section id="t-done" hidden>
+    <header class="page-head">
+      <h1 class="page-title" id="t-done-title" tabindex="-1">That’s it</h1>
+      <p class="lead">Don’t jump up. Three more breaths.</p>
+    </header>
+    <p class="btn-row"><button type="button" class="btn" id="t-again">Sit again</button></p>
+    <p class="hint">Or just close the page and go and live. Also a fine option.</p>
+  </section>
+</div>

@@ -58,7 +58,7 @@
     var left=endAt-Date.now();
     if(left<=0){finish();return;}
     var s=Math.ceil(left/1000);
-    $('t-left').textContent=s>60?Math.ceil(s/60)+' мин':s+' с';
+    $('t-left').textContent=s>60?Math.ceil(s/60)+$('t-left').dataset.m:s+$('t-left').dataset.s;
   }
   function start(){
     choose(Math.min(180,Math.max(1,Math.round(Number($('t-own').value))||10)));
@@ -86,34 +86,37 @@
     if(s&&!s.late) day(s.day);
     end(minutes);
   }
-  var titles=$('t-day').dataset.titles.split('|');
+  // Месяц, дневник и напоминание есть только у русской страницы; у /en/timer/ — один таймер.
+  var month=$('t-day'),titles=month?month.dataset.titles.split('|'):[];
   function mine(){var n=Math.round(ND.read('nd.day',0));return n>=1&&n<=titles.length?n:0;} // 0 — месяц ещё не начат
   // Какой день месяца отметит это сидение: у новичка первый, у пришедшего из «День за днём» — тот самый, у остальных никакой.
   function sitDay(){
     var n=mine(),d=Number(query.get('day'));
-    return !n?1:d===n?d:0;
+    return !month?0:!n?1:d===n?d:0;
   }
   function day(n){
-    var p=$('t-day'),was=ND.read('nd.done',null),on=ND.today(startedAt),end=n===titles.length;
-    if(!n||(mine()||1)!==n||(was&&was.on===on)) return;
+    var was=ND.read('nd.done',null),on=ND.today(startedAt),end=n===titles.length;
+    if(!month||!n||(mine()||1)!==n||(was&&was.on===on)) return;
     ND.write('nd.done',{n:n,on:on});ND.write('nd.day',end?1:n+1);
-    p.textContent=end?'Месяц сделан. Вот это да.':(n===1?'Это был первый день из тридцати.':'День '+n+' сделан.')+' Завтра: «'+titles[n]+'».';
-    p.hidden=false;
+    month.textContent=end?'Месяц сделан. Вот это да.':(n===1?'Это был первый день из тридцати.':'День '+n+' сделан.')+' Завтра: «'+titles[n]+'».';
+    month.hidden=false;
   }
   function end(sat){
-    $('t-note').href=$('t-note').dataset.href+(sat?'?min='+sat:'');
-    $('t-remind').hidden=ND.read('nd.called',false); // напоминание уже стоит — не предлагаем
+    if(month){
+      $('t-note').href=$('t-note').dataset.href+(sat?'?min='+sat:'');
+      $('t-remind').hidden=ND.read('nd.called',false); // напоминание уже стоит — не предлагаем
+    }
     show('done');$('t-done-title').focus();
   }
 
   root.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){choose(Number(b.dataset.min));});});
   $('t-start').addEventListener('click',start);
-  $('t-again').addEventListener('click',function(){hush();$('t-day').hidden=true;show('setup');});
+  $('t-again').addEventListener('click',function(){hush();if(month) month.hidden=true;show('setup');});
   $('t-stop').addEventListener('click',function(){stop();hush();end(Math.floor((Date.now()-startedAt)/60000));});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
   var next=ND.intention();
-  if(next){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
+  if(next&&month){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
   $('t-own').addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===$('t-own').value));});});
   // «День за днём» присылает сюда минуты этого дня: /timer/?min=5
   var ask=Number(query.get('min'));

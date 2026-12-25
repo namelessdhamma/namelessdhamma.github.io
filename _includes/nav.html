@@ -1,3 +1,10 @@
+{%- if page.lang == 'en' -%}
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img src="{{ '/favicon-32x32.png' | relative_url }}" alt="" width="30" height="30">Nameless Dhamma</a>
+  <nav class="nav nav-en" aria-label="Sections"><a href="/en/"{% if page.url == '/en/' %} aria-current="page"{% endif %}>Start</a><a href="/en/timer/"{% if page.url == '/en/timer/' %} aria-current="page"{% endif %}>Sit</a><a href="/" hreflang="ru" lang="ru">Рус</a></nav>
+</header>
+{%- else -%}
 {%- capture links -%}
 {%- for item in site.data.nav -%}
 {%- assign here = false -%}
@@ -15,3 +22,4 @@
     <nav class="nav" aria-label="Разделы">{{ links }}<a href="{{ '/#links' | relative_url }}">Сеть ND</a><a href="{{ '/#dana' | relative_url }}">Поддержать</a><a class="pill" href="https://t.me/Kickfromvoid" rel="noopener">Подписаться в Telegram</a></nav>
   </details>
 </header>
+{%- endif -%}
