@@ -140,6 +140,7 @@
       }
       var b=el('button','btn','Вызвать лифт');b.type='button';
       b.addEventListener('click',function(){
+        if(came&&Date.now()-from<LONG+1500) return; // палец ещё торопится, а лифт уже здесь
         if(came||!from){from=Date.now();came=false;n=0;clearInterval(timer);timer=setInterval(function(){if(part()===1){clearInterval(timer);done();}else if(still) wake();},250);}
         n++;hit=-1;b.textContent='Нажать ещё';
         say.textContent=n===1?'Вызов принят. Едет.':n<4?'Едет. С той же скоростью.':n<8?'Лифт не знает, что ты торопишься.':n<14?'Кнопка просила передать, что ей всё понятно с первого раза.':'Палец молодец. Лифт едет.';wake();

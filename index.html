@@ -945,6 +945,7 @@ title: Nameless Dhamma
       const go=document.querySelector('.day-go');
       const mine=day>=1&&day<=60&&lang==='ru'; // месяц по дням есть только по-русски
       go.hidden=!mine;document.getElementById('temple').classList.toggle('has-day',mine);
+      const next=document.querySelector('.breath-next');if(document.querySelector('#temple.breathed')) next.hidden=mine;
       if(mine){
         const text=did?i18n[lang].dayDone.replace('#',did):i18n[lang].dayGo+' '+day;
         go.textContent=text;

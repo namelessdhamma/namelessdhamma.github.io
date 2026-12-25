@@ -76,11 +76,12 @@
   var word=function(t){return ' '+plain(t).replace(/[^a-zа-я0-9]+/g,' ')+' ';},hitsBox=document.getElementById('map-hits');
   var rows=[].slice.call(list.querySelectorAll('a')).map(function(a){var c=a.cloneNode(true),t=c.querySelector('template');if(t) t.remove();return {a:a,top:word(a.querySelector('b').textContent),about:word(a.dataset.about||''),find:word((a.dataset.find||'').slice(0,90)),t:' '+plain(c.textContent+' '+(a.dataset.about||'')+' '+(a.dataset.find||'')).replace(/больш\S*/g,'').replace(/[^a-zа-я0-9]+/g,' ')+' '};});
   // Запросы, на которые отвечают не статьёй, а телефоном помощи.
-  var SOS=/ (суиц|самоуб|самоповр|депресс|селфхарм|повеси|сдохнуть|сдохну |умереть|покончить|покончу|бьет |бьют |изби[лтв]|побо[ий]|удари[лт]|насили|изнасил|домогат|мне угрожа)|не хо(чу|чется) (больше )?жить|жить (больше )?не (хо|могу)|не могу (больше )?жить|(незачем|зачем|смысла) жить|(уб(ить|ью|ивать)|реж[уе]т?|порезать|порежу|навредить) себ[яе]|себя (убить|убью|режу|порезать)/,later=0;
+  var SOS=/ (суиц|самоуб|самоповр|депресс|селфхарм|повеси|сдохнуть|сдохну |умереть|покончить|покончу|бьет |бьют |изби[лтв]|побо[ий]|удари[лт]|насил|изнасил|suicid|домогат|мне угрожа)|не хо(чу|чется) (больше )?жить|жить (больше )?не (хо|могу)|не могу (больше )?жить|(незачем|зачем|смысла) жить|(уб(ить|ью|ивать)|реж[уе]т?|порезать|порежу|навредить) себ[яе]|себя (убить|убью|режу|порезать)/,later=0;
+  function danger(q){return SOS.test(q)||/ (навред|убить|убью|убивать|реж|реза|порез|порежу)/.test(q)&&/ (себ|вен)/.test(q)||/ жить /.test(q)&&/ (надоело|незачем|устал|не хо)/.test(q);}
   function find(){
     var q=plain(box.value).trim(),w=q.split(/[^a-zа-я0-9]+/).filter(Boolean),s=w.filter(function(x){return !skip.test(x);});
     s=(s.length?s:w).map(function(x){var y=x.replace(/(ся|сь)$/,'').replace(/[аеиоуыэюяьйм]{1,3}$/,'');return ' '+(x.length<3?x+' ':y.length>3?y:x);});
-    var good=function(all){return rows.filter(function(r){var n=s.filter(function(x){return r.t.indexOf(x)>=0;}).length;return all?n===s.length:n;});};
+    var good=function(all){return !s.length&&q?[]:rows.filter(function(r){var n=s.filter(function(x){return r.t.indexOf(x)>=0;}).length;return all?n===s.length:n;});};
     var hits=good(true);if(!hits.length){s=s.map(function(x){return x.replace(/ $/,'');});hits=good(false);}
     // Ответы одним списком: сначала те, где слово стоит в заголовке или в теме статьи.
     var score=function(r){return s.reduce(function(n,x){return n+(r.about.indexOf(x)>=0?5:0)+(r.top.indexOf(x)>=0?4:0)+(r.find.indexOf(x)>=0?2:0)+(r.t.indexOf(x)>=0?1:0);},0);};
@@ -91,7 +92,7 @@
       into.appendChild(a);
     });
     list.querySelectorAll('section').forEach(function(x){x.hidden=x===hitsBox?!q||!hits.length:!!q||x.hasAttribute('data-hits');});sky.hidden=!!q;
-    help.hidden=!SOS.test(word(q));empty.hidden=!!hits.length||!help.hidden;
+    help.hidden=!danger(word(q));empty.hidden=!!hits.length||!help.hidden;
     document.getElementById('map-count').textContent=q&&hits.length?'Нашлось: '+into.children.length:'';
     clearTimeout(later);later=setTimeout(function(){history.replaceState(null,'',q?'?q='+encodeURIComponent(box.value):location.pathname);},400);
   }

@@ -15,7 +15,8 @@
   }
   days.forEach(function(d,i){d.querySelector('button').addEventListener('click',function(){
     n=i<n?i:i+1;ND.write(KEY,n);draw();
-    var next=days[Math.min(n,days.length-1)].querySelector('summary');next.focus({preventScroll:true});
+    var next=days[Math.min(n,days.length-1)].querySelector('summary');next.focus();
   });});
   draw();
+  if(n<days.length) done.hidden=true; // «лучше завтра» — только сразу после отметки
 })();

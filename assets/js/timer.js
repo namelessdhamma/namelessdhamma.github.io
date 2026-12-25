@@ -122,7 +122,8 @@
   $('t-again').addEventListener('click',function(){hush();if(month) month.hidden=true;show('setup');});
   $('t-stop').addEventListener('click',function(){stop();hush();if(Date.now()<startedAt) show('setup');else{
     end(Math.max(0,Math.floor((Date.now()-came)/60000)));
-    if(month&&sitDay()){month.textContent='Закончил раньше, бывает. День не отмечен, он подождёт.';month.hidden=false;}
+    var was=ND.read('nd.done',null);
+    if(month&&sitDay()&&!(was&&was.on===ND.today())){month.textContent='Закончил раньше, бывает. День не отмечен, он подождёт.';month.hidden=false;}
   }});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
