@@ -1,0 +1,43 @@
+---
+title: "Путь практики"
+description: "Пошаговая инструкция по медитации на месяц по Сатипаттхана-сутте: как сидеть, тело, чувства, ум, дхаммы, что делать, когда мешает, и план на четыре недели."
+permalink: /path/
+---
+<div class="page">
+  <header class="page-head">
+    <p class="eyebrow">Месяц, девять шагов</p>
+    <h1 class="page-title">Путь практики</h1>
+    <p class="lead">Читай по порядку. Прочитал шаг — посиди, потом следующий.</p>
+    <hr class="glow-line">
+  </header>
+
+  <ol class="steps">
+    {%- for s in site.data.path %}
+    <li>
+      {%- if s.url %}
+      <a class="step" href="{{ s.url | relative_url }}"><span class="step-n" aria-hidden="true">{{ s.n }}</span><span><b>{{ s.title }}</b><small>{{ s.text }}</small></span></a>
+      {%- else %}
+      <div class="step soon"><span class="step-n" aria-hidden="true">{{ s.n }}</span><span><b>{{ s.title }}</b><small>{{ s.text }} Скоро.</small></span></div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <section class="shelf" id="deeper">
+    <h2>Глубже</h2>
+    <ul>
+      <li><a href="{{ '/articles/' | relative_url }}">Абхидхамма простыми словами</a><span>Как устроен один миг ума.</span></li>
+      <li><a href="{{ '/glossary/' | relative_url }}">Глоссарий</a><span>52 спутника ума на пали и по-русски.</span></li>
+    </ul>
+  </section>
+
+  <section class="shelf" id="library">
+    <h2>Библиотека</h2>
+    <ul>
+      <li><b>Махаси Саядо, «Practical Vipassanā Exercises»</b><span>Как отмечать всё, что происходит, начиная с живота.</span></li>
+      <li><b>Ньянапоника Тхера, «Тренировка ума посредством внимательности»</b><span>Зачем уму просто смотреть и что из этого выходит.</span></li>
+      <li><b>Бхиккху Аналайо, «Сатипаттхана. Прямой путь к реализации»</b><span>Сутта строка за строкой, для тех, кто любит подробно.</span></li>
+      <li><b>Аджан Брахм, «Mindfulness, Bliss, and Beyond»</b><span>О дыхании и покое, с шутками.</span></li>
+    </ul>
+  </section>
+</div>

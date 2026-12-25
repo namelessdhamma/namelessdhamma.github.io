@@ -1,0 +1,11 @@
+{%- comment -%} Соседние написанные шаги пути. {%- endcomment -%}
+{%- assign ready = site.data.path | where_exp: "s", "s.url" -%}
+{%- for s in ready -%}
+  {%- if s.n < page.step %}{% assign prev = s %}{% endif -%}
+  {%- if s.n > page.step and next_step == nil %}{% assign next_step = s %}{% endif -%}
+{%- endfor -%}
+<nav class="step-nav" aria-label="Шаги пути">
+  {%- if prev %}<a href="{{ prev.url | relative_url }}" rel="prev"><small>← Шаг {{ prev.n }}</small>{{ prev.title }}</a>{% endif -%}
+  {%- if next_step %}<a class="fwd" href="{{ next_step.url | relative_url }}" rel="next"><small>Шаг {{ next_step.n }} →</small>{{ next_step.title }}</a>
+  {%- else %}<a class="fwd" href="{{ '/path/' | relative_url }}"><small>Весь путь →</small>Девять шагов</a>{% endif -%}
+</nav>
