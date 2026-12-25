@@ -272,6 +272,10 @@ main:focus{outline:none}
 .day dt{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.45)}
 .day dd{margin:4px 0 22px;font-size:1.2rem;line-height:1.6}
 .day-nav{display:flex;justify-content:space-between}
+.remind{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.remind h2{margin:0 0 12px;font-weight:400}
+.remind p{color:var(--muted);line-height:1.6}
+.remind .btn{padding-inline:18px}
 .now details{border-bottom:1px solid rgba(255,255,255,.1)}
 .now summary{cursor:pointer;list-style:none;padding:18px 4px;font-size:1.3rem;color:rgba(255,255,255,.8)}
 .now summary::-webkit-details-marker{display:none}

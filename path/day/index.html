@@ -26,4 +26,10 @@ scripts: [/assets/js/store.js, /assets/js/day.js]
   {%- endfor %}
   <p class="btn-row"><a class="btn" href="{{ '/timer/' | relative_url }}">Сесть</a><a class="btn" href="{{ '/notes/' | relative_url }}">Записать</a></p>
   <p class="day-nav" id="day-nav" hidden><button type="button" class="quiet" id="day-prev">← Назад</button><button type="button" class="quiet" id="day-next">Следующий день →</button></p>
+  <section class="remind">
+    <h2>Чтобы не забыть</h2>
+    <p>Выбери время, и календарь в телефоне будет звать тебя каждый день. Станет привычкой — удалишь.</p>
+    <p class="btn-row">{% assign hours = "7,8,21,22" | split: "," %}{% for h in hours %}<a class="btn" href="/path/day/{{ h }}.ics" aria-label="Добавить в календарь: каждый день в {{ h }}:00">{{ h }}:00</a>{% endfor %}</p>
+    <p class="hint">Нажал, открылся календарь, согласился. Нужно другое время — поменяй уже там.</p>
+  </section>
 </div>

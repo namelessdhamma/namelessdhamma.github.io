@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nameless Dhamma//Day by day//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sit-7@namelessdhamma.org
+DTSTAMP:20261225T000000Z
+DTSTART:20261226T070000
+DTEND:20261226T071500
+RRULE:FREQ=DAILY
+SUMMARY:Сесть на десять минут
+DESCRIPTION:Что сегодня по плану: https://namelessdhamma
+ .org/path/day/\nНет десяти минут — сядь на три 
+ вдоха.
+URL:https://namelessdhamma.org/path/day/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Сесть на десять минут
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
