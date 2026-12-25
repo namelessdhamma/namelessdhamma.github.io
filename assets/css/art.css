@@ -224,11 +224,6 @@
 .duo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .duo-row a{display:grid;gap:8px;align-content:start;padding:20px 18px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:border-color .3s,background .3s}
 .duo-row a:hover,.duo-row a:focus-visible{border-color:rgba(255,197,138,.6);background:rgba(255,197,138,.05)}
-.duo-row small{font-size:.85rem;letter-spacing:.08em;color:#ffc58a}
 .duo-row b{font-weight:400;font-size:1.25rem}
 .duo-row span{color:rgba(255,255,255,.72);line-height:1.5}
-.duo .duo-note{margin:18px auto 0;font-size:.95rem}
 #telegram{scroll-margin-top:90px}
-.kick{transform-origin:214px 116px;animation:kick 5s ease-in-out infinite}
-@keyframes kick{0%,55%,100%{transform:rotate(100deg) scale(.61)}66%,82%{transform:none}}
-@media (prefers-reduced-motion:reduce){.kick{animation:none}}

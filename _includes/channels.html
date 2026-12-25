@@ -1,11 +1,10 @@
-{%- comment -%} Два канала в Telegram. На главной подписи переводятся по data-text. {%- endcomment -%}
+{%- comment -%} Два канала в Telegram, оба ничьи. На главной подписи переводятся по data-text. {%- endcomment -%}
 {%- assign c = site.data.contacts -%}
 <div class="duo">
   {% include art.html slug="channels" %}
-  <p data-text="duoText">В Telegram у нас два канала. Из-за подписчиков решили не драться: у бати канал про боевые искусства.</p>
+  <p data-text="duoText">Пишут про одно: ум и медитацию. Подпишись на любой, второй не обидится. Там некому.</p>
   <div class="duo-row">
-    <a href="{{ c.channel }}" target="_blank" rel="noopener"><small data-text="duoMine">Мой</small><b>Безымянный отшельник</b><span data-text="duoMineText">Ум, медитация и рассказы. Остановись.</span></a>
-    <a href="{{ c.channel_dad }}" target="_blank" rel="noopener"><small data-text="duoDad">Батин</small><b>Кулак мысли</b><span data-text="duoDadText">Медитация и боевые искусства. Остановись, но стойку держи.</span></a>
+    <a href="{{ c.channel }}" target="_blank" rel="noopener"><b>Безымянный отшельник</b><span data-text="duoOne">Ум, медитация, рассказы.</span></a>
+    <a href="{{ c.channel_2 }}" target="_blank" rel="noopener"><b>Кулак мысли</b><span data-text="duoTwo">Медитация, рассказы, ум. Порядок слов другой.</span></a>
   </div>
-  <p class="duo-note" data-text="duoNote">Можно на оба. В семье не обидятся.</p>
 </div>
