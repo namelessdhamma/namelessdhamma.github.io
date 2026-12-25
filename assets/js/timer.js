@@ -5,6 +5,7 @@
   var $=function(id){return document.getElementById(id);};
   var minutes=ND.read('nd.minutes',10), endAt=0, startedAt=0, tick=null, lock=null, ctx=null, bells=[], bellAt=0, query=new URLSearchParams(location.search);
   if(!(minutes>=1&&minutes<=180)) minutes=10;
+  var own=$('t-own'),mid=$('t-half'); // на /kolokol/ выбора нет: десять минут для всех
 
   function show(name){
     ['setup','run','done'].forEach(function(s){$('t-'+s).hidden=s!==name;});
@@ -13,7 +14,7 @@
   function choose(m){
     minutes=m;
     root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.min)===m));});
-    $('t-own').value=m;
+    if(own) own.value=m;
   }
 
   // Колокол: несколько тонов, которые медленно гаснут.
@@ -39,8 +40,8 @@
     ctx.resume();
     hush();
     var now=Date.now(),half=(startedAt+endAt)/2;
-    if(first) ring(ctx.currentTime+.05);
-    if($('t-half').checked&&half>now) ring(ctx.currentTime+(half-now)/1000);
+    if(startedAt>now) ring(ctx.currentTime+(startedAt-now)/1000);else if(first) ring(ctx.currentTime+.05);
+    if(mid&&mid.checked&&half>now) ring(ctx.currentTime+(half-now)/1000);
     bellAt=ctx.currentTime+(endAt-now)/1000;
     ring(bellAt);
   }
@@ -55,18 +56,22 @@
   function stop(){ND.write('nd.sit',null);clearInterval(tick);tick=null;if(lock) lock.release();}
 
   function draw(){
-    var left=endAt-Date.now();
+    var left=endAt-Date.now(),wait=startedAt-Date.now();
     if(left<=0){finish();return;}
-    var s=Math.ceil(left/1000);
-    $('t-left').textContent=s>60?Math.ceil(s/60)+$('t-left').dataset.m:s+$('t-left').dataset.s;
+    var s=Math.ceil((wait>0?wait:left)/1000);
+    $('t-left').textContent=(wait>0?'Колокол через ':'')+(s>60?Math.ceil(s/60)+$('t-left').dataset.m:s+$('t-left').dataset.s);
   }
   function start(){
-    choose(Math.min(180,Math.max(1,Math.round(Number($('t-own').value))||10)));
+    choose(Math.min(180,Math.max(1,Math.round(Number(own.value))||10)));
     ND.write('nd.minutes',minutes);
-    startedAt=Date.now();endAt=startedAt+minutes*60000;
-    ND.write('nd.sit',{from:startedAt,to:endAt,half:$('t-half').checked,day:sitDay()});
-    sound(true);run();
+    ND.sit(Date.now(),minutes);
   }
+  // Общий колокол начинает сидение в свой час: from может быть и впереди, и уже позади.
+  ND.sit=function(from,min){
+    minutes=min;startedAt=from;endAt=from+min*60000;
+    ND.write('nd.sit',{from:startedAt,to:endAt,half:!!(mid&&mid.checked),day:sitDay()});
+    sound(true);run();
+  };
   function run(){clearInterval(tick);tick=setInterval(draw,500);awake();show('run');draw();}
   // Страницу перезагрузили посреди сидения — продолжаем. Звук браузер разрешит только после касания.
   function resume(){
@@ -74,7 +79,7 @@
     if(!s||!(s.to>s.from)||Date.now()-s.to>36e5) return;
     // Срок вышел, пока страницы не было: досидел ли человек, мы не знаем, и день не отмечаем.
     if(Date.now()>s.to) ND.write('nd.sit',Object.assign(s,{late:true}));
-    startedAt=s.from;endAt=s.to;choose(Math.round((s.to-s.from)/60000));$('t-half').checked=!!s.half;
+    startedAt=s.from;endAt=s.to;choose(Math.round((s.to-s.from)/60000));if(mid) mid.checked=!!s.half;
     run();
     document.addEventListener('pointerdown',function(){if(tick&&!ctx) sound(false);},{once:true});
   }
@@ -110,14 +115,14 @@
   }
 
   root.querySelectorAll('[data-min]').forEach(function(b){b.addEventListener('click',function(){choose(Number(b.dataset.min));});});
-  $('t-start').addEventListener('click',start);
+  if(own) $('t-start').addEventListener('click',start);
   $('t-again').addEventListener('click',function(){hush();if(month) month.hidden=true;show('setup');});
-  $('t-stop').addEventListener('click',function(){stop();hush();end(Math.floor((Date.now()-startedAt)/60000));});
+  $('t-stop').addEventListener('click',function(){stop();hush();var sat=Math.floor((Date.now()-startedAt)/60000);if(sat<0) show('setup');else end(sat);});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&tick){draw();if(tick){awake();if(ctx) sound(false);}}});
 
   var next=ND.intention();
-  if(next&&month){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
-  $('t-own').addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===$('t-own').value));});});
+  if(next&&$('t-intent')){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
+  if(own) own.addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===own.value));});});
   // «День за днём» присылает сюда минуты этого дня: /timer/?min=5
   var ask=Number(query.get('min'));
   choose(ask>=1&&ask<=180?Math.round(ask):minutes);

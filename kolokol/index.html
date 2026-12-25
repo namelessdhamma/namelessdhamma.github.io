@@ -1,0 +1,33 @@
+---
+title: "Общий колокол"
+description: "Медитация вместе, но каждый у себя: два раза в день, в 8:00 и 21:00 по Москве, на этой странице звонит колокол и начинаются десять минут тишины."
+permalink: /kolokol/
+image: /assets/og/kolokol.jpg
+scripts: [/assets/js/store.js, /assets/js/timer.js, /assets/js/bell.js]
+---
+<div class="page tool" id="timer">
+  <section id="t-setup">
+    <header class="page-head">
+      <p class="eyebrow">Вместе, но каждый у себя</p>
+      <h1 class="page-title">Общий колокол</h1>
+      <p class="lead">Два раза в день, в 8:00 и 21:00 по Москве. Десять минут тишины.</p>
+    </header>
+    {% include art.html slug="kolokol" %}
+    <p class="done-day" id="bell-when" role="status"></p>
+    <p class="btn-row"><button type="button" class="btn big" id="bell-go" hidden></button></p>
+    <p class="hint" id="bell-far" hidden>Ждать не хочется? <a href="/timer/">Сядь сейчас</a>, без колокола на всех.</p>
+    <noscript><p class="hint">Колоколу нужен JavaScript. Но в 21:00 можно сесть и просто так.</p></noscript>
+    <div class="prose">
+      <h2>Как это работает</h2>
+      <p>Открой страницу за несколько минут и нажми кнопку. Колокол ударит в одно и то же мгновение у всех, кто пришёл. Через десять минут ударит ещё раз.</p>
+      <p>Ни камеры, ни чата, ни переклички. Кто ещё сидит, мы не знаем, счётчика тут нет. Может, трое, может, триста, а может, сегодня ты один на дежурстве.</p>
+      <p>Опоздал? Подсаживайся. Никто не обернётся.</p>
+      <h2>Чтобы не забыть</h2>
+      <p>Календарь позовёт за пять минут, каждый день. Время переведёт в твоё.</p>
+      <p class="btn-row"><a class="btn" href="/kolokol/8.ics">8:00 по Москве</a><a class="btn" href="/kolokol/21.ics">21:00 по Москве</a></p>
+      <p>А если сидеть с кем-то знакомым, это уже почти кружок. Вот <a href="/together/">как его собрать</a>.</p>
+    </div>
+  </section>
+
+  {% include sit.html %}
+</div>
