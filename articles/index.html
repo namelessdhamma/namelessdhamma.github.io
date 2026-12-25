@@ -2,6 +2,7 @@
 title: "Статьи"
 description: "Статьи Nameless Dhamma: Тхеравада и Абхидхамма простым языком. Что такое ум, откуда берутся радость и злость и как это видеть в своей жизни."
 permalink: /articles/
+layout: default
 ---
 <div class="page">
   <header class="page-head">
@@ -10,21 +11,24 @@ permalink: /articles/
     <p class="lead">Одна идея, один образ, одна проверка на себе.</p>
     <hr class="glow-line">
   </header>
-  <div class="cards">
-    {%- assign items = site.pages | where_exp: "p", "p.url contains '/articles/'" | where_exp: "p", "p.url != '/articles/'" | sort: "date" | reverse -%}
-    {%- for p in items %}
-    <a class="card" href="{{ p.url | relative_url }}">
-      {%- if p.thumb %}<span class="card-media"><img src="{{ p.thumb | relative_url }}" alt="" loading="lazy" width="900" height="900"></span>{% endif %}
-      <span class="kicker">{{ p.eyebrow }}</span>
-      <h2>{{ p.title }}</h2>
-      <p>{{ p.subtitle }}</p>
-      <span class="more">Читать · {{ p.read_minutes }} мин</span>
+  {%- assign first = site.pages | where: "url", "/articles/citta/" | first %}
+  <div class="cards one">
+    <a class="card" href="{{ first.url | relative_url }}">
+      <span class="card-media"><img src="{{ first.thumb | relative_url }}" alt="" width="900" height="900"></span>
+      <span class="kicker">Начни отсюда</span>
+      <h2>{{ first.title }}</h2>
+      <p>{{ first.subtitle }}</p>
+      <span class="more">Читать · {{ first.read_minutes }} мин</span>
     </a>
-    {%- endfor %}
-    <div class="card" aria-label="Скоро">
-      <span class="kicker">Скоро</span>
-      <h2>Свита: кто приезжает вместе с умом</h2>
-      <p>Внимание, чувство, восприятие и ещё четыре спутника, которые не пропускают ни одного мгновения.</p>
-    </div>
   </div>
+  {%- for g in site.data.articles %}
+  <section class="shelf">
+    <h2>{{ g.title }}</h2>
+    <ul>
+      {%- for a in g.items %}{% if a.url != first.url %}
+      <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a><span>{{ a.note }}</span></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
 </div>

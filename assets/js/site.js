@@ -19,3 +19,5 @@
     });
   });
 })();
+// Чтобы таймер, дневник и прочитанные статьи открывались без интернета.
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(e){console.warn('Без офлайна:',e);});

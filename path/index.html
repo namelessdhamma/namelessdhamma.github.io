@@ -10,6 +10,7 @@ permalink: /path/
     <p class="lead">Короткие статьи, по две минуты каждая. Прочитал одну — попробовал, потом следующая.</p>
     <hr class="glow-line">
   </header>
+  <p class="btn-row"><a class="btn" href="{{ '/path/day/' | relative_url }}">Идти по дням</a><a class="btn" href="{{ '/timer/' | relative_url }}">Сесть сейчас</a><a class="btn" href="{{ '/now/' | relative_url }}">Что-то мешает</a></p>
 
   <ol class="steps">
     {%- for s in site.data.path %}
@@ -23,8 +24,8 @@ permalink: /path/
   <section class="shelf" id="deeper">
     <h2>Глубже</h2>
     <ul>
-      <li><a href="{{ '/articles/' | relative_url }}">Абхидхамма простыми словами</a><span>Как устроен один миг ума.</span></li>
-      <li><a href="{{ '/glossary/' | relative_url }}">Глоссарий</a><span>52 спутника ума на пали и по-русски.</span></li>
+      <li><a href="{{ '/articles/' | relative_url }}">Абхидхамма простыми словами</a><span>Кто ездит в свите ума и что успевает случиться за один взгляд.</span></li>
+      <li><a href="{{ '/glossary/' | relative_url }}">Глоссарий</a><span>Слова практики и 52 спутника ума.</span></li>
     </ul>
   </section>
 

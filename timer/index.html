@@ -1,0 +1,47 @@
+---
+title: "Сесть: таймер для медитации"
+description: "Простой таймер для медитации с колоколом. Без регистрации, рекламы и подсчёта очков. Выбери минуты и садись."
+permalink: /timer/
+scripts: [/assets/js/store.js, /assets/js/timer.js]
+---
+<div class="page tool" id="timer">
+  <section id="t-setup">
+    <header class="page-head">
+      <h1 class="page-title">Сесть</h1>
+      <p class="lead">Выбери минуты. Остальное сделает дыхание.</p>
+    </header>
+    <p class="intent" id="t-intent" hidden>В прошлый раз ты хотел посмотреть: <b id="t-intent-text"></b></p>
+    <div class="chips" role="group" aria-label="Сколько минут">
+      <button type="button" data-min="5">5</button>
+      <button type="button" data-min="10">10</button>
+      <button type="button" data-min="15">15</button>
+      <button type="button" data-min="20">20</button>
+      <button type="button" data-min="30">30</button>
+      <label class="own">или <input id="t-own" type="number" inputmode="numeric" min="1" max="180" value="10" aria-label="Своё число минут"> мин</label>
+    </div>
+    <p class="check"><label><input type="checkbox" id="t-half"> колокол и в середине</label></p>
+    <p class="btn-row"><button type="button" class="btn big" id="t-start">Начать</button></p>
+    <p class="hint">Экран не гаси: если телефон уснёт, колокол может проспать вместе с ним. Звук включи.</p>
+    <p class="hint">Первый раз? <a href="{{ '/path/ten-minutes/' | relative_url }}">Что делать эти десять минут</a>.</p>
+    <noscript><p class="hint">Таймеру нужен JavaScript. Подойдёт и кухонный.</p></noscript>
+  </section>
+
+  <section id="t-run" hidden>
+    <div class="breath" aria-hidden="true"></div>
+    <p class="left" id="t-left" role="timer"></p>
+    <p class="btn-row"><button type="button" class="quiet" id="t-stop">Закончить раньше</button></p>
+  </section>
+
+  <section id="t-done" hidden>
+    <header class="page-head">
+      <h1 class="page-title" id="t-done-title" tabindex="-1">Всё</h1>
+      <p class="lead">Не вскакивай. Ещё три вдоха.</p>
+    </header>
+    <p class="btn-row">
+      <a class="btn" id="t-note" data-href="{{ '/notes/' | relative_url }}" href="{{ '/notes/' | relative_url }}">Записать, что заметил</a>
+      <button type="button" class="btn" id="t-again">Ещё раз</button>
+      <a class="btn" href="{{ '/path/day/' | relative_url }}">Мой день пути</a>
+    </p>
+    <p class="hint">Или просто закрой страницу и иди жить. Это тоже хороший вариант.</p>
+  </section>
+</div>

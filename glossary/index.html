@@ -1,6 +1,6 @@
 ---
-title: "Глоссарий: читта и 52 спутника ума"
-description: "Словарь Абхидхаммы простым языком: читта, четасики и все 52 спутника ума на пали и по-русски — от внимания и чувства до жадности, доброты и мудрости."
+title: "Глоссарий: слова практики и 52 спутника ума"
+description: "Словарь буддийской практики простым языком: сати, випассана, дуккха, камма, ниббана и все 52 спутника ума на пали и по-русски."
 permalink: /glossary/
 scripts: [/assets/js/glossary.js]
 ---
@@ -10,7 +10,7 @@ scripts: [/assets/js/glossary.js]
   <header class="page-head">
     <p class="eyebrow">Словарь</p>
     <h1 class="page-title">Глоссарий</h1>
-    <p class="lead">Если читта — царь, то здесь вся его свита: 52 спутника, которые решают, каким выйдет каждый миг. Слова на пали, перевод по-русски.</p>
+    <p class="lead">Слова практики и вся свита царя-читты. На пали и по-человечески.</p>
     <hr class="glow-line">
   </header>
 
@@ -29,12 +29,23 @@ scripts: [/assets/js/glossary.js]
   <div class="filter">
     <label for="term-filter" class="sr-only">Найти слово</label>
     <input id="term-filter" type="search" placeholder="Найти: внимание, lobha, зависть…" autocomplete="off">
-    <p class="filter-empty" id="filter-empty" hidden>Такого спутника нет. Может, он в другой свите?</p>
+    <p class="filter-empty" id="filter-empty" hidden>Такого слова нет. Может, оно ещё в пути?</p>
   </div>
 
-  <nav class="toc" aria-label="Группы спутников">
+  <nav class="toc" aria-label="Группы слов">
+    <a href="#praktika">Слова практики</a>
     {%- for g in site.data.cetasikas %}<a href="#{{ g.key }}">{{ g.title }}</a>{% endfor %}
   </nav>
+
+  <section class="term-group" id="praktika" aria-labelledby="praktika-title">
+    <h2 id="praktika-title">Слова практики</h2>
+    <p>Учить не надо. Заглядывай, когда встретишь.</p>
+    <dl class="terms">
+      {%- for t in site.data.practice_terms %}
+      <div class="term" id="{{ t.id }}"><dt>{{ t.ru }} <span class="pali" lang="pi">{{ t.pali }}</span></dt><dd>{{ t.desc }} <a href="{{ t.url | relative_url }}">Подробнее</a></dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
 
   {%- for g in site.data.cetasikas %}
   <section class="term-group" id="{{ g.key }}" aria-labelledby="{{ g.key }}-title">

@@ -1,0 +1,21 @@
+---
+title: "Что сейчас?"
+description: "Злюсь, тревожно, не могу уснуть, обидно, скучно: что сделать прямо сейчас, за минуту. Короткие подсказки по практике внимательности."
+permalink: /now/
+---
+<div class="page tool">
+  <header class="page-head">
+    <h1 class="page-title">Что сейчас?</h1>
+    <p class="lead">Найди своё и сделай три вещи. Займёт минуту.</p>
+  </header>
+  <div class="now">
+    {%- for n in site.data.now %}
+    <details id="{{ n.id }}" name="now">
+      <summary>{{ n.q }}</summary>
+      <ol>{% for d in n.do %}<li>{{ d }}</li>{% endfor %}</ol>
+      <p><a href="{{ n.url | relative_url }}">{{ n.more }} →</a></p>
+    </details>
+    {%- endfor %}
+  </div>
+  <p class="help">Если совсем плохо, если думаешь о том, чтобы навредить себе, это не для сайта и не для подушки. Позвони близкому человеку прямо сейчас или в экстренную службу: во многих странах это 112.</p>
+</div>

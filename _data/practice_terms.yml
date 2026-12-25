@@ -1,0 +1,22 @@
+# Слова практики для глоссария. url — где об этом подробно.
+- { id: "satipatthana", ru: "Сатипаттхана", pali: "Satipaṭṭhāna", desc: "Четыре места, где держат внимание: тело, чувства, ум и то, как всё устроено.", url: "/articles/satipatthana/" }
+- { id: "sampajanna", ru: "Сампаджання", pali: "Sampajañña", desc: "Ясное понимание: знать, что делаешь и зачем. Полезно у холодильника.", url: "/path/why/" }
+- { id: "vipassana", ru: "Випассана", pali: "Vipassanā", desc: "Ясное видение: замечать, как всё появляется, меняется и уходит.", url: "/path/" }
+- { id: "samadhi", ru: "Самадхи", pali: "Samādhi", desc: "Собранность. Ум лежит на одном месте и не просится на улицу.", url: "/path/gas-brake/" }
+- { id: "anapana", ru: "Анапанасати", pali: "Ānāpānasati", desc: "Внимание к вдоху и выдоху.", url: "/path/breath/" }
+- { id: "nivarana", ru: "Ниварана", pali: "Nīvaraṇa", desc: "Пять помех: желание, злость, сонливость, беспокойство, сомнение.", url: "/path/guests/" }
+- { id: "ayatana", ru: "Аятана", pali: "Āyatana", desc: "Двери, через которые входит мир: глаз, ухо, нос, язык, тело, ум. И то, что в них входит.", url: "/path/doors/" }
+- { id: "khandha", ru: "Кхандха", pali: "Khandha", desc: "Пять куч, из которых собрано любое переживание: форма, чувство, узнавание, порывы, сознание.", url: "/path/cup/" }
+- { id: "bojjhanga", ru: "Боджджханга", pali: "Bojjhaṅga", desc: "Семь факторов пробуждения: то, что будит ум и держит его ровно.", url: "/path/gas-brake/" }
+- { id: "dukkha", ru: "Дуккха", pali: "Dukkha", desc: "От острой боли до тихого «что-то не так» посреди отпуска.", url: "/path/doctor/" }
+- { id: "tanha", ru: "Танха", pali: "Taṇhā", desc: "Жажда: «дай», «пусть так будет всегда», «уберите».", url: "/path/bait/" }
+- { id: "upadana", ru: "Упадана", pali: "Upādāna", desc: "Цепляние. Жажда, которая уже схватила и не отдаёт.", url: "/articles/poezd/" }
+- { id: "paticca", ru: "Патичча-самуппада", pali: "Paṭicca-samuppāda", desc: "Одно возникает от другого, и поезд едет без машиниста.", url: "/articles/poezd/" }
+- { id: "anicca", ru: "Аничча", pali: "Anicca", desc: "Непостоянство. Всё, что собралось, разбирается.", url: "/articles/chashka/" }
+- { id: "anatta", ru: "Анатта", pali: "Anattā", desc: "Не-я. Живёт по своим причинам и не слушается.", url: "/articles/chashka/" }
+- { id: "kamma", ru: "Камма", pali: "Kamma", desc: "Намерение, с которым делаешь. На санскрите «карма».", url: "/articles/kamma/" }
+- { id: "metta", ru: "Метта", pali: "Mettā", desc: "Доброжелательность. Так смотрят на спящего кота.", url: "/articles/metta/" }
+- { id: "sila", ru: "Сила", pali: "Sīla", desc: "Нравственность: пять обещаний, с которыми легче сидеть. Ударение на первый слог.", url: "/articles/pyat/" }
+- { id: "dana", ru: "Дана", pali: "Dāna", desc: "Дар без ценника. Столько, сколько сам считаешь правильным.", url: "/about/" }
+- { id: "kalyanamitta", ru: "Кальянамитта", pali: "Kalyāṇamitta", desc: "Хороший друг на пути. Не гуру: напоминает, зачем сел, и не мешает смотреть самому.", url: "/together/" }
+- { id: "nibbana", ru: "Ниббана", pali: "Nibbāna", desc: "Угасание жажды. Не место и не картинка. На санскрите «нирвана».", url: "/articles/nibbana/" }

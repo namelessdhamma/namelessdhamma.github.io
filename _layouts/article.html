@@ -28,7 +28,8 @@ layout: default
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
   {%- endif %}
 
-  {%- if page.step %}{% include step-nav.html %}{% endif %}
+  {%- if page.step %}{% include step-nav.html groups=site.data.path all_url='/path/' all_title='Весь путь' %}
+  {%- else %}{% include step-nav.html groups=site.data.articles all_url='/path/' all_title='Путь практики' %}{% endif %}
 
   <p class="discuss">Остался вопрос? <a href="{{ page.discuss | default: 'https://t.me/Kickfromvoid' }}" rel="noopener">Обсудить в Telegram</a></p>
 
