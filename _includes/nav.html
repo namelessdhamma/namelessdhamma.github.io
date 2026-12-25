@@ -1,6 +1,9 @@
 {%- capture links -%}
 {%- for item in site.data.nav -%}
-<a href="{{ item.url | relative_url }}"{% if page.url contains item.url or item.url == '/path/' and page.url == '/start/' %} aria-current="page"{% endif %}>{{ item.title }}</a>
+{%- assign here = false -%}
+{%- if page.url contains item.url or item.url == '/path/' and page.url == '/start/' %}{% assign here = true %}{% endif -%}
+{%- if item.url == '/path/' and page.url == '/path/day/' %}{% assign here = false %}{% endif -%}
+<a href="{{ item.url | relative_url }}"{% if item.more %} class="more"{% endif %}{% if here %} aria-current="page"{% endif %}>{{ item.title }}</a>
 {%- endfor -%}
 {%- endcapture -%}
 <a class="skip" href="#main">К содержанию</a>

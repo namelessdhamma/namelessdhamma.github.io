@@ -81,7 +81,7 @@
     var hits=good(true);if(!hits.length){s=s.map(function(x){return x.replace(/ $/,'');});hits=good(false);}
     rows.forEach(function(r){r.a.hidden=hits.indexOf(r)<0;});
     list.querySelectorAll('section').forEach(function(x){x.hidden=!x.querySelector('a:not([hidden])');});
-    any=hits.length;help.hidden=!/суиц|самоуб|не хочу жить|не хочется жить|не могу жить|умереть|покончить|убить себя|селфхарм|порезать себя|бь[её]т|изби|насили|изнасил/.test(q);empty.hidden=!!any||!help.hidden;
+    any=hits.length;help.hidden=!/суиц|депресс|самоуб|не хочу жить|не хочется жить|не могу жить|умереть|покончить|убить себя|селфхарм|порезать себя|бь[её]т|изби|насили|изнасил/.test(q);empty.hidden=!!any||!help.hidden;
   }
   document.getElementById('map-search').hidden=false;
   box.addEventListener('input',find);

@@ -36,7 +36,8 @@ img{max-width:100%;height:auto}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:1.06rem;letter-spacing:.02em;white-space:nowrap}
 .brand img{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);font-family:var(--sans);font-size:.86rem;letter-spacing:.06em}
-.nav a{color:rgba(255,255,255,.58);text-decoration:none;padding:6px 0;transition:color .2s,text-shadow .2s}
+.nav a{color:rgba(255,255,255,.62);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .2s,text-shadow .2s}
+.site-head>.nav .more{display:none}
 .nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.45);outline:none}
 .nav-menu{display:none;position:relative}
 .nav-menu summary{list-style:none;cursor:pointer;font-family:var(--sans);font-size:.86rem;letter-spacing:.08em;color:rgba(255,255,255,.72);
@@ -44,16 +45,16 @@ img{max-width:100%;height:auto}
 .nav-menu summary::-webkit-details-marker{display:none}
 .nav-menu[open] summary{color:#fff;border-color:rgba(255,255,255,.42)}
 .nav-menu .nav{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:0;min-width:210px;padding:8px;
-  border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(0,0,0,.94);box-shadow:0 0 30px rgba(255,255,255,.06)}
+  border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#070707;box-shadow:0 0 30px rgba(255,255,255,.06),0 18px 50px #000}
 .nav-menu .nav a{padding:11px 14px;border-radius:12px}
 .nav-menu .nav a:hover{background:rgba(255,255,255,.05)}
-@media(max-width:1060px){.site-head>.nav{display:none}.nav-menu{display:block}}
+@media(max-width:1160px){.site-head>.nav{display:none}.nav-menu{display:block}}
 
 /* ---------- общие блоки ---------- */
 main{flex:1;width:100%}
 .page{width:var(--wide);margin:0 auto;padding:clamp(36px,7vw,80px) 0 80px}
 .page-head{text-align:center;max-width:760px;margin:0 auto clamp(34px,6vw,60px)}
-.eyebrow{margin:0 0 14px;font-family:var(--sans);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.eyebrow{margin:0 0 14px;font-family:var(--sans);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 h1.page-title{margin:0;font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;letter-spacing:-.02em;text-shadow:0 0 14px rgba(255,255,255,.14)}
 .lead{margin:22px auto 0;max-width:36rem;color:var(--muted);font-size:clamp(1.02rem,2.6vw,1.18rem);line-height:1.65}
 .glow-line{display:block;width:min(44vw,260px);height:1px;margin:26px auto 0;border:0;
@@ -65,7 +66,7 @@ h1.page-title{margin:0;font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-h
   background:radial-gradient(circle at 50% 0,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%,rgba(0,0,0,.45));
   box-shadow:0 0 28px rgba(255,255,255,.04),inset 0 0 24px rgba(255,255,255,.02);transition:.25s ease}
 a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0 0 22px rgba(255,255,255,.13),inset 0 0 22px rgba(255,255,255,.04);transform:translateY(-3px);outline:none}
-.card .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.card .kicker{font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .card h2,.card h3{margin:0;font-weight:400;font-size:1.5rem;line-height:1.15;color:#fff}
 .card p{margin:0;color:var(--muted);line-height:1.6;font-size:1rem}
 .card .more{margin-top:6px;font-family:var(--sans);font-size:.82rem;letter-spacing:.08em;color:rgba(255,255,255,.7)}
@@ -83,7 +84,7 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
 /* ---------- статья ---------- */
 .article{width:var(--read);margin:0 auto;padding:clamp(30px,6vw,70px) 0 40px}
 .article-head{text-align:center;margin-bottom:28px}
-.article-head .meta{margin-top:18px;font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.article-head .meta{margin-top:18px;font-family:var(--sans);font-size:.88rem;letter-spacing:.05em;color:rgba(255,255,255,.55)}
 .prose{font-size:clamp(1.08rem,2.4vw,1.2rem);line-height:1.78;color:var(--text)}
 .prose p{margin:0 0 1.15em}
 .prose h2{margin:2.3em 0 .7em;font-weight:400;font-size:clamp(1.45rem,4vw,1.85rem);line-height:1.2;color:#fff;letter-spacing:.01em;text-shadow:0 0 16px rgba(255,255,255,.12)}
@@ -96,7 +97,7 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
 .prose ul,.prose ol{padding-left:1.2em}
 .prose li{margin:.35em 0}
 .prose hr{border:0;height:1px;margin:2.6em auto;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)}
-.prose .small,.sources{font-family:var(--sans);font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.46)}
+.prose .small,.sources{font-family:var(--sans);font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.55)}
 .sources ul{padding-left:1.1em;margin:.4em 0 0}
 
 /* огонь читты: горит, дышит, меняет цвет */
@@ -116,9 +117,10 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
 
 .try{margin:2.2em 0;padding:22px 24px;border:1px solid rgba(255,255,255,.16);border-radius:22px;
   background:radial-gradient(circle at 0 0,rgba(255,255,255,.07),rgba(255,255,255,.012) 60%);font-size:1.04rem;line-height:1.7}
-.try b{display:block;margin-bottom:6px;font-family:var(--sans);font-weight:500;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.try b{display:block;margin-bottom:6px;font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 
 .next{margin:56px auto 0;text-align:center}
+.next .glow-line{margin-bottom:34px}
 .next h2{margin:0 0 10px;font-weight:400;font-size:1.6rem}
 .next p{margin:0 auto 24px;max-width:30rem;color:var(--muted);line-height:1.6}
 
@@ -132,16 +134,16 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
 .terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .term{padding:14px 18px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(255,255,255,.02);scroll-margin-top:90px}
 .term dt{font-size:1.12rem;color:#fff}
-.term dd{margin:4px 0 0;font-family:var(--sans);font-size:.86rem;color:rgba(255,255,255,.55);line-height:1.5}
+.term dd{margin:4px 0 0;font-family:var(--sans);font-size:.92rem;color:rgba(255,255,255,.62);line-height:1.5}
 .term:target{border-color:rgba(255,255,255,.5);box-shadow:0 0 18px rgba(255,255,255,.15)}
 .key-terms .term dd{font-family:var(--serif);font-size:1rem;color:var(--text)}
 
 /* ---------- подвал ---------- */
 .site-foot{width:var(--wide);margin:0 auto;padding:40px 0 max(32px,env(safe-area-inset-bottom));text-align:center;border-top:1px solid rgba(255,255,255,.07)}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 18px;font-family:var(--sans);font-size:.82rem}
-.foot-links a{color:rgba(255,255,255,.5);text-decoration:none}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 18px;font-family:var(--sans);font-size:.9rem}
+.foot-links a{color:rgba(255,255,255,.6);text-decoration:none}
 .foot-links a:hover{color:#fff}
-.motto-small{margin:0;color:rgba(255,255,255,.24);font-size:.72rem;letter-spacing:.14em}
+.motto-small{margin:0;color:rgba(255,255,255,.4);font-size:.72rem;letter-spacing:.14em}
 
 @keyframes mist{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
 @keyframes halo{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.06);opacity:1}}
@@ -166,8 +168,8 @@ main:focus{outline:none}
 
 .progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;pointer-events:none}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,rgba(255,190,120,.9),#fff);box-shadow:0 0 10px rgba(255,255,255,.6);transform:scaleX(0);transform-origin:0 50%}
-.crumbs{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.4);text-align:center;margin-bottom:22px}
-.crumbs a{color:rgba(255,255,255,.55);text-decoration:none}
+.crumbs{font-family:var(--sans);font-size:.88rem;color:rgba(255,255,255,.5);text-align:center;margin-bottom:22px}
+.crumbs a{color:rgba(255,255,255,.65);text-decoration:none}
 .crumbs a:hover{color:#fff}
 
 .faq{margin:48px 0 0}
@@ -187,8 +189,10 @@ main:focus{outline:none}
 .filter input{width:100%;font:inherit;font-family:var(--sans);font-size:16px;color:#fff;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
 .filter input::placeholder{color:rgba(255,255,255,.38)}
 .filter input:focus{outline:none;border-color:rgba(255,255,255,.5);box-shadow:0 0 16px rgba(255,255,255,.12)}
+.filter:has(button){display:flex;gap:10px}
+.filter:has(button) input{flex:1;min-width:0}
 .filter-empty{text-align:center;color:var(--muted);margin:14px 0 0}
-.term .pali{display:block;margin-top:2px;font-size:.84rem;font-style:italic;color:rgba(255,255,255,.45)}
+.term .pali{display:block;margin-top:2px;font-size:.92rem;font-style:italic;color:rgba(255,255,255,.55)}
 .term dd{color:rgba(255,255,255,.62)}
 .prose ol{padding-left:1.4em}
 .try ol{margin:.4em 0 0}
@@ -262,7 +266,7 @@ main:focus{outline:none}
 #note-list{list-style:none;margin:0;padding:0}
 .note{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.09)}
 .note p{margin:0 0 8px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
-.note-meta{font-family:var(--sans);font-size:.82rem;color:rgba(255,255,255,.45)}
+.note-meta{font-family:var(--sans);font-size:.88rem;color:rgba(255,255,255,.55)}
 .note-next{color:var(--muted)}
 .note-row{display:flex;flex-wrap:wrap;gap:4px 20px}
 .day{margin-bottom:30px}
@@ -272,7 +276,11 @@ main:focus{outline:none}
 .day dt{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.45)}
 .day dd{margin:4px 0 22px;font-size:1.2rem;line-height:1.6}
 .day-nav{display:flex;justify-content:space-between}
-.remind{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.day-done{margin:20px 0 34px;padding:34px 22px;border:1px solid rgba(255,197,138,.35);border-radius:28px;text-align:center}
+.day-done h2{margin:0 0 10px;font-weight:400}
+.day-done h2:focus{outline:none}
+.day-done p{line-height:1.6;color:rgba(255,255,255,.7)}
+.remind{scroll-margin-top:80px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
 .remind h2{margin:0 0 12px;font-weight:400}
 .remind p{color:var(--muted);line-height:1.6}
 .remind .btn{padding-inline:18px}

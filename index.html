@@ -211,9 +211,9 @@ title: Nameless Dhamma
     .motto{
       margin:calc(26px + 1.28rem * 1.2) auto 0;
       color:rgba(255,255,255,.63);
-      font-size:clamp(.72rem,2.5vw,1rem);
+      font-size:clamp(.8rem,3.1vw,1rem);
       line-height:1.6;
-      letter-spacing:.17em;
+      letter-spacing:.15em;
       animation:text-enter 1.3s 1.15s ease-out both;
     }
 
@@ -254,7 +254,7 @@ title: Nameless Dhamma
       position:absolute;
       z-index:-2;
       left:50%;
-      top:38%;
+      top:10px;
       width:100vw;
       height:min(44vw,440px);
       transform:translate(-50%,-50%);
@@ -316,18 +316,6 @@ title: Nameless Dhamma
       z-index:2;
     }
 
-    .social-grid::before{
-      content:"";
-      position:absolute;
-      left:5%;
-      right:5%;
-      top:50%;
-      height:1px;
-      background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 18%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.16) 82%,transparent);
-      box-shadow:0 0 12px rgba(255,255,255,.24),0 0 34px rgba(255,255,255,.10);
-      transform:translateY(-50%);
-      pointer-events:none;
-    }
 
     .social{
       min-width:0;
@@ -361,7 +349,7 @@ title: Nameless Dhamma
     .icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px currentColor)}
     .icon .fill{fill:currentColor;stroke:none}
     .icon .text-dark{fill:rgba(0,0,0,.92);stroke:none;font-family:Arial,Helvetica,sans-serif;font-size:5.2px;font-weight:700;letter-spacing:.22px}
-    .social small{font-size:.76rem;letter-spacing:.03em}
+    .social small{font-size:.88rem;letter-spacing:.03em}
 
     .author-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
     .author-link{
@@ -449,9 +437,9 @@ title: Nameless Dhamma
       filter:drop-shadow(0 0 5px rgba(255,255,255,.35));
     }
     .yoomoney-button b{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.98rem;font-weight:500;letter-spacing:.045em;text-shadow:0 0 10px rgba(255,255,255,.32)}
-    .support-note{margin:0;color:rgba(255,255,255,.42);font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;line-height:1.55}
+    .support-note{margin:0;color:rgba(255,255,255,.58);font-family:ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.55}
     .yoomoney-button iframe{position:absolute;inset:0;width:100%;height:100%;opacity:.001;border:0;z-index:4;cursor:pointer}
-    .support-fallback{color:rgba(255,255,255,.58);font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22)}
+    .support-fallback{color:rgba(255,255,255,.66);font-family:ui-sans-serif,system-ui,sans-serif;font-size:.88rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22)}
     .support-fallback:hover,.support-fallback:focus-visible{color:#fff;border-bottom-color:rgba(255,255,255,.55);outline:none}
 
     .qr-link{color:inherit;text-decoration:none;display:grid;justify-items:center;gap:15px}
@@ -517,7 +505,7 @@ title: Nameless Dhamma
     @media(max-width:680px){
       .links-section{padding:88px 0 105px;gap:52px;grid-template-columns:minmax(0,1fr)}
       .particle-field{inset:0}
-      .links-section::before{height:58vw;opacity:.58;background-size:auto 100%;top:26%}
+      .links-section::before{height:58vw;opacity:.58;background-size:auto 100%}
       .social-grid{
         grid-template-columns:repeat(3,minmax(0,1fr));
         gap:18px 7px;
@@ -525,7 +513,6 @@ title: Nameless Dhamma
       .support-options{grid-template-columns:1fr;width:min(100%,430px)}
       .support-card{min-height:auto;padding:26px 18px}
       .qr-frame{width:min(82vw,300px)}
-      .social-grid::before{left:-4vw;right:-4vw}
       .social .icon{width:52px;height:52px}
       .icon svg{width:24px;height:24px}
       .social small{display:none}
@@ -562,10 +549,12 @@ title: Nameless Dhamma
     .nav-menu summary{list-style:none;cursor:pointer;color:rgba(255,255,255,.62);font-size:.9rem;padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.5)}
     .nav-menu summary::-webkit-details-marker{display:none}
     .nav-menu[open] summary{color:#fff;border-color:rgba(255,255,255,.42)}
-    .nav-menu .menu-list{display:grid;margin-top:8px;min-width:200px;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(0,0,0,.94);box-shadow:0 0 30px rgba(255,255,255,.06)}
+    .nav-menu .menu-list{display:grid;margin-top:8px;min-width:200px;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#070707;box-shadow:0 0 30px rgba(255,255,255,.06)}
     .nav-menu .menu-list a{color:rgba(255,255,255,.72);text-decoration:none;padding:11px 14px;border-radius:12px}
     .nav-menu .menu-list a:hover{color:#fff;background:rgba(255,255,255,.05)}
-    @media(max-width:900px){.site-nav{display:none}.nav-menu{display:block}}
+    @media(max-width:1060px){.site-nav{display:none}.nav-menu{display:block}}
+    .top-shade{position:fixed;inset:0 0 auto;height:calc(74px + env(safe-area-inset-top));z-index:49;pointer-events:none;background:linear-gradient(#000 45%,transparent);opacity:0;transition:opacity .3s}
+    .scrolled .top-shade{opacity:1}
 
     .start-section{padding:clamp(70px,12vw,120px) 0 20px}
     .start-lead{margin:-12px auto 40px;max-width:34rem;color:rgba(255,255,255,.52);line-height:1.65;font-size:1.02rem}
@@ -578,7 +567,7 @@ title: Nameless Dhamma
     .start-card .media img{width:100%;height:100%;object-fit:cover;filter:sepia(.85) saturate(2.6) contrast(1.05);animation:fire-tint 24s linear infinite}
     .start-card .media.glyph{display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 65%)}
     .start-card .media.glyph span{font-size:3.4rem;color:rgba(255,255,255,.8);text-shadow:0 0 22px rgba(255,255,255,.4)}
-    .start-card small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+    .start-card small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.56)}
     .start-card b{font-weight:400;font-size:1.42rem;line-height:1.15;color:#fff}
     .start-card p{margin:0;color:rgba(255,255,255,.56);line-height:1.6;font-size:.98rem}
     @keyframes fire-tint{0%,100%{filter:sepia(.85) saturate(2.6) hue-rotate(0deg) contrast(1.05)}50%{filter:sepia(.85) saturate(3) hue-rotate(-40deg) contrast(1.05)}}
@@ -592,7 +581,7 @@ title: Nameless Dhamma
       .start-card{grid-template-columns:108px 1fr;gap:3px 16px;align-content:center;padding:14px 16px 14px 12px}
       .start-card .media,.start-card .media.glyph{grid-row:1/4;align-self:center;margin:0;aspect-ratio:1.2;border-radius:16px}
       .start-card .media .art{width:100%;stroke-width:3.2}
-      .start-card small{align-self:end;font-size:.62rem;letter-spacing:.14em}
+      .start-card small{align-self:end;font-size:.76rem;letter-spacing:.08em}
       .start-card b{font-size:1.2rem}
       .start-card p{font-size:.92rem;line-height:1.45}
     }
@@ -609,8 +598,11 @@ title: Nameless Dhamma
     .motto-box{display:grid;justify-items:center}
     .motto-box>*{grid-area:1/1}
     .breath-say{align-self:center;margin:0;color:#ffd9b0;font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.35;max-width:22em}
-    .breath-btn{margin:22px 0 34px;padding:11px 24px;min-height:44px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.8);font:inherit;font-size:1rem;cursor:pointer;transition:.3s ease;animation:text-enter 1.3s 1.5s ease-out backwards}
+    .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 34px}
+    .has-day .wheel-wrap{--ww:min(86vw,620px,max(180px,calc((100svh - 480px) / .82)))}
+    .breath-btn{display:inline-flex;align-items:center;text-decoration:none;padding:11px 24px;min-height:44px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.8);font:inherit;font-size:1rem;cursor:pointer;transition:.3s ease;animation:text-enter 1.3s 1.5s ease-out backwards}
     .breath-btn[hidden]{display:none}
+    .day-go,.breath-next{color:#ffd9b0;border-color:rgba(255,197,138,.5)}
     .breath-btn:hover,.breath-btn:focus-visible{color:#fff;border-color:#ffc58a;box-shadow:0 0 24px rgba(255,197,138,.24);outline:none}
     .breathing .breath-btn{filter:opacity(.25)}
     .consult-line{margin:34px 0 0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.95rem}.consult-line a{color:rgba(255,255,255,.72);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.consult-line a:hover{color:#fff;border-color:#fff}
@@ -621,11 +613,13 @@ title: Nameless Dhamma
 <body>
   <div class="mist" aria-hidden="true"></div>
 
+  <div class="top-shade" aria-hidden="true"></div>
   <nav class="site-nav" aria-label="Разделы">
     <a href="/path/" data-text="navStart">Путь практики</a>
+    <a href="/path/day/" data-text="navToday">Сегодня</a>
+    <a href="/timer/" data-text="navSit">Сесть</a>
     <a href="/map/" data-text="navMap">Карта</a>
     <a href="/articles/" data-text="navArticles">Статьи</a>
-    <a href="/glossary/" data-text="navGlossary">Глоссарий</a>
     <a href="/tools/" data-text="navTools">Инструменты</a>
     <a href="/together/" data-text="navTogether">Вместе</a>
     <a href="/about/" data-text="navAbout">О проекте</a>
@@ -635,7 +629,9 @@ title: Nameless Dhamma
     <summary data-text="navMenu">Меню</summary>
     <div class="menu-list">
       <a href="/path/" data-text="navStart">Путь практики</a>
-    <a href="/map/" data-text="navMap">Карта</a>
+      <a href="/path/day/" data-text="navToday">Сегодня</a>
+      <a href="/timer/" data-text="navSit">Сесть</a>
+      <a href="/map/" data-text="navMap">Карта</a>
       <a href="/articles/" data-text="navArticles">Статьи</a>
       <a href="/glossary/" data-text="navGlossary">Глоссарий</a>
       <a href="/tools/" data-text="navTools">Инструменты</a>
@@ -668,7 +664,11 @@ title: Nameless Dhamma
       <p class="motto" data-text="motto">ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.</p>
       <p class="breath-say" aria-live="polite"></p>
       </div>
-      <button class="breath-btn" type="button" data-text="breathBtn" hidden>Остановиться на один вдох</button>
+      <div class="hero-btns">
+        <a class="breath-btn day-go" href="/path/day/" hidden></a>
+        <button class="breath-btn" type="button" data-text="breathBtn" hidden>Остановиться на один вдох</button>
+        <a class="breath-btn breath-next" href="/start/" data-text="breathNext" hidden>Начать здесь</a>
+      </div>
     </div>
     <a class="continue" href="#start" aria-label="Прокрутить вниз"><b>⌄</b></a>
   </section>
@@ -819,7 +819,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Остановись. Возникшее — узнаётся; продолжающееся — не подкармливается; угасающее — не присваивается.",
         motto:"ОСТАНОВИСЬ.<br>ВОЗНИКШЕЕ — УЗНАЁТСЯ;<br>ПРОДОЛЖАЮЩЕЕСЯ — НЕ&nbsp;ПОДКАРМЛИВАЕТСЯ;<br>УГАСАЮЩЕЕ — НЕ&nbsp;ПРИСВАИВАЕТСЯ.",
-        breathBtn:"Остановиться на один вдох",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
+        breathBtn:"Остановиться на один вдох",breathNext:"Дальше: начать здесь",dayDone:"День # сделан",dayGo:"Продолжить: день",dayMine:"Твой день:",navToday:"Сегодня",navSit:"Сесть",breathIn:"Вдох",breathOut:"Выдох",breathEnd:"Вот и вся практика. Дальше так же, по одному.",
         projectLinks:"Площадки проекта",
         authors:"Связь с авторами",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -849,7 +849,7 @@ title: Nameless Dhamma
         ogTitle:"Nameless Dhamma",
         ogDescription:"Stop. What has arisen is recognized; what continues is not fed; what fades is not taken as one’s own.",
         motto:"STOP.<br>WHAT HAS ARISEN IS RECOGNIZED;<br>WHAT CONTINUES IS NOT FED;<br>WHAT FADES IS NOT TAKEN AS ONE’S OWN.",
-        breathBtn:"Stop for one breath",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
+        breathBtn:"Stop for one breath",breathNext:"Next: start here (RU)",dayDone:"Day # is done",dayGo:"Continue: day",dayMine:"Your day:",navToday:"Today",navSit:"Sit",breathIn:"Breathe in",breathOut:"Breathe out",breathEnd:"That was the practice. One at a time.",
         projectLinks:"Project Platforms",
         authors:"Contact the Authors",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -879,7 +879,7 @@ title: Nameless Dhamma
         ogTitle:"ธรรมไร้นาม",
         ogDescription:"หยุด สิ่งที่เกิดขึ้น ถูกรู้เท่าทัน สิ่งที่ดำเนินอยู่ ไม่ถูกหล่อเลี้ยง สิ่งที่กำลังดับ ไม่ถูกยึดเป็นของตน",
         motto:"หยุด<br>สิ่งที่เกิดขึ้น — ถูกรู้เท่าทัน<br>สิ่งที่ดำเนินอยู่ — ไม่ถูกหล่อเลี้ยง<br>สิ่งที่กำลังดับ — ไม่ถูกยึดเป็นของตน",
-        breathBtn:"หยุดหนึ่งลมหายใจ",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
+        breathBtn:"หยุดหนึ่งลมหายใจ",breathNext:"เริ่มที่นี่ (RU)",dayDone:"วันที่ # เสร็จแล้ว",dayGo:"ต่อ: วันที่",dayMine:"วันที่",navToday:"วันนี้",navSit:"นั่ง",breathIn:"หายใจเข้า",breathOut:"หายใจออก",breathEnd:"นี่แหละการปฏิบัติ ทีละลมหายใจ",
         projectLinks:"ช่องทางของโครงการ",
         authors:"ติดต่อผู้จัดทำ",
         authorTelegram:"Telegram · @NamelessDhamma",
@@ -928,9 +928,14 @@ title: Nameless Dhamma
           node.innerHTML=i18n[lang][key];
         }
       });
-      // Вернувшемуся человеку карточка месяца подсказывает его день.
-      let day=0;try{day=Number(localStorage.getItem('nd.day'))||0;}catch(e){}
-      if(lang==='ru'&&day>1&&day<=30) document.querySelector('[data-text=cardDayKicker]').textContent='Ты на дне '+day;
+      // Вернувшемуся человеку первый экран и карточка месяца подсказывают его день.
+      let day=0,did=0;try{day=Math.round(Number(localStorage.getItem('nd.day')))||0;const d=JSON.parse(localStorage.getItem('nd.done')),t=new Date();if(d&&d.on===[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')) did=Number(d.n)||0;}catch(e){}
+      const go=document.querySelector('.day-go');
+      if(day>=1&&day<=30){
+        const text=did?i18n[lang].dayDone.replace('#',did):i18n[lang].dayGo+' '+day;
+        go.textContent=text;go.hidden=false;document.getElementById('temple').classList.add('has-day');
+        document.querySelector('[data-text=cardDayKicker]').textContent=did?text:i18n[lang].dayMine+' '+day;
+      }
       document.title=i18n[lang].documentTitle || 'Nameless Dhamma';
       const desc=document.querySelector('meta[name="description"]');
       if(desc) desc.setAttribute('content', i18n[lang].metaDescription || desc.getAttribute('content'));
@@ -955,7 +960,7 @@ title: Nameless Dhamma
 
     // Один вдох: круг растёт на вдохе и сжимается на выдохе.
     (()=>{
-      const box=document.getElementById('temple'),say=box.querySelector('.breath-say'),btn=box.querySelector('.breath-btn');
+      const box=document.getElementById('temple'),say=box.querySelector('.breath-say'),btn=box.querySelector('button.breath-btn'),next=box.querySelector('.breath-next');
       let timers=[];
       // Слово ставится через data-text, чтобы смена языка посреди вдоха меняла и его.
       const tell=key=>{say.dataset.text=key;say.textContent=i18n[lang][key]||'';};
@@ -965,9 +970,9 @@ title: Nameless Dhamma
         if(box.classList.contains('breathing')) return;
         timers.forEach(clearTimeout);timers=[];
         box.classList.remove('breathed');box.classList.add('breathing');
-        tell('breathIn');
+        next.hidden=true;tell('breathIn');
         at(4000,()=>tell('breathOut'));
-        at(10000,()=>{box.classList.replace('breathing','breathed');tell('breathEnd');});
+        at(10000,()=>{box.classList.replace('breathing','breathed');tell('breathEnd');next.hidden=!document.querySelector('.day-go').hidden;});
         at(17000,()=>{box.classList.remove('breathed');tell('');});
       });
     })();
@@ -975,6 +980,7 @@ title: Nameless Dhamma
     const temple=document.querySelector('.temple-inner');
     window.addEventListener('scroll',()=>{
       const p=Math.min(window.scrollY / innerHeight, 1);
+      document.body.classList.toggle('scrolled',scrollY>innerHeight*.45);
       temple.style.opacity=String(1 - p * .72);
       temple.style.transform=`translateY(${p * 30}px) scale(${1 - p * .035})`;
     },{passive:true});

@@ -96,6 +96,8 @@
   var next=ND.intention();
   if(next){$('t-intent').hidden=false;$('t-intent-text').textContent=next;}
   $('t-own').addEventListener('input',function(){root.querySelectorAll('[data-min]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.min===$('t-own').value));});});
-  choose(minutes);
+  // «День за днём» присылает сюда минуты этого дня: /timer/?min=5
+  var ask=Number(new URLSearchParams(location.search).get('min'));
+  choose(ask>=1&&ask<=180?Math.round(ask):minutes);
   resume();
 })();

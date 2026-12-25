@@ -1,7 +1,10 @@
+# Верхнее меню. more: true — только в выпадающем меню и внизу страницы.
 - { title: "Путь практики", url: "/path/" }
+- { title: "Сегодня", url: "/path/day/" }
+- { title: "Сесть", url: "/timer/" }
 - { title: "Карта", url: "/map/" }
 - { title: "Статьи", url: "/articles/" }
-- { title: "Глоссарий", url: "/glossary/" }
 - { title: "Инструменты", url: "/tools/" }
+- { title: "Глоссарий", url: "/glossary/", more: true }
 - { title: "Вместе", url: "/together/" }
 - { title: "О проекте", url: "/about/" }

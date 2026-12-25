@@ -162,6 +162,11 @@
 .mood-chips input{position:absolute;inset:0;scroll-margin:70px 0 16px;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .mood-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .mood-chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid rgba(255,255,255,.17);border-radius:999px;color:rgba(255,255,255,.72);font-size:1rem;line-height:1.25;cursor:pointer;transition:.25s ease}
+.mood-more{min-height:44px;padding:6px 18px;border:1px dashed rgba(255,255,255,.3);border-radius:999px;background:none;color:rgba(255,255,255,.72);font:inherit;font-size:1rem;cursor:pointer}
+.mood-more[hidden]{display:none}
+.mood-out{scroll-margin:80px 0 24px}
+@media(min-width:721px){.mood-more{display:none}}
+@media(max-width:720px){.mood.short label:nth-child(n+11):not(:has(:checked)){display:none}}
 .mood-chips label:hover{color:#fff;border-color:rgba(255,255,255,.45)}
 .mood-chips label:has(:checked){color:#ffc58a;border-color:rgba(255,197,138,.7);box-shadow:0 0 20px rgba(255,197,138,.16)}
 .mood-chips label:has(:focus-visible){outline:2px solid #fff;outline-offset:3px}
