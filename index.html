@@ -696,7 +696,7 @@ title: Nameless Dhamma
         </a>
         <a class="start-card" href="/path/day/">
           <span class="media glyph">{% include art.html slug="month" %}</span>
-          <small data-text="cardDayKicker">Тридцать дней</small>
+          <small data-text="cardDayKicker">Месяц и ещё один</small>
           <b data-text="cardDayTitle">День за днём</b>
           <p data-text="cardDayText">Что прочитать, сколько посидеть, что заметить сегодня.</p>
         </a>
@@ -811,7 +811,7 @@ title: Nameless Dhamma
       ru:{
         navAbout:"О проекте",navConsult:"Консультация",consultLine:"Личная консультация по практике — за дану",
         navStart:"Путь практики",navMap:"Карта",mapLine:"Карта всего сайта",navSubscribe:"Подписаться в Telegram",cardStartKicker:"Для новичков · 4 минуты",cardStartTitle:"Начать здесь",cardStartText:"Что такое медитация и сати. И практика на пять минут.",
-        navArticles:"Статьи",navGlossary:"Глоссарий",navTools:"Инструменты",navTogether:"Вместе",cardTogetherKicker:"Сообщество",cardTogetherTitle:"Вместе",cardTogetherText:"Как позвать друга и собрать кружок на кухне.",cardDayKicker:"Тридцать дней",cardDayTitle:"День за днём",cardDayText:"Что прочитать, сколько посидеть, что заметить сегодня.",cardSitKicker:"Таймер",cardSitTitle:"Сесть",cardSitText:"Выбери минуты. Колокол позовёт обратно.",cardNowKicker:"Трудная минута",cardNowTitle:"Что сейчас?",cardNowText:"Злишься, не спится, обидно? Три дела на одну минуту.",navMenu:"Меню",navNetwork:"Сеть ND",navSupport:"Поддержать",
+        navArticles:"Статьи",navGlossary:"Глоссарий",navTools:"Инструменты",navTogether:"Вместе",cardTogetherKicker:"Сообщество",cardTogetherTitle:"Вместе",cardTogetherText:"Как позвать друга и собрать кружок на кухне.",cardDayKicker:"Месяц и ещё один",cardDayTitle:"День за днём",cardDayText:"Что прочитать, сколько посидеть, что заметить сегодня.",cardSitKicker:"Таймер",cardSitTitle:"Сесть",cardSitText:"Выбери минуты. Колокол позовёт обратно.",cardNowKicker:"Трудная минута",cardNowTitle:"Что сейчас?",cardNowText:"Злишься, не спится, обидно? Три дела на одну минуту.",navMenu:"Меню",navNetwork:"Сеть ND",navSupport:"Поддержать",
         startTitle:"С чего начать",startLead:"Коротко. Просто. С проверкой на себе.",
         cardArticleKicker:"Статья · 4 минуты",cardArticleTitle:"Читта: ум, который горит",cardArticleText:"Что такое ум в буддизме, объясняем на костре, царской свите и последнем куске торта.",
         cardToolKicker:"Игра",cardToolTitle:"Mind Tides",cardToolText:"Карточная игра про один миг ума. Против ИИ или вдвоём на одном экране.",
@@ -935,7 +935,7 @@ title: Nameless Dhamma
       // Вернувшемуся человеку первый экран и карточка месяца подсказывают его день.
       let day=0,did=0;try{day=Math.round(Number(localStorage.getItem('nd.day')))||0;const d=JSON.parse(localStorage.getItem('nd.done')),t=new Date();if(d&&d.on===[t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')) did=Number(d.n)||0;}catch(e){}
       const go=document.querySelector('.day-go');
-      if(day>=1&&day<=30){
+      if(day>=1&&day<=60){
         const text=did?i18n[lang].dayDone.replace('#',did):i18n[lang].dayGo+' '+day;
         go.textContent=text;go.hidden=false;document.getElementById('temple').classList.add('has-day');
         document.querySelector('[data-text=cardDayKicker]').textContent=did?text:i18n[lang].dayMine+' '+day;

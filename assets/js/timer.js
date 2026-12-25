@@ -98,7 +98,7 @@
     var was=ND.read('nd.done',null),on=ND.today(startedAt),end=n===titles.length;
     if(!month||!n||(mine()||1)!==n||(was&&was.on===on)) return;
     ND.write('nd.done',{n:n,on:on});ND.write('nd.day',end?1:n+1);
-    month.textContent=end?'Месяц сделан. Вот это да.':(n===1?'Это был первый день из тридцати.':'День '+n+' сделан.')+' Завтра: «'+titles[n]+'».';
+    month.textContent=end?'Два месяца сделаны. Вот это да.':(n===1?'Это был первый день из тридцати.':n===30?'Месяц сделан. Вот это да.':'День '+n+' сделан.')+' Завтра: «'+titles[n]+'».';
     month.hidden=false;
   }
   function end(sat){
