@@ -314,3 +314,4 @@ main:focus{outline:none}
 .help a{color:#fff}
 @media(max-width:400px){.nav-en{gap:14px}.site-head:has(.nav-en) .brand{font-size:0;gap:0}}
 .asks details{scroll-margin-top:80px}
+#invite-text{overflow-wrap:anywhere}
