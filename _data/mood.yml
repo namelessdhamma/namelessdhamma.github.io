@@ -2,6 +2,7 @@
 - { q: "Злюсь", url: /path/anger/ }
 - { q: "Тревожно", url: /path/restless/ }
 - { q: "Устал", url: /articles/ustal/ }
+- { q: "Всё время спешу", url: /articles/speshu/ }
 - { q: "Залип в телефоне", url: /articles/obezyana/ }
 - { q: "Мысли по кругу", url: /path/thoughts/ }
 - { q: "Обидно", url: /articles/sol/ }
