@@ -24,7 +24,7 @@ layout: default
   </div>
   <p class="done-day" id="week-done" role="status" hidden></p>
   <p class="hint">Страница помнит, где ты остановился. Пропустил день — ничего, он подождёт.</p>
-  <p class="help">{{ w.foot }} И отдельно: если не хочется жить или тянет себе навредить, не жди седьмого дня. Позови близкого или <a href="{{ '/now/#help' | relative_url }}">позвони сюда</a>.</p>
+  <p class="help">{{ w.foot }} А если не хочется жить, не жди седьмого дня. Позови близкого или <a href="{{ '/now/#help' | relative_url }}">позвони сюда</a>.</p>
   <section class="near" aria-labelledby="near-title">
     <h2 id="near-title">А ещё</h2>
     <p class="btn-row">{% for o in site.data.weeks %}{% unless o.slug == w.slug %}<a class="btn" href="/week/{{ o.slug }}/">{{ o.title }}</a>{% endunless %}{% endfor %}</p>
