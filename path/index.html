@@ -7,19 +7,16 @@ permalink: /path/
   <header class="page-head">
     <p class="eyebrow">Месяц, девять шагов</p>
     <h1 class="page-title">Путь практики</h1>
-    <p class="lead">Читай по порядку. Прочитал шаг — посиди, потом следующий.</p>
+    <p class="lead">Короткие статьи, по две минуты каждая. Прочитал одну — попробовал, потом следующая.</p>
     <hr class="glow-line">
   </header>
 
   <ol class="steps">
     {%- for s in site.data.path %}
-    <li>
-      {%- if s.url %}
-      <a class="step" href="{{ s.url | relative_url }}"><span class="step-n" aria-hidden="true">{{ s.n }}</span><span><b>{{ s.title }}</b><small>{{ s.text }}</small></span></a>
-      {%- else %}
-      <div class="step soon"><span class="step-n" aria-hidden="true">{{ s.n }}</span><span><b>{{ s.title }}</b><small>{{ s.text }} Скоро.</small></span></div>
-      {%- endif %}
-    </li>
+    <li class="step"><span class="step-n" aria-hidden="true">{{ s.n }}</span><div>
+      <h2>{{ s.title }}</h2>
+      <ul>{% for i in s.items %}<li><a href="{{ i.url | relative_url }}">{{ i.title }}</a></li>{% endfor %}</ul>
+    </div></li>
     {%- endfor %}
   </ol>
 

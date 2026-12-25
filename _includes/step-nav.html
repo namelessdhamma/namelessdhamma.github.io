@@ -1,11 +1,12 @@
-{%- comment -%} Соседние написанные шаги пути. {%- endcomment -%}
-{%- assign ready = site.data.path | where_exp: "s", "s.url" -%}
-{%- for s in ready -%}
-  {%- if s.n < page.step %}{% assign prev = s %}{% endif -%}
-  {%- if s.n > page.step and next_step == nil %}{% assign next_step = s %}{% endif -%}
-{%- endfor -%}
-<nav class="step-nav" aria-label="Шаги пути">
-  {%- if prev %}<a href="{{ prev.url | relative_url }}" rel="prev"><small>← Шаг {{ prev.n }}</small>{{ prev.title }}</a>{% endif -%}
-  {%- if next_step %}<a class="fwd" href="{{ next_step.url | relative_url }}" rel="next"><small>Шаг {{ next_step.n }} →</small>{{ next_step.title }}</a>
+{%- comment -%} Соседние статьи пути, порядок из _data/path.yml. {%- endcomment -%}
+{%- assign found = false -%}
+{%- for s in site.data.path -%}{%- for i in s.items -%}
+  {%- if i.url == page.url %}{% assign found = true %}
+  {%- elsif found == false %}{% assign prev = i %}
+  {%- elsif next_item == nil %}{% assign next_item = i %}{% endif -%}
+{%- endfor -%}{%- endfor -%}
+<nav class="step-nav" aria-label="Статьи пути">
+  {%- if prev %}<a href="{{ prev.url | relative_url }}" rel="prev"><small>← Назад</small>{{ prev.title }}</a>{% endif -%}
+  {%- if next_item %}<a class="fwd" href="{{ next_item.url | relative_url }}" rel="next"><small>Дальше →</small>{{ next_item.title }}</a>
   {%- else %}<a class="fwd" href="{{ '/path/' | relative_url }}"><small>Весь путь →</small>Девять шагов</a>{% endif -%}
 </nav>

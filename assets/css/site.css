@@ -200,14 +200,13 @@ main:focus{outline:none}
 
 /* ---------- путь практики ---------- */
 .steps{list-style:none;margin:0 auto;padding:0;max-width:640px}
-.step{display:flex;align-items:baseline;gap:22px;padding:18px 6px;color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.09);transition:.2s ease}
+.step{display:flex;align-items:baseline;gap:22px;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,.09)}
 .step-n{flex:0 0 1.4em;text-align:center;font-size:1.5rem;color:rgba(255,255,255,.4)}
-.step b,.shelf b{font-weight:400;color:#fff}
-.step b{display:block;font-size:1.35rem;line-height:1.25}
-.step small{display:block;margin-top:4px;font-size:1rem;line-height:1.5;color:var(--muted)}
-a.step:hover b,a.step:focus-visible b{text-shadow:0 0 14px rgba(255,255,255,.5)}
-a.step:hover .step-n{color:#fff}
-.step.soon b{color:rgba(255,255,255,.56)}
+.step h2,.shelf b{font-weight:400;color:#fff}
+.step h2{margin:0;font-size:1.35rem;line-height:1.25}
+.step ul{list-style:none;margin:8px 0 0;padding:0}
+.step li a{display:block;padding:7px 0;color:var(--muted);text-decoration:none;font-size:1.05rem;line-height:1.4;transition:.2s ease}
+.step li a:hover,.step li a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.5)}
 .shelf{max-width:640px;margin:72px auto 0;scroll-margin-top:90px}
 .shelf h2{margin:0 0 18px;font-weight:400;font-size:1.6rem}
 .shelf ul{list-style:none;margin:0;padding:0}

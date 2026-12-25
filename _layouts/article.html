@@ -9,7 +9,7 @@ layout: default
     {%- elsif page.step %} <span aria-hidden="true">/</span> <a href="{{ '/path/' | relative_url }}">Путь практики</a>{% endif %}
   </nav>
   <header class="article-head">
-    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% elsif page.step %}<p class="eyebrow">Шаг {{ page.step }}</p>{% endif %}
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% elsif page.step %}{% assign step = site.data.path | where: "n", page.step | first %}<p class="eyebrow">Шаг {{ step.n }} · {{ step.title }}</p>{% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
     <p class="meta">{% if page.read_minutes %}{{ page.read_minutes }} мин чтения{% endif %}{% if page.url contains '/articles/' %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>{% endif %}</p>

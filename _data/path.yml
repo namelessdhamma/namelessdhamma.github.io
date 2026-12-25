@@ -1,10 +1,61 @@
-# Девять шагов. Без url — шаг ещё не написан: в списке он бледный, в «назад / дальше» пропускается.
-- { n: 1, title: "Начать здесь", text: "Что такое медитация и сати.", url: "/start/" }
-- { n: 2, title: "Как сидеть", text: "Спина, колени, таймер.", url: "/path/sit/" }
-- { n: 3, title: "Тело", text: "Дыхание, позы, ясное понимание.", url: "/path/body/" }
-- { n: 4, title: "Чувства", text: "Приятно, неприятно, никак." }
-- { n: 5, title: "Ум", text: "Читта: ум, который горит.", url: "/articles/citta/" }
-- { n: 6, title: "Дхаммы", text: "Помехи, совокупности, сферы, факторы, истины." }
-- { n: 7, title: "Когда мешает", text: "Мысли, сон, беспокойство, сомнение.", url: "/path/obstacles/" }
-- { n: 8, title: "В жизни", text: "Ходьба, еда, разговор." }
-- { n: 9, title: "Месяц практики", text: "По неделе на каждую основу.", url: "/path/month/" }
+# Девять шагов, в каждом короткие статьи. Порядок здесь — порядок чтения («назад / дальше»).
+# Новая статья: страница path/<slug>/index.md с полем step и строка в нужном шаге.
+- n: 1
+  title: "Начать здесь"
+  items:
+    - { title: "В голову лезет всё подряд?", url: "/start/" }
+- n: 2
+  title: "Как сидеть"
+  items:
+    - { title: "Как сидеть и не геройствовать", url: "/path/sit/" }
+    - { title: "Первые десять минут", url: "/path/ten-minutes/" }
+    - { title: "Сильнее — не значит лучше", url: "/path/string/" }
+- n: 3
+  title: "Тело"
+  items:
+    - { title: "Дыхание входит без стука", url: "/path/breath/" }
+    - { title: "Домой дошли одни ноги", url: "/path/postures/" }
+    - { title: "Зачем я открыл холодильник?", url: "/path/why/" }
+    - { title: "Из чего ты сделан", url: "/path/made-of/" }
+- n: 4
+  title: "Чувства"
+  items:
+    - { title: "У всего есть привкус", url: "/path/flavour/" }
+    - { title: "Червяк всегда с крючком", url: "/path/bait/" }
+    - { title: "Колено пишет коротко", url: "/path/pain/" }
+    - { title: "«Никак» — тоже чувство", url: "/path/neutral/" }
+- n: 5
+  title: "Ум"
+  items:
+    - { title: "Читта: ум, который горит", url: "/articles/citta/" }
+    - { title: "Какая сегодня погода внутри", url: "/path/weather/" }
+    - { title: "Мысль — это звук, только внутри", url: "/path/thoughts/" }
+    - { title: "Главная роль", url: "/path/hero/" }
+- n: 6
+  title: "Как всё устроено"
+  items:
+    - { title: "Шесть дверей", url: "/path/doors/" }
+    - { title: "Чашка из пяти кусков", url: "/path/cup/" }
+    - { title: "Газ и тормоз", url: "/path/gas-brake/" }
+    - { title: "Хороший врач не пугает", url: "/path/doctor/" }
+- n: 7
+  title: "Когда мешает"
+  items:
+    - { title: "Гости без приглашения", url: "/path/guests/" }
+    - { title: "«Хочу» всегда на шаг впереди", url: "/path/want/" }
+    - { title: "Он сказал один раз", url: "/path/anger/" }
+    - { title: "Сон приходит в тапочках", url: "/path/sleepy/" }
+    - { title: "«А вдруг» ходит по комнате", url: "/path/restless/" }
+    - { title: "Сомнение носит очки", url: "/path/doubt/" }
+- n: 8
+  title: "В жизни"
+  items:
+    - { title: "Поднял, перенёс, поставил", url: "/path/walk/" }
+    - { title: "Царь и ведро риса", url: "/path/eat/" }
+    - { title: "Разговор: самая трудная поза", url: "/path/talk/" }
+    - { title: "Бирка на чемодане", url: "/path/label/" }
+    - { title: "Кажется, я просветлел", url: "/path/traps/" }
+- n: 9
+  title: "Месяц практики"
+  items:
+    - { title: "По неделе на стража", url: "/path/month/" }
