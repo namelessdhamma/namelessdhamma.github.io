@@ -25,6 +25,7 @@
 - { q: "Начну с понедельника", url: /articles/chernovik/ }
 - { q: "Здесь слишком шумно", url: /articles/chasha/ }
 - { q: "Кто виноват?", url: /articles/pirog/ }
+- { q: "Жду ответа", url: /articles/privet/ }
 - { q: "Мне ответили «ок.»", url: /articles/ok/ }
 - { q: "Не знаю, кому верить", url: /articles/komu-verit/ }
 - { q: "Спорим", url: /articles/slon/ }
