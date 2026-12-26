@@ -1,4 +1,4 @@
-// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift|thanks|closet" hidden></div>. Без скриптов их просто не видно.
+// Живые опыты в статьях: <div class="live" data-live="breath|water|salt|bell|turtle|seam|elephant|string|brow|night|sand|bowl|feed|lift|thanks|closet|waves" hidden></div>. Без скриптов их просто не видно.
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,WARM='#ffc58a';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls) e.className=cls;if(text) e.textContent=text;return e;}
@@ -487,6 +487,68 @@
       document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&d.open) d.close();});
       box.appendChild(el('p','live-say','Не спишь прямо сейчас? Ночной экран почти чёрный. Проведёт по телу минуты за четыре и погаснет.'));
       row.appendChild(b);box.appendChild(row);
+    },
+    // Девять клеток и волны: правила и соперник — из игры «Синее море» (/sinee-more/ai/). После хода спрашиваем не про счёт, а про то, где дёрнулось.
+    waves:function(box){
+      var rules,engine,pos,pick=0,busy=false,level='easy',hits=0,takes=0,say=words(box,'Твои волны тёплые. Море ходит вторым.');
+      var field=el('div','sea'),hand=el('div','sea-hand'),row=el('div','live-row'),go=el('button','btn','Сыграть'),cells=[],mine=[];
+      field.setAttribute('role','group');field.setAttribute('aria-label','Поле');hand.setAttribute('role','group');hand.setAttribute('aria-label','Твои волны');go.type='button';
+      function wave(n,who){return '<svg viewBox="0 0 40 30" class="'+who+'" style="width:'+(38+n*6.5)+'%" aria-hidden="true"><path d="M2 28C4 12 15 3 25 3c6 0 10 4 11 8-6-3-12-1-12 5 0 7 6 11 14 12z"/></svg><b aria-hidden="true">'+n+'</b>';}
+      function any(a){return a[Math.floor(Math.random()*a.length)];}
+      var i,b;for(i=0;i<9;i++){b=el('button','sea-cell');b.type='button';b.addEventListener('click',put.bind(null,i));field.appendChild(b);cells.push(b);}
+      for(i=1;i<10;i++){b=el('button','sea-wave');b.type='button';b.innerHTML=wave(i,'me');b.setAttribute('aria-label','Волна '+i);b.addEventListener('click',take.bind(null,i));hand.appendChild(b);mine.push(b);}
+      field.hidden=hand.hidden=true;box.insertBefore(field,say);box.insertBefore(hand,say);row.appendChild(go);box.appendChild(row);
+      function fits(c){return !!pick&&rules.isLegalMove(pos,{player:'light',rank:pick,cell:c},'C');}
+      function show(last){
+        var end=pos.status!=='playing';
+        cells.forEach(function(q,c){
+          var st=pos.board[c],t=st[st.length-1],ok=!end&&!busy&&fits(c);
+          q.innerHTML=t?wave(t.rank,t.player==='light'?'me':'sea-it'):'';
+          q.className='sea-cell'+(ok?' ok':'')+(st.length>1?' deep':'')+(last===c?' last':'')+(pos.winLine&&pos.winLine.indexOf(c)>=0?' win':'');
+          q.setAttribute('aria-label','Клетка '+(c+1)+': '+(t?(t.player==='light'?'твоя ':'морская ')+t.rank+(st.length>1?', поверх '+st[0].rank:''):'пусто'));
+          q.setAttribute('aria-disabled',String(!ok));
+        });
+        mine.forEach(function(q,n){var left=pos.remaining.light.indexOf(n+1)>=0;q.disabled=!left;q.setAttribute('aria-pressed',String(pick===n+1));});
+        go.hidden=!end;
+      }
+      function take(n){
+        if(busy||pos.status!=='playing') return;
+        pick=pick===n?0:n;show();if(pick) say.textContent=cells.some(function(q,c){return fits(c);})?'Теперь клетку.':'Этой волне сейчас некуда. Возьми другую.';
+      }
+      function put(c){
+        if(busy||pos.status!=='playing') return;
+        if(!pick){say.textContent='Сначала выбери волну внизу, потом клетку.';return;}
+        if(!fits(c)){var st=pos.board[c],t=st[st.length-1];say.textContent=t.player==='light'?'Тут уже твоя.':st.length>1?'Здесь уже две волны, третья не ляжет.':'Чужая не меньше твоей. Возьми побольше.';return;}
+        var over=pos.board[c].length;pos=rules.applyMove(pos,{player:'light',rank:pick,cell:c},'C');pick=0;
+        if(over) say.textContent=['Твоя сверху. Приятно? Вот это «приятно» и есть привкус.','Опять твоя сверху. Плечи расправились?','Твоя сверху. А кто сейчас улыбнулся?'][takes++%3];
+        else say.textContent=pos.turn==='light'?'Морю ходить некуда. Снова твой ход.':'Море думает.';
+        after(c,over?1500:700);
+      }
+      function after(c,ms){
+        busy=pos.status==='playing'&&pos.turn==='dark';show(c);
+        if(pos.status!=='playing') return done();
+        if(busy) setTimeout(sea,ms);
+      }
+      function sea(){
+        // Пока море не подросло, каждый третий ход оно делает наугад: новичку тоже надо узнать, каково победить.
+        var m=level==='easy'&&Math.random()<.35?any(rules.getLegalMoves(pos,'dark','C')):engine.chooseMove(pos,{rule:'C',difficulty:level,persona:any(['architect','hunter','sentinel','trickster']),seed:Math.floor(Math.random()*1e9)}).move,was=pos.board[m.cell][0];
+        pos=rules.applyMove(pos,m,'C');
+        say.textContent=pos.turn==='dark'?'Тебе ходить некуда, море ходит ещё раз.':was?['Твою волну накрыли. Дёрнулось? Один выдох, потом ход.','Снова накрыли. Где на этот раз: челюсть, грудь, палец?','Накрыли. Заметь слово, которое ты сейчас не сказал вслух.'][hits++%3]:'Твой ход.';
+        // Глазами ход видно, а диктору его надо назвать.
+        say.insertBefore(el('span','sr-only','Море: волна '+m.rank+', клетка '+(m.cell+1)+'. '),say.firstChild);
+        after(m.cell,1500);
+      }
+      function done(){
+        var me=pos.status==='win'&&pos.winner==='light';
+        say.textContent=pos.status==='draw'?'Ничья. Победителя нет, а ум всё равно проверяет, кто был лучше.':me?'Три в ряд, море отступило. Сладко? Посмотри, как быстро захотелось ещё.'+(level==='easy'?' Кстати, море подросло.':''):'Море взяло своё. Где сейчас сжалось? И чей это палец уже летит к кнопке?';
+        if(me) level='medium';go.textContent='Ещё партию';show();
+      }
+      go.addEventListener('click',function(){
+        if(busy) return;busy=true;
+        (rules?Promise.resolve():Promise.all([import('/sinee-more/ai/rules.js'),import('/sinee-more/ai/engine.js')]).then(function(m){rules=m[0];engine=m[1];})).then(function(){
+          busy=false;pos=rules.createInitialPosition('light');pick=0;field.hidden=hand.hidden=false;say.textContent='Выбери волну внизу, потом клетку.';show();mine[0].focus({preventScroll:true});
+        },function(){busy=false;say.textContent='Море не загрузилось. Тогда просто выдохни и попробуй ещё раз.';});
+      });
     },
     // Один удар колокола. Слушаешь, пока он не кончится.
     bell:function(box){

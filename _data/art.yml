@@ -98,6 +98,8 @@ voda: |-
   <path d="M22 92h48c0 22-10 32-24 32s-24-10-24-32zM80 92h48c0 22-10 32-24 32s-24-10-24-32zM138 92h48c0 22-10 32-24 32s-24-10-24-32zM196 92h48c0 22-10 32-24 32s-24-10-24-32zM254 92h48c0 22-10 32-24 32s-24-10-24-32z"/><g class="steam"><path class="w" d="M96 82c-6-8 6-12 0-22M110 82c-6-8 6-12 0-22"/></g><path class="w" d="M30 102h32"/><path class="f" d="M148 88c4-8 8 0 12-6s8 4 14 2M268 104h20M270 112h16"/><g class="buzz"><path d="M200 100c6-6 10 6 16 0s10 6 16 0 6 2 8 0"/></g>
 korm: |-
   <path class="f" d="M40 156H280"/><path d="M188 156c-8-30 4-52 22-54l-4-18 12 10h12l12-10-4 20c14 12 14 34 10 52z"/><g class="blink"><circle class="d warm" cx="218" cy="110" r="2.4"/><circle class="d warm" cx="232" cy="110" r="2.4"/></g><g class="sway" style="transform-origin:250px 154px"><path d="M250 154c26 0 28-24 16-32"/></g><path class="w" d="M84 136h64l-10 20H94z"/><path class="w" d="M96 136c4-12 36-12 42 0"/>
+volna: |-
+  <path class="f" d="M70 34v126M160 34v126M250 34v126M24 160H296"/><path d="M84 160c4-30 20-44 34-44 10 0 16 6 16 12-8-4-16 0-16 10 0 12 10 20 28 22z"/><g class="pulse"><path class="w" d="M96 160c4-66 48-104 92-104 24 0 38 14 40 28-16-10-40-6-42 16-2 28 24 52 60 60z"/></g><path class="f" d="M34 146c8-6 16 6 24 0M262 146c8-6 16 6 24 0"/>
 pohvala: |-
   <path class="f" d="M40 160H280M160 160v-52M136 160l24-52 24 52"/><g class="seesaw" style="transform-origin:160px 108px"><path d="M64 108h192"/><circle class="w" cx="82" cy="94" r="12"/><path class="w" d="M76 92l5 6 9-10"/><circle cx="238" cy="94" r="12"/><path d="M233 89l10 10M243 89l-10 10"/></g>
 ozero: |-

@@ -20,6 +20,7 @@
 - { q: "Всё хорошо, а что-то жмёт", url: /articles/zhmet/ }
 - { q: "Все лучше меня", url: /articles/lestnitsa/ }
 - { q: "Похвалили", url: /articles/pohvala/ }
+- { q: "Проиграл", url: /articles/volna/ }
 - { q: "Не могу оторваться от новостей", url: /articles/novosti/ }
 - { q: "Начну с понедельника", url: /articles/chernovik/ }
 - { q: "Здесь слишком шумно", url: /articles/chasha/ }

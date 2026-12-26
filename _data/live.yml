@@ -12,5 +12,6 @@
 - { kind: string, url: /path/string/, title: "Настроить струну", text: "Перетянуть так же легко, как недотянуть." }
 - { kind: bell, url: /articles/chashka/, title: "Дослушать до конца", text: "Не «почти кончилось», а совсем. Лучше со звуком." }
 - { kind: turtle, url: /articles/cherepaha/, title: "Попасть головой в кольцо", text: "Черепаха слепая, океан большой, торопиться некуда." }
+- { kind: waves, url: /articles/volna/, title: "Сыграть с морем", text: "Проиграть можно. Главное — подсмотреть, где дёрнулось." }
 - { kind: thanks, url: /articles/spasibo/, title: "Найти, кто сварил кофе", text: "Подсказка: не только ты." }
 - { kind: closet, url: /articles/dve-pravdy/, title: "Разобрать шкаф", text: "И поймать миг, когда он перестал быть шкафом." }

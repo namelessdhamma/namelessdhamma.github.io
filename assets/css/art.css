@@ -202,6 +202,27 @@
 .night.dark p{opacity:0!important}
 @media(prefers-reduced-motion:no-preference){.night p{transition:opacity 2.4s}}
 .live .gone{opacity:.42;text-decoration:line-through;cursor:default}
+.sea{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));width:min(100%,300px);aspect-ratio:1;margin:0 auto 14px}
+.sea-cell,.sea-wave{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+.sea-cell{padding:0 0 12%;border:solid rgba(255,255,255,.2);border-width:0 1px 1px 0}
+.sea-cell:nth-child(3n){border-right:0}.sea-cell:nth-child(n+7){border-bottom:0}
+.sea-cell.ok{background:radial-gradient(circle at 50% 60%,rgba(255,197,138,.13),transparent 65%)}
+.sea-cell.last{background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),transparent 65%)}
+.sea-cell.win{background:radial-gradient(circle at 50% 60%,rgba(255,197,138,.34),transparent 72%)}
+.sea-cell.deep::after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:5px;border-bottom:1.5px solid rgba(255,255,255,.55);border-radius:50%}
+.sea-cell svg,.sea-wave svg{display:block;overflow:visible;fill:rgba(0,0,0,.4);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.sea-cell path,.sea-wave path{vector-effect:non-scaling-stroke}
+.sea-cell svg.me,.sea-wave svg{stroke:#ffc58a}
+.sea-cell svg.sea-it{transform:scaleX(-1)}
+.sea-cell b,.sea-wave b{position:absolute;font:400 .8rem/1 var(--sans)}
+.sea-cell b{right:9%;top:9%;color:rgba(255,255,255,.75)}
+.sea-hand{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,400px);margin:0 auto}
+.sea-wave{height:58px;padding-bottom:20px;border-radius:12px}
+.sea-wave b{bottom:4px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75)}
+.sea-wave[aria-pressed=true]{background:rgba(255,197,138,.2)}.sea-wave[aria-pressed=true] b{color:#ffc58a}
+.sea-wave:disabled{opacity:.18;cursor:default}
+.sea-cell:focus-visible,.sea-wave:focus-visible{outline:1px solid #ffc58a;outline-offset:-3px;border-radius:12px}
+.sea[hidden],.sea-hand[hidden],.live .btn[hidden]{display:none}
 /* ---------- /opyty/ ---------- */
 .opyt{margin-top:64px;text-align:center}
 .prose.opyt h2{margin:0 0 6px;text-align:center}
