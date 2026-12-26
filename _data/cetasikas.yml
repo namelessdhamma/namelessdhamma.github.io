@@ -39,27 +39,27 @@
     - { pali: "Vicikicchā", ru: "Сомнение", id: "vicikiccha", desc: "«А вдруг не так?» Колебание, которое мешает решить." }
 - key: beautifulUniversal
   title: "19 прекрасных всеобщих"
-  note: "Приходят всей командой, когда миг светлый. Если есть один, есть все девятнадцать."
+  note: "Приходят всей командой, когда миг светлый. Если есть один, есть все девятнадцать. Последние двенадцать ходят парами: одно и то же у свиты (kāya) и у самой читты (citta)."
   items:
     - { pali: "Saddhā", ru: "Доверие", id: "saddha", desc: "Ясная уверенность в добром. Делает ум прозрачным, как отстоявшаяся вода." }
-    - { pali: "Sati", ru: "Памятование", id: "sati", desc: "Не даёт забыть и держит ум у предмета. Привратник у ворот." }
+    - { pali: "Sati", ru: "Памятование", id: "sati", desc: "Помнит, что происходит, и не даёт уму это потерять. Привратник у ворот." }
     - { pali: "Hiri", ru: "Нравственный стыд", id: "hiri", desc: "Стыдно сделать дурное." }
     - { pali: "Ottappa", ru: "Нравственная осторожность", id: "ottappa", desc: "Страшно последствий дурного." }
     - { pali: "Alobha", ru: "Не-жажда", id: "alobha", desc: "Отпускает. Не прилипает, как капля к листу лотоса." }
     - { pali: "Adosa", ru: "Не-отвращение", id: "adosa", desc: "Доброжелательность и мягкость вместо отталкивания." }
     - { pali: "Tatramajjhattatā", ru: "Равновесие ума", id: "tatramajjhattata", desc: "Держит свиту в равновесии, как возница ровно идущих коней." }
-    - { pali: "Kāyapassaddhi", ru: "Успокоение факторов", id: "kayapassaddhi", desc: "Покой: снимает беспокойство у свиты." }
-    - { pali: "Cittapassaddhi", ru: "Успокоение сознания", id: "cittapassaddhi", desc: "Покой: снимает беспокойство у самой читты." }
-    - { pali: "Kāyalahutā", ru: "Лёгкость факторов", id: "kayalahuta", desc: "Лёгкость: снимает тяжесть и вялость у свиты." }
-    - { pali: "Cittalahutā", ru: "Лёгкость сознания", id: "cittalahuta", desc: "Лёгкость: снимает тяжесть и вялость у самой читты." }
-    - { pali: "Kāyamudutā", ru: "Мягкость факторов", id: "kayamuduta", desc: "Мягкость: снимает жёсткость и упрямство у свиты." }
-    - { pali: "Cittamudutā", ru: "Мягкость сознания", id: "cittamuduta", desc: "Мягкость: снимает жёсткость и упрямство у самой читты." }
-    - { pali: "Kāyakammaññatā", ru: "Работоспособность факторов", id: "kayakammannata", desc: "Пригодность к делу, как разогретое золото к ковке у свиты." }
-    - { pali: "Cittakammaññatā", ru: "Работоспособность сознания", id: "cittakammannata", desc: "Пригодность к делу, как разогретое золото к ковке у самой читты." }
-    - { pali: "Kāyapāguññatā", ru: "Умелость факторов", id: "kayapagunnata", desc: "Сноровка: делает здоровым и ловким у свиты." }
-    - { pali: "Cittapāguññatā", ru: "Умелость сознания", id: "cittapagunnata", desc: "Сноровка: делает здоровым и ловким у самой читты." }
-    - { pali: "Kāyujukatā", ru: "Прямота факторов", id: "kayujukata", desc: "Прямота: снимает кривизну и хитрость у свиты." }
-    - { pali: "Cittujukatā", ru: "Прямота сознания", id: "cittujukata", desc: "Прямота: снимает кривизну и хитрость у самой читты." }
+    - { pali: "Kāyapassaddhi", ru: "Успокоение факторов", id: "kayapassaddhi", desc: "Покой: снимает беспокойство. Здесь у свиты.", pair: { ru: "Успокоение", pali: "Kāyapassaddhi · Cittapassaddhi", id: "cittapassaddhi", desc: "Покой: снимает беспокойство." } }
+    - { pali: "Cittapassaddhi", ru: "Успокоение сознания", id: "cittapassaddhi", desc: "Покой: снимает беспокойство. Здесь у самой читты.", paired: true }
+    - { pali: "Kāyalahutā", ru: "Лёгкость факторов", id: "kayalahuta", desc: "Снимает тяжесть и вялость. Здесь у свиты.", pair: { ru: "Лёгкость", pali: "Kāyalahutā · Cittalahutā", id: "cittalahuta", desc: "Снимает тяжесть и вялость." } }
+    - { pali: "Cittalahutā", ru: "Лёгкость сознания", id: "cittalahuta", desc: "Снимает тяжесть и вялость. Здесь у самой читты.", paired: true }
+    - { pali: "Kāyamudutā", ru: "Мягкость факторов", id: "kayamuduta", desc: "Снимает жёсткость и упрямство. Здесь у свиты.", pair: { ru: "Мягкость", pali: "Kāyamudutā · Cittamudutā", id: "cittamuduta", desc: "Снимает жёсткость и упрямство." } }
+    - { pali: "Cittamudutā", ru: "Мягкость сознания", id: "cittamuduta", desc: "Снимает жёсткость и упрямство. Здесь у самой читты.", paired: true }
+    - { pali: "Kāyakammaññatā", ru: "Работоспособность факторов", id: "kayakammannata", desc: "Готовность к делу, как у разогретого золота перед ковкой. Здесь у свиты.", pair: { ru: "Работоспособность", pali: "Kāyakammaññatā · Cittakammaññatā", id: "cittakammannata", desc: "Готовность к делу, как у разогретого золота перед ковкой." } }
+    - { pali: "Cittakammaññatā", ru: "Работоспособность сознания", id: "cittakammannata", desc: "Готовность к делу, как у разогретого золота перед ковкой. Здесь у самой читты.", paired: true }
+    - { pali: "Kāyapāguññatā", ru: "Умелость факторов", id: "kayapagunnata", desc: "Сноровка: всё здорово и ловко. Здесь у свиты.", pair: { ru: "Умелость", pali: "Kāyapāguññatā · Cittapāguññatā", id: "cittapagunnata", desc: "Сноровка: всё здорово и ловко." } }
+    - { pali: "Cittapāguññatā", ru: "Умелость сознания", id: "cittapagunnata", desc: "Сноровка: всё здорово и ловко. Здесь у самой читты.", paired: true }
+    - { pali: "Kāyujukatā", ru: "Прямота факторов", id: "kayujukata", desc: "Снимает кривизну и хитрость. Здесь у свиты.", pair: { ru: "Прямота", pali: "Kāyujukatā · Cittujukatā", id: "cittujukata", desc: "Снимает кривизну и хитрость." } }
+    - { pali: "Cittujukatā", ru: "Прямота сознания", id: "cittujukata", desc: "Снимает кривизну и хитрость. Здесь у самой читты.", paired: true }
 - key: abstinence
   title: "3 воздержания"
   note: "Те, кто в нужный момент говорит «нет»: не сказать дурного, не сделать дурного, не зарабатывать дурным делом."

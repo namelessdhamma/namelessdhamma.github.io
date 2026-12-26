@@ -52,7 +52,8 @@ scripts: [/assets/js/glossary.js]
     <h2 id="{{ g.key }}-title">{{ g.title }}</h2>
     <p>{{ g.note }}</p>
     <dl class="terms">
-      {%- for t in g.items %}
+      {%- for t in g.items %}{% if t.paired %}{% continue %}{% endif %}{% if t.pair %}
+      <div class="term" id="{{ t.id }}"><dt id="{{ t.pair.id }}">{{ t.pair.ru }} <span class="pali" lang="pi">{{ t.pair.pali }}</span></dt><dd>{{ t.pair.desc }}</dd></div>{% continue %}{% endif %}
       <div class="term" id="{{ t.id }}"><dt>{{ t.ru }} <span class="pali" lang="pi">{{ t.pali }}</span></dt><dd>{{ t.desc }}</dd></div>
       {%- endfor %}
     </dl>

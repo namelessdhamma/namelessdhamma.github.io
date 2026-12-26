@@ -20,7 +20,7 @@
     days.forEach(function(d){d.hidden=true;});
     $('day-do').hidden=true;$('day-done').hidden=false;
     $('day-done-title').textContent=end?'Два месяца сделаны':n===30?'Месяц сделан':'День '+n+' сделан';
-    $('day-done-next').textContent=end?'Вот это да. Дальше расписание не нужно: десять минут у тебя уже есть. А захочется снова за руку, начни с первого дня.':(n===30?'Вот это да. Дальше второй месяц: про сердце, про людей и про ум поближе. ':'')+'Завтра: «'+days[next-1].querySelector('.tile b').textContent+'». А сегодня можно просто жить.';
+    $('day-done-next').textContent=end?'Вот это да. Дальше расписание не нужно: пятнадцать минут у тебя уже есть. А захочется снова за руку, начни с первого дня.':(n===30?'Вот это да. Дальше второй месяц: про сердце, про людей и про ум поближе. ':'')+'Завтра: «'+days[next-1].querySelector('.tile b').textContent+'». А сегодня можно просто жить.';
     $('day-more').textContent=end?'С первого дня':'Открыть день '+next;
     $('day-prev').disabled=false;$('day-next').disabled=end;
     if(focus) $('day-done-title').focus();
