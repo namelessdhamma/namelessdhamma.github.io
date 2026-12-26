@@ -1,0 +1,15 @@
+// Доступность всех страниц: node a11y.js <сайт>
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const root=process.argv[2];
+const urls=[];(function w(d){for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=path.join(d,f.name);if(f.isDirectory()){if(!/mind-tides|assets/.test(q)) w(q)}else if(f.name==='index.html') urls.push('/'+path.relative(root,d)+(d===root?'':'/'))}})(root);
+(async()=>{const b=await chromium.launch(),x=await b.newContext({viewport:{width:390,height:844},locale:'ru-RU',serviceWorkers:'block',reducedMotion:'reduce'}),out={};let kb=[];
+await Promise.all([0,1,2,3].map(async k=>{const p=await x.newPage();let size=0;p.on('response',async r=>{try{size+=(await r.body()).length}catch(e){}});p.on('pageerror',e=>(out['ошибка: '+e.message]??=[]).push(p.url()));
+for(let i=k;i<urls.length;i+=4){size=0;await p.goto('http://localhost:4999'+urls[i]);await p.waitForTimeout(250);kb.push([Math.round(size/1024),urls[i]]);
+const r=await p.evaluate(()=>{const o=[],vis=e=>e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}),nm=e=>(e.tagName+' '+(e.className.baseVal??e.className)+' '+e.textContent.trim().slice(0,24)).replace(/\s+/g,' ');
+if(document.querySelectorAll('h1').length!==1) o.push('h1: '+document.querySelectorAll('h1').length);let l=0;document.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(!vis(h))return;const n=+h.tagName[1];if(l&&n>l+1)o.push('скачок '+l+'→'+n);l=n});
+const ids={};document.querySelectorAll('[id]').forEach(e=>{if(ids[e.id])o.push('повтор id '+e.id);ids[e.id]=1});
+document.querySelectorAll('img:not([alt])').forEach(e=>o.push('нет alt '+e.src));
+document.querySelectorAll('a,button,input,textarea,select').forEach(e=>{if(!vis(e))return;const n=(e.getAttribute('aria-label')||e.textContent.trim()||(e.labels&&e.labels.length)||e.querySelector('img[alt]:not([alt=""])')||e.title||e.getAttribute('aria-labelledby'));if(!n)o.push('без имени '+nm(e));const q=e.getBoundingClientRect();if(e.matches('button,.btn,nav a')&&q.width&&(q.height<24||q.width<24))o.push('мелкое '+nm(e)+' '+Math.round(q.width)+'x'+Math.round(q.height))});
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const w=document.createTreeWalker(document.body,4);let t;const seen={};while(t=w.nextNode()){if(!t.data.trim())continue;const e=t.parentElement;if(!vis(e)||e.closest('script,style,template,noscript,svg'))continue;const s=getComputedStyle(e),m=s.color.match(/[\d.]+/g).map(Number);let a=m[3]??1;for(let q=e;q;q=q.parentElement)a*=+getComputedStyle(q).opacity;const c=(lum(m.slice(0,3).map(v=>v*a))+.05)/.05,f=parseFloat(s.fontSize);if((c<4.5&&f<24)||c<3||f<12){const k='текст '+(e.className||e.tagName)+' '+c.toFixed(1)+' '+f+'px';if(!seen[k]){seen[k]=1;o.push(k)}}}return o});
+for(const m of r)(out[m]??=[]).push(urls[i])}}));
+for(const [m,u] of Object.entries(out).sort((a,b)=>b[1].length-a[1].length))console.log(u.length,m,u.slice(0,3).join(' '));kb.sort((a,b)=>b[0]-a[0]);console.log('тяжёлые, КБ:',kb.slice(0,5).join(' | '),'· середина',kb[kb.length>>1][0]);await b.close()})()
