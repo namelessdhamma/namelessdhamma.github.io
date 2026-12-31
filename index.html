@@ -798,7 +798,7 @@ title: Nameless Dhamma
           <div class="yoomoney-button" aria-label="Поддержать в рублях через ЮMoney">
             <span class="yoomoney-mark" aria-hidden="true">Ю</span>
             <b data-text="rubles">Поддержать в рублях</b>
-            <iframe title="ЮMoney" src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" loading="lazy" width="330" height="50" frameborder="0" allowtransparency="true" scrolling="no"></iframe>
+            <iframe title="ЮMoney" data-src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" width="330" height="50" frameborder="0" allowtransparency="true" scrolling="no"></iframe>
           </div>
           <p class="support-note" data-text="yoomoneyNote">Безопасный перевод через ЮMoney</p>
           <a class="support-fallback" href="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" target="_blank" rel="noopener" data-text="yoomoneyFallback">Открыть YooMoney напрямую</a>
@@ -1012,6 +1012,11 @@ title: Nameless Dhamma
     },{passive:true});
   </script>
   <script src="nd-logo.js" defer></script>
+  <script>(function(){ // виджет ЮMoney весит полмегабайта: берём его, только когда читатель подошёл к кнопке. До того работает ссылка под ней.
+    var f=document.querySelector('.yoomoney-button iframe'),on=function(){f.src=f.dataset.src;};
+    if(!window.IntersectionObserver) return on();
+    new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting;})){o.disconnect();on();}},{rootMargin:'300px'}).observe(f.parentNode);
+  })();</script>
   <script>{% include offline.js %}</script>
 </body>
 </html>
