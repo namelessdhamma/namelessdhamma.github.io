@@ -33,7 +33,7 @@ title: Nameless Dhamma
   <link rel="canonical" href="https://namelessdhamma.org/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","inLanguage":["ru","en","th"],"description":"Тхеравада и Абхидхамма простым языком: статьи, глоссарий, игра Mind Tides.","publisher":{"@type":"Organization","name":"Nameless Dhamma","url":"https://namelessdhamma.org/","logo":"https://namelessdhamma.org/favicon.png","sameAs":["https://www.youtube.com/@NamelessDhamma","https://t.me/Namelessdhamma","https://t.me/Kickfromvoid","https://www.instagram.com/namelessdhamma/","https://www.tiktok.com/@namelessdhamma","https://vk.com/namelessdhamma","https://dzen.ru/namelessdhamma"]}}</script>
 
-  <link rel="stylesheet" href="/assets/css/art.css">
+  <style>{% include art.css %}</style>
   <style>
     :root{
       color-scheme:dark;
@@ -798,7 +798,7 @@ title: Nameless Dhamma
           <div class="yoomoney-button" aria-label="Поддержать в рублях через ЮMoney">
             <span class="yoomoney-mark" aria-hidden="true">Ю</span>
             <b data-text="rubles">Поддержать в рублях</b>
-            <iframe title="ЮMoney" src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" width="330" height="50" frameborder="0" allowtransparency="true" scrolling="no"></iframe>
+            <iframe title="ЮMoney" src="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" loading="lazy" width="330" height="50" frameborder="0" allowtransparency="true" scrolling="no"></iframe>
           </div>
           <p class="support-note" data-text="yoomoneyNote">Безопасный перевод через ЮMoney</p>
           <a class="support-fallback" href="https://yoomoney.ru/quickpay/fundraise/button?billNumber=1J988N4Q8TH.260727&amp;" target="_blank" rel="noopener" data-text="yoomoneyFallback">Открыть YooMoney напрямую</a>
@@ -807,7 +807,7 @@ title: Nameless Dhamma
         <details class="support-card" id="qr">
           <summary data-text="baht">Поддержать в батах</summary>
           <a class="qr-link" href="kbank-qr.png" target="_blank" rel="noopener" aria-label="Открыть QR-код KBank PromptPay">
-            <span class="qr-frame"><img src="kbank-qr.png" alt="QR-код KBank PromptPay для перевода в батах"></span>
+            <span class="qr-frame"><img src="kbank-qr.png" loading="lazy" alt="QR-код KBank PromptPay для перевода в батах"></span>
           </a>
           <p class="support-note" data-text="qrNote">Отсканируйте QR-код в банковском приложении</p>
           <p class="support-note" data-text="qrSafety">Перед подтверждением проверьте имя получателя в банковском приложении</p>
@@ -1012,5 +1012,6 @@ title: Nameless Dhamma
     },{passive:true});
   </script>
   <script src="nd-logo.js" defer></script>
+  <script>{% include offline.js %}</script>
 </body>
 </html>

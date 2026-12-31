@@ -1,6 +1,6 @@
 // Картинки для соцсетей: рисунок и заголовок. node og.js <репо> [slug…] — без slug только новые; дописывает image в шапку страницы.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const R=process.argv[2],only=process.argv.slice(3);
-const art=fs.readFileSync(R+'/_data/art.yml','utf8'),fig=/capture fig -%}(.*?){%- endcapture/s.exec(fs.readFileSync(R+'/_includes/art.html','utf8'))[1],css=fs.readFileSync(R+'/assets/css/art.css','utf8');
+const art=fs.readFileSync(R+'/_data/art.yml','utf8'),fig=/capture fig -%}(.*?){%- endcapture/s.exec(fs.readFileSync(R+'/_includes/art.html','utf8'))[1],css=fs.readFileSync(R+'/_includes/art.css','utf8');
 const get=k=>{const m=new RegExp('^'+k+': \\|-\\n((?:  .*\\n?)+)','m').exec(art);return m&&m[1].replace('[fig]',fig).split('[fig]').join(fig)};
 const pages=['start/index.md','opyty/index.html','kolokol/index.html','questions/index.html',...['path','articles'].flatMap(d=>fs.readdirSync(R+'/'+d).map(s=>`${d}/${s}/index.md`))].filter(f=>fs.existsSync(R+'/'+f));
 (async()=>{const b=await chromium.launch(),jobs=[];fs.mkdirSync(R+'/assets/og',{recursive:true});
