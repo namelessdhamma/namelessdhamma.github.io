@@ -7,6 +7,9 @@
     <a href="{{ '/#telegram' | relative_url }}">Telegram</a>
     {%- endif %}
     <a href="https://www.instagram.com/namelessdhamma/" rel="noopener">Instagram</a>
+    {%- if page.lang == 'en' %}
+    <a href="{{ '/privacy.html#metrika' | relative_url }}">Privacy</a>
+    {%- endif %}
     <a href="https://www.tiktok.com/@namelessdhamma" rel="noopener">TikTok</a>
     {%- unless page.lang == 'en' %}
     <a href="https://vk.com/namelessdhamma" rel="noopener">VK</a>
@@ -15,6 +18,7 @@
     <a href="{{ '/questions/' | relative_url }}">Вопросы</a>
     <a href="{{ '/glossary/' | relative_url }}">Глоссарий</a>
     <a href="{{ '/about/' | relative_url }}">О проекте</a>
+    <a href="{{ '/privacy.html#metrika' | relative_url }}">Приватность</a>
     <a href="{{ '/consult/' | relative_url }}">Консультация</a>
     <a href="{{ '/#dana' | relative_url }}">Поддержать</a>
     {%- endunless %}
