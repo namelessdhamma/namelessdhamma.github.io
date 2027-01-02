@@ -3,6 +3,7 @@ title: "Статьи"
 description: "Статьи Nameless Dhamma: Тхеравада и Абхидхамма простым языком. Что такое ум, откуда берутся радость и злость и как это видеть в своей жизни."
 permalink: /articles/
 layout: default
+scripts: [/assets/js/fire.js]
 ---
 <div class="page">
   <header class="page-head">
@@ -24,7 +25,7 @@ layout: default
   {%- assign first = site.pages | where: "url", "/articles/citta/" | first %}
   <div class="cards one">
     <a class="card" href="{{ first.url | relative_url }}">
-      <span class="card-media"><img src="{{ first.thumb | relative_url }}" alt="" width="900" height="900"></span>
+      <span class="card-media live-fire"><img src="{{ first.thumb | relative_url }}" alt="" width="900" height="900"></span>
       <span class="kicker">Начни отсюда</span>
       <h2>{{ first.title }}</h2>
       <p>{{ first.subtitle }}</p>

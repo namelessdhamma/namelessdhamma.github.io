@@ -1,11 +1,12 @@
 // Огонь читты: свита меняет цвет, сам огонь остаётся тем же.
 
 // Живой огонь ложится поверх картинки, когда уже пошёл. Не пошёл (плохая связь, экономия трафика, просьба убрать движение) — остаётся картинка.
+// .fire — круг в статье, .live-fire — карточка этой статьи на главной и в «Статьях».
 // citta-fire.mp4 сам переливается цветами. citta-fire-white.mp4 — то же пламя без цвета, его красят кнопки. Кадры совпадают: 4 секунды белого — это каждые 4 секунды цветного.
 (function(){
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)'),net=navigator.connection;
   if(!window.IntersectionObserver||(calm&&calm.matches)||(net&&net.saveData)) return;
-  document.querySelectorAll('.fire').forEach(function(fire){
+  document.querySelectorAll('.fire,.live-fire').forEach(function(fire){
     var seen=false,flow=null,white=null;
     function add(name,cls){
       var v=document.createElement('video');
@@ -22,7 +23,7 @@
     function run(){
       var go=seen&&!document.hidden&&!(calm&&calm.matches);
       if(go&&!flow) flow=add('citta-fire.mp4','flow');
-      if(go&&!white&&!fire.classList.contains('cycle')) white=add('citta-fire-white.mp4','white');
+      if(go&&!white&&fire.id==='fire-play'&&!fire.classList.contains('cycle')) white=add('citta-fire-white.mp4','white');
       [flow,white].forEach(function(v){
         if(!v) return;
         if(!go) v.pause();

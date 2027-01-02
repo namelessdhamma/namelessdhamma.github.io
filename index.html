@@ -568,6 +568,10 @@ title: Nameless Dhamma
     .start-card:hover,.start-card:focus-visible{border-color:rgba(255,255,255,.42);box-shadow:0 0 22px rgba(255,255,255,.14),inset 0 0 22px rgba(255,255,255,.04);transform:translateY(-3px);outline:none}
     .start-card .media{margin:-24px -22px 6px;aspect-ratio:16/10;overflow:hidden}
     .start-card .media img{width:100%;height:100%;object-fit:cover;filter:sepia(.85) saturate(2.6) contrast(1.05);animation:fire-tint 24s linear infinite}
+    .live-fire{position:relative}
+    .live-fire video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+    .live-fire video.on{opacity:1}
+    .live-fire.still video{opacity:0}
     .start-card .media.glyph{display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 65%)}
     .start-card .media.glyph span{font-size:3.4rem;color:rgba(255,255,255,.8);text-shadow:0 0 22px rgba(255,255,255,.4)}
     .start-card small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.56)}
@@ -727,7 +731,7 @@ title: Nameless Dhamma
           <p data-text="cardTryText">Лента без конца, полная чаша, злость в бровях. Нажимай и смотри.</p>
         </a>
         <a class="start-card" href="/articles/citta/">
-          <span class="media"><img src="/assets/img/citta-fire.webp" alt="" loading="lazy" width="900" height="900"></span>
+          <span class="media live-fire"><img src="/assets/img/citta-fire.webp" alt="" loading="lazy" width="900" height="900"></span>
           <small data-text="cardArticleKicker">Статья · 4 минуты</small>
           <b data-text="cardArticleTitle">Читта: ум, который горит</b>
           <p data-text="cardArticleText">Что такое ум в буддизме, объясняем на костре, царской свите и последнем куске торта.</p>
@@ -1019,6 +1023,7 @@ title: Nameless Dhamma
     },{passive:true});
   </script>
   <script src="nd-logo.js" defer></script>
+  <script src="/assets/js/fire.js" defer></script>
   <script>(function(){ // виджет ЮMoney весит полмегабайта: берём его, только когда читатель подошёл к кнопке. До того работает ссылка под ней.
     var f=document.querySelector('.yoomoney-button iframe'),on=function(){f.src=f.dataset.src;};
     if(!window.IntersectionObserver) return on();
