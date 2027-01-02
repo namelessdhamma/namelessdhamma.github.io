@@ -17,6 +17,7 @@
   {%- if page.schema %}
   <script type="application/ld+json">{{ page.schema | jsonify }}</script>
   {%- endif %}
+  <script>{% include metrika.js %}</script>
 </head>
 <body>
   <div class="mist" aria-hidden="true"></div>
