@@ -108,6 +108,10 @@ a.card:hover,a.card:focus-visible{border-color:rgba(255,255,255,.4);box-shadow:0
   filter:sepia(var(--sep,.85)) saturate(var(--sat,2.6)) hue-rotate(var(--hue,0deg)) brightness(var(--bri,1.06)) contrast(1.05);
   transition:filter 1.6s ease;animation:flicker 3.2s ease-in-out infinite}
 .fire.cycle img{animation:flicker 3.2s ease-in-out infinite,tint 26s linear infinite}
+.fire video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,filter 1.6s ease}
+.fire video.white{filter:sepia(var(--sep,0)) saturate(var(--sat,1)) hue-rotate(var(--hue,0deg)) brightness(var(--bri,1.06)) contrast(1.05)}
+.fire video.on{opacity:1}
+.fire.cycle video.white,.fire.still video{opacity:0}
 .fire-caption{text-align:center;font-family:var(--sans);font-size:.82rem;letter-spacing:.06em;color:rgba(255,255,255,.46);margin:0 0 14px}
 .retinue{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 34px;max-width:560px}
 .retinue button{font:inherit;font-family:var(--sans);font-size:.84rem;letter-spacing:.03em;cursor:pointer;color:rgba(255,255,255,.7);
